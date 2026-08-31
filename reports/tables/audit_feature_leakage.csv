@@ -1,0 +1,9 @@
+feature,n_unique,correlation,n_rows_determined,frac_rows_determined,frac_positives_determined,pure_positive_values,pure_negative_values,leaks,severity
+HbA1c_level,18,0.4007,41752,0.4175,0.4582,"[6.8, 7.0, 7.5, 8.2, 8.8, 9.0]","[3.5, 4.0, 4.5, 4.8, 5.0]",True,high
+blood_glucose_level,18,0.4196,38447,0.3845,0.3855,"[220, 240, 260, 280, 300]","[80, 85, 90, 100, 158]",True,high
+gender,3,0.0374,0,0.0,0.0,[],[],False,none
+age,102,0.258,0,0.0,0.0,[],[],False,none
+hypertension,2,0.1978,0,0.0,0.0,[],[],False,none
+heart_disease,2,0.1717,0,0.0,0.0,[],[],False,none
+smoking_history,6,0.0579,0,0.0,0.0,[],[],False,none
+bmi,4247,0.2144,0,0.0,0.0,[],[],False,none

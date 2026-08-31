@@ -1,0 +1,19 @@
+HbA1c_level,n,p_diabetes,zone
+3.5,7662,0.0,never diabetic
+4.0,7542,0.0,never diabetic
+4.5,7585,0.0,never diabetic
+4.8,7597,0.0,never diabetic
+5.0,7471,0.0,never diabetic
+5.7,8413,0.08368001901818614,mixed
+5.8,8321,0.07919721187357288,mixed
+6.0,8295,0.07799879445449066,mixed
+6.1,8048,0.080889662027833,mixed
+6.2,8269,0.07836497762728262,mixed
+6.5,8362,0.07330782109543171,mixed
+6.6,8540,0.07997658079625293,mixed
+6.8,642,1.0,always diabetic
+7.0,634,1.0,always diabetic
+7.5,643,1.0,always diabetic
+8.2,661,1.0,always diabetic
+8.8,661,1.0,always diabetic
+9.0,654,1.0,always diabetic

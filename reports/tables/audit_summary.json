@@ -1,0 +1,78 @@
+{
+  "joint_determinism": {
+    "features": [
+      "HbA1c_level",
+      "blood_glucose_level"
+    ],
+    "n_determined": 64223,
+    "frac_determined": 0.64223,
+    "frac_positives_determined": 0.6690588235294118,
+    "n_ambiguous": 35777,
+    "ambiguous_prevalence": 0.07862593286189451,
+    "purity_positive": 1.0,
+    "purity_negative": 0.0
+  },
+  "rule_only_metrics": {
+    "accuracy": 0.97187,
+    "precision": 1.0,
+    "recall": 0.6690588235294118,
+    "f1": 0.8017198844012123
+  },
+  "naive_baselines": [
+    {
+      "baseline": "Majority class (predict 'no diabetes' for everyone)",
+      "accuracy": 0.915,
+      "roc_auc": 0.5,
+      "pr_auc": 0.085,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "baseline": "Best single threshold on HbA1c_level (>= 6.8)",
+      "accuracy": 0.95395,
+      "roc_auc": 0.8391902224365155,
+      "pr_auc": 0.5690672699530739,
+      "precision": 1.0,
+      "recall": 0.4582352941176471,
+      "f1": 0.6284792254941509
+    }
+  ],
+  "data_quality": {
+    "n_raw": 100000,
+    "n_exact_duplicates": 3854,
+    "n_contradictory_duplicates": 91,
+    "n_under_18": 17219,
+    "n_under_1": 911,
+    "min_age": 0.08,
+    "bmi_sentinel_value": 27.32,
+    "n_bmi_sentinel": 25495,
+    "frac_bmi_sentinel": 0.25495,
+    "n_gender_other": 18,
+    "hba1c_distinct": 18,
+    "glucose_distinct": 18,
+    "glucose_158_p_diabetes": 0.0,
+    "glucose_155_p_diabetes": 0.07907590759075908,
+    "glucose_159_p_diabetes": 0.08583580358293595
+  },
+  "ada_criteria_check": {
+    "ada_rule_precision": 0.11079826893998644,
+    "ada_rule_recall": 1.0,
+    "ada_rule_accuracy": 0.31784,
+    "generator_hba1c_cut": 6.8,
+    "ada_hba1c_cut": 6.5
+  },
+  "cleaning": {
+    "n_raw": 100000,
+    "n_exact_duplicates": 3854,
+    "n_contradictory_duplicates": 91,
+    "n_under_age": 16688,
+    "n_implausible_bmi": 31,
+    "n_final": 79427,
+    "n_bmi_sentinel": 19003,
+    "notes": [
+      "Exact duplicates are dropped because they place identical rows in both train and test, inflating held-out scores.",
+      "BMI == 27.32 is the dataset author's mean imputation published as if observed; it is retained but flagged, never re-imputed."
+    ]
+  }
+}

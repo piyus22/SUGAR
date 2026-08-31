@@ -1,81 +1,261 @@
-# SUGAR: Smart Utilization of Glucose & AI for Risk Prediction
-![Logo of the project](images/logo.jpeg)
+# SUGAR — auditing a diabetes benchmark
 
+**A widely used medical ML benchmark reports 0.98 AUC. A four-line `if` statement matches it — and beats it on accuracy. This repository proves that, removes the leak, and shows the honest model still outperforms a published clinical risk instrument with non-overlapping confidence intervals.**
 
-A machine learning-powered tool designed for robust diabetes classification from patient datasets, aiming for web-server deployment.
+[![CI](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml/badge.svg)](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml)
 
-The input dataset - https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset
+```bash
+pip install -r requirements.txt && pip install -e .
+make all          # reproduces every number and figure below from the raw CSV
+```
 
-**Deployed app(work in progress)** - https://sugar-ai.streamlit.app/ 
+### Headline results
 
+| | |
+|---|---|
+| **The leak** | 64.2% of labels are fixed exactly by a rule over two columns. On the *same* 20,000 held-out rows that rule beats a tuned LightGBM on both metrics: **accuracy 0.9723 vs 0.9708**, **F1 0.8053 vs 0.8035** |
+| **Why it was missed** | The leaking column correlates just **0.40** with the outcome. A correlation matrix structurally cannot detect this — the leak lives in the tails, and trees partition rather than average |
+| **The cost of removing it** | ROC AUC 0.978 → 0.797. PR-AUC **0.881 → 0.322** — the metric that matters at 10.6% prevalence falls to just above the no-skill floor |
+| **What survives** | The leakage-free model still beats the published ADA risk questionnaire on identical inputs: **PR-AUC 0.324 [0.303, 0.347] vs 0.260 [0.244, 0.277]**. The intervals do not overlap |
 
+**So the result is not only that the dataset is broken.** It is that the dataset is
+broken *and* the honest model still beats a published clinical instrument, with
+statistical support. A negative finding and a positive result, and the second one is
+what was actually built.
 
-**The Challenge: Precision in Diabetes Classification**
-Accurate and early classification of diabetes is crucial for timely intervention and improved patient outcomes. Existing methods often struggle with optimal predictive performance and accessibility for non-technical users.
+---
 
-**Solution: SUGAR**
-This project introduces SUGAR (Smart Utilization of Glucose & AI for Risk prediction), a machine learning tool built to enhance the precision of diabetes classification. Leveraging the comprehensive Kaggle Diabetes Prediction Dataset, SUGAR develops and evaluates advanced predictive models. Our primary goal is to identify the most effective classification model, with the ultimate aim of deploying it via a user-friendly web server to make accurate diabetes risk prediction readily accessible.
+## The finding
 
-### Installation & scripts
-1. Clone this repo
-2. pip install requirements.txt (Installs all the packages)
-3. diabetes_analysis.ipynb script - does the data exploration step and preliminary analysis
-4. diabetes_prediction.ipynb script - does the modelling and tuning of the model
-5. lightGBM_model.pkl - the pickle file for the initial model
-6. optimized_lightgbm_model.pkl - the pickle file for the final model
-7. For app developed - SugarAI_app(run streamlit_app.py)
+The [Kaggle diabetes-prediction dataset](https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset) (100,000 patients) contains `HbA1c_level` and `blood_glucose_level` — the two laboratory criteria used to *diagnose* diabetes. Over most of their range they do not correlate with the outcome; they **are** the outcome.
 
-### Initial data exploration
-The first step is to explore the dataset to understand its structure, identify key features, and uncover initial patterns or anomalies.
+![Label is a step function of two lab values](reports/figures/01_leakage_step_function.png)
 
-![Binning of Age into groups and diabetes comparison across the gender](images/diabetes_prevelance_age_group.png)
+Each column takes only 18 distinct values. Below a cut-point, 0% of patients are diabetic. Above another, 100% are. No transition band exists between them.
 
-Next, we examined the distribution of blood glucose level across genders
-![Distribution of blood glucose level](images/distribution_blood_glucose.png)
+![64% of the benchmark needs no model](reports/figures/02_determinism_share.png)
 
+Both scored on the **same 20,000-row held-out test set**:
 
+| | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Tuned LightGBM — SMOTE, 30-iteration randomised search | 0.9708 | 0.939 | 0.702 | 0.8035 |
+| `if HbA1c >= 6.8 or glucose >= 220: return 1` | **0.9723** | **1.000** | 0.674 | **0.8053** |
 
-Based on the dataset, further explored the key features that have an impact in diabetes prediction
-![Heatmap of features impacting diabetes](images/heatmap_diabetes_features.png)
+**The rule wins on both accuracy (+0.0015) and F1 (+0.0018)**, with perfect precision.
+The model's accuracy varies by only 0.0005 across seeds, so the gap is roughly three
+times seed noise — not a coincidence of one split. Full evidence in **[FINDINGS.md](FINDINGS.md)**.
 
-In the above heatmap, **HbA1c_level (40%)*** and ***blood_glucose_level (42%)*** exhibit a significant positive correlation with diabetes. This strong relationship is medically consistent: higher values in these crucial blood markers directly indicate a greater probability of diabetes.
+### What zero machine learning already gets you
 
-The same can be seen in the shap plot
-![Shap plot showing the feature importance](images/lightGBM_shap_plot.png)
+| Baseline | Accuracy | ROC AUC | PR-AUC | F1 |
+|---|---|---|---|---|
+| Predict "no diabetes" for everyone | **91.5%** | 0.500 | 0.085 | 0.000 |
+| Best single threshold on HbA1c (≥ 6.8) | 95.4% | 0.839 | 0.569 | 0.629 |
+| Two-column rule (HbA1c + glucose) | **97.2%** | — | — | **0.805** |
+| Tuned LightGBM, all features | 97.1% | 0.978 | 0.881 | 0.804 |
 
-The most impactful features are clearly ***num_HbA1c_level*** and ***num_blood_glucose_level***, followed by num_age and num_bmi. A consistent trend observed is that higher values (red dots) in these top features strongly push the model towards predicting diabetes (positive SHAP values), while lower values (blue dots) decrease that likelihood. This directly aligns with medical understanding, confirming the model relies on diagnostically relevant indicators for robust and interpretable classifications.
+**Accuracy is never headlined in this repository, and this table is why.** The
+do-nothing baseline is 91.5%, so any accuracy figure below that is worse than not
+building a model at all. The two-column rule reaches 97.2% — *higher* than the tuned
+model's 97.1%, on the same rows.
 
+### Why the usual leakage check misses it
 
-### Model building
-To built the model the dataset was split into training and testing
-![Training and testing set](images/training_Data_pre_smote.png)
-At this point it is clearly visible that there is class imbalance and to deal with it SMOTE was used and 
-post SMOTE the training set looked like
-![Training set post SMOTE](images/Smote_data.png)
+`HbA1c` correlates just **0.40** with the outcome — unremarkable, and medically plausible. But correlation averages across a feature's range, while the leak lives in the tails, and a gradient-boosted tree finds a pure region on its first split.
 
+So the audit asks a different question: *is there any band of this feature in which the outcome never varies?* That check is [`sugar.audit.leakage_audit`](src/sugar/audit.py), it is dataset-agnostic, and it is tested against both an injected synthetic leak and a clean control.
 
+```python
+from sugar.audit import leakage_audit
+leakage_audit(df, target="diabetes")
+```
 
-Built multiple binary classifiers which are as follows with their recorded performance:-
-![ROC/AUC Curve for the models built](images/ROC_curve_all_models.png)
+| feature | correlation | frac_rows_determined | severity |
+|---|---|---|---|
+| HbA1c_level | 0.40 | 0.418 | **high** |
+| blood_glucose_level | 0.42 | 0.385 | **high** |
+| age | 0.26 | 0.000 | none |
+| bmi | 0.21 | 0.000 | none |
 
+---
 
+## The honest model
 
-![table for all the models and their performance](images/training_dataset_table.png)
+Removing the two diagnostic columns leaves a genuine screening problem: *estimate diabetes risk from what you know before ordering a blood test.*
 
-Looking at the above it was clear that the lightGBM model with SMOTE performed the best followed by Gradient boosting with SMOTE which is close second in terms of overall performance
-![Model trained on post SMOTE data ](images/pre_tuning_lightgbm.png)
+![Performance cliff](reports/figures/03_performance_cliff.png)
 
-### Model Fine-Tuning: Optimizing LightGBM Performance
+| Model | ROC AUC | PR-AUC | Brier | ECE |
+|---|---|---|---|---|
+| As published (all features, raw data) | 0.978 ± 0.001 | 0.881 ± 0.004 | 0.024 | 0.010 |
+| All features, cleaned data | 0.973 ± 0.001 | 0.882 ± 0.005 | 0.029 | 0.006 |
+| **Screening model — no diagnostic criteria** | **0.797 ± 0.005** | **0.322 ± 0.008** | **0.082** | **0.006** |
+| Screening model + class weights | 0.796 ± 0.005 | 0.325 ± 0.008 | 0.178 | 0.263 |
+| Screening model + SMOTE | 0.785 ± 0.005 | 0.280 ± 0.004 | 0.115 | 0.145 |
+| Ambiguous cohort only, all features | 0.779 ± 0.004 | 0.273 ± 0.004 | 0.081 | 0.016 |
+| Reduced ADA questionnaire (published instrument) | 0.779 | 0.260 | — | — |
 
-The updated parameters are as follows:-
-![fine tuned LightGBM parameters](images/lightGBM_fine_tuned_parameters.png)
+Mean ± SD over 5 seeds, held-out test sets never used for model or threshold selection.
 
-The final resultant model has the following performance
-![confusion matrix and ROC for the optimized model](images/lightGBM_fine_tuned.png)
-![resultant performance metrics for the model](images/LightGBM_fine_tuned_table.png)
+**Three things this table says that the headline number hid:**
 
+1. **ROC AUC understates the damage.** It falls 0.18, which looks survivable. PR-AUC — the metric that matters at 11% prevalence — falls **0.56**, from strong to barely above the no-skill floor.
+2. **The diagnostic columns carry no graded risk information.** On the ambiguous cohort, adding them back changes ROC AUC by 0.002. They contribute *only* through the deterministic partition.
+3. **The learned model beats the published clinical questionnaire, modestly but real.** Against a reduced [ADA risk test](src/sugar/clinical.py) on identical inputs, with 2,000-resample bootstrap 95% CIs:
 
+   | | ROC AUC | PR-AUC |
+   |---|---|---|
+   | Screening model | 0.797 [0.786, 0.807] | **0.324 [0.303, 0.347]** |
+   | Reduced ADA questionnaire | 0.779 [0.769, 0.789] | **0.260 [0.244, 0.277]** |
 
+   The PR-AUC intervals do not overlap, so the 24% relative gain is statistically supported rather than noise. That is the honest size of the contribution.
 
+![SHAP attribution](reports/figures/08_shap_attribution.png)
 
+The leaky model spends **83%** of its attributed importance on the two label-defining columns. Strip them and it redistributes onto age, BMI and comorbidity.
 
+---
+
+## Clinical evaluation
+
+### The default threshold is unusable
+
+![Threshold analysis](reports/figures/05_threshold.png)
+
+| Operating point | Threshold | Precision | Recall | Cases missed (of 1,678) |
+|---|---|---|---|---|
+| Default 0.5 | 0.497 | 0.50 | **0.07** | **1,566** |
+| Max F1 | 0.197 | 0.30 | 0.52 | 814 |
+| **Adopted — 85% target recall** | **0.071** | **0.20** | **0.84** | **264** |
+| Min expected cost (20:1) | 0.051 | 0.17 | 0.90 | 175 |
+
+At `p ≥ 0.5` the model finds 112 of 1,678 cases. A screening instrument exists to *rule out*: a false positive costs one confirmatory HbA1c test, a false negative costs years of undiagnosed disease. The threshold is chosen on validation data and frozen before the test set is touched.
+
+### SMOTE trades calibration for recall
+
+![Calibration](reports/figures/04_calibration.png)
+
+Three ways of handling the 10.6% class imbalance, same features, same data:
+
+| Strategy | PR-AUC | Brier | ECE |
+|---|---|---|---|
+| **No resampling** (adopted) | 0.322 | **0.082** | **0.006** |
+| Class weights | **0.325** | 0.178 | 0.263 |
+| SMOTE | 0.280 | 0.115 | 0.145 |
+
+Two separate conclusions, and they point in different directions:
+
+- **For ranking**, class weights edge out doing nothing (0.325 vs 0.322) and SMOTE is clearly worst. This matches the usual advice that `scale_pos_weight` beats resampling for tree models.
+- **For calibrated probabilities**, doing nothing wins overwhelmingly — ECE 0.006 against 0.263 for weights and 0.145 for SMOTE. Both rebalancing methods teach the model a base rate that does not exist, so both inflate every probability they emit.
+
+Since this is a screening tool that would *display* a risk number, calibration decides it: **no resampling, and fix the operating point with a threshold instead**. That gets the sensitivity rebalancing was meant to buy without distorting the probability scale. The v1 pipeline used SMOTE throughout.
+
+### Is acting on the model better than the default policy?
+
+![Decision curve](reports/figures/06_decision_curve.png)
+
+Decision curve analysis (Vickers & Elkin, *Med Decis Making* 2006;26:565–74) is the question accuracy cannot answer. The model's net benefit exceeds both *screen everyone* and *screen nobody* between **1% and 49%** threshold probability, and the adopted operating point sits inside that band.
+
+### The model is largely an age detector
+
+![Subgroups](reports/figures/07_subgroups.png)
+
+| Subgroup | n | ROC AUC |
+|---|---|---|
+| Overall | 15,886 | **0.797** |
+| Female / Male | 9,679 / 6,202 | 0.813 / 0.768 |
+| Age 18–34 | 4,138 | 0.702 |
+| Age 35–49 | 4,044 | 0.723 |
+| Age 50–64 | 4,216 | 0.715 |
+| Age 65+ | 3,488 | 0.676 |
+| `gender = "Other"` | 5 | *too few to estimate* |
+
+Overall AUC is 0.797, but **within every age band it falls to 0.68–0.72**. Most of the apparent discrimination comes from separating young patients from old ones, not sick from healthy — consistent with age taking 46% of SHAP attribution. A model deployed inside a single age stratum would perform substantially worse than the headline implies. This is Simpson's paradox in an evaluation metric, and it is invisible unless you stratify.
+
+The 4.5-point sex gap and the n=5 subgroup are reported rather than suppressed. Hiding small groups is how bias stays invisible.
+
+---
+
+## A silent bug in v1, and the test that now prevents it
+
+The previously deployed Streamlit app built its model input with integer-coded `gender` and `smoking_history`, then passed it to a pipeline whose `OneHotEncoder` was fitted on strings with `handle_unknown="ignore"`. Unknown categories encode to all-zeros, so **both variables silently dropped out of every prediction**:
+
+```
+gender=Female smoking=never    -> app returned 26.10%   correct: 28.24%
+gender=Male   smoking=never    -> app returned 26.10%   correct: 34.16%   (8.1 pp error)
+gender=Other  smoking=former   -> app returned 26.10%   correct: 25.48%
+                                  ^^^^^^ identical for all nine combinations
+```
+
+No exception was raised. Nothing in the v1 repository could have caught it — the logic lived inside a UI callback with no test surface.
+
+The fix is structural, not a patch: all serving logic moved to [`sugar.serving`](src/sugar/serving.py) as plain functions over plain data, with [`tests/test_serving.py`](tests/test_serving.py) asserting the invariant **"if a categorical input does not move the prediction, the encoding is broken."** Reintroducing the bug fails four tests. `validate_against_model()` also runs at app startup, so an unknown category becomes a crash instead of silence.
+
+The general lesson: a serving path that cannot be unit-tested will eventually disagree with the training path, and `handle_unknown="ignore"` converts that disagreement into silence.
+
+---
+
+## Repository
+
+```
+src/sugar/
+  audit.py       leakage_audit() — the reusable, dataset-agnostic detector
+  data.py        loading, cleaning, cohort assignment, the four-line rule
+  features.py    preprocessing, always fit inside the pipeline
+  models.py      64/16/20 split protocol and model construction
+  evaluate.py    PR-AUC, ECE, threshold sweeps, decision curves, subgroups
+  clinical.py    reduced ADA risk questionnaire comparator
+  serving.py     testable serving layer (the v1 bug lived here, untested)
+  viz.py         house chart style
+scripts/         run_audit -> train -> evaluate_clinical -> explain
+notebooks/       narrative walkthroughs (00_legacy_* = the original v1 work, kept for contrast)
+tests/           33 tests: audit claims, metrics, ADA scoring, serving contract
+reports/         every table and figure, regenerated by `make all`
+app/             Streamlit demo
+```
+
+| Command | |
+|---|---|
+| `make all` | reproduce everything from the raw CSV |
+| `make test` | run the test suite |
+| `make app` | serve the interactive demo |
+
+### Running and deploying the app
+
+```bash
+make app            # local, with auto-reload on save
+```
+
+`.streamlit/config.toml` sets `runOnSave = true` and `watchdog` is in
+`requirements-dev.txt`, so editing anything under `src/` or `app/` re-runs the app
+automatically — no browser refresh.
+
+**Deploying to Streamlit Community Cloud:** point it at `app/streamlit_app.py`.
+Two things make this work without a build step, since Community Cloud clones the repo
+and cannot run `make`:
+
+- `models/screening_model.pkl` is tracked in git (a deliberate exception in `.gitignore`),
+  as are `reports/figures/` and `reports/tables/` — the app renders them at runtime.
+- If the model artifact is missing anyway, the app trains it on first load (~4s, cached),
+  so a fresh clone still works.
+
+**Method notes.** 64/16/20 train/validation/test, stratified. Model family, hyperparameters and decision threshold are all chosen on validation; the test set is touched once. Metrics are averaged over 5 seeds with standard deviations. Cleaning removes 3,854 duplicate rows, 16,688 patients under 18, and 31 implausible BMI values, leaving 79,427 — every exclusion is counted in [`CleaningReport`](src/sugar/data.py).
+
+*This corrects the v1 protocol, which selected its best model by ROC AUC measured on the test set and then reported on that same set.*
+
+---
+
+## Limitations
+
+This dataset is synthetic. **No result here is a claim about real patients**, and the screening model is not a medical device. The ADA comparator is a reduced 4-of-7-item version, since the dataset lacks family history, gestational diabetes and physical activity — it is a relative benchmark, not a validated absolute risk. Full accounting in **[MODEL_CARD.md](MODEL_CARD.md)**; deferred work in **[TODO.md](TODO.md)**; the v1 → v2 change record is in **[REFACTOR.md](REFACTOR.md)**.
+
+The natural next step is re-running this pipeline on **NHANES**, where the labels are real and *undiagnosed* diabetes is a genuine clinical prediction target. That would convert the result from "beats a published instrument on synthetic data" to "beats it on real patients" — the difference between a methods demonstration and a finding.
+
+---
+
+## Background
+
+Built by [Piyus Mohanty](https://www.linkedin.com/in/piyus-mohanty/). v1 was a conventional model-building project — 11 classifiers, SMOTE, hyperparameter search, 0.98 AUC, a deployed app. The audit came from asking why the number was so high.
+
+Label leakage and target-definition failures are the most common reason clinical prediction models die in external validation. This repository is a worked example of catching one — and of what is left standing afterwards, which turned out to be a model that still beats the instrument a clinician would otherwise reach for.

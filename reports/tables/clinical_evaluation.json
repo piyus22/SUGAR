@@ -1,0 +1,142 @@
+{
+  "operating_points": {
+    "default": {
+      "strategy": "default",
+      "threshold": 0.4974924623115578,
+      "val_precision": 0.46296296296296297,
+      "val_recall": 0.05588673621460507,
+      "val_flag_rate": 0.012746872295223857,
+      "test_label": "default",
+      "test_n": 15886,
+      "test_prevalence": 0.10562759662595997,
+      "test_threshold": 0.4974924623115578,
+      "test_roc_auc": 0.7965481684008204,
+      "test_pr_auc": 0.3236809191951322,
+      "test_brier": 0.08230482169038535,
+      "test_ece": 0.005981672109006343,
+      "test_precision": 0.49557522123893805,
+      "test_recall": 0.066746126340882,
+      "test_specificity": 0.9919763513513513,
+      "test_npv": 0.9,
+      "test_f1": 0.11764705882352941,
+      "test_tp": 112,
+      "test_fp": 114,
+      "test_tn": 14094,
+      "test_fn": 1566
+    },
+    "f1": {
+      "strategy": "f1",
+      "threshold": 0.19658793969849245,
+      "val_precision": 0.311411149825784,
+      "val_recall": 0.5327868852459017,
+      "val_flag_rate": 0.18065937524588874,
+      "test_label": "f1",
+      "test_n": 15886,
+      "test_prevalence": 0.10562759662595997,
+      "test_threshold": 0.19658793969849245,
+      "test_roc_auc": 0.7965481684008204,
+      "test_pr_auc": 0.3236809191951322,
+      "test_brier": 0.08230482169038535,
+      "test_ece": 0.005981672109006343,
+      "test_precision": 0.29700928154004813,
+      "test_recall": 0.5148986889153755,
+      "test_specificity": 0.8560670045045045,
+      "test_npv": 0.9372736379748786,
+      "test_f1": 0.37671680837148463,
+      "test_tp": 864,
+      "test_fp": 2045,
+      "test_tn": 12163,
+      "test_fn": 814
+    },
+    "target_recall": {
+      "strategy": "target_recall",
+      "threshold": 0.07121105527638191,
+      "val_precision": 0.19931153184165232,
+      "val_recall": 0.8628912071535022,
+      "val_flag_rate": 0.4571563458966087,
+      "test_label": "target_recall",
+      "test_n": 15886,
+      "test_prevalence": 0.10562759662595997,
+      "test_threshold": 0.07121105527638191,
+      "test_roc_auc": 0.7965481684008204,
+      "test_pr_auc": 0.3236809191951322,
+      "test_brier": 0.08230482169038535,
+      "test_ece": 0.005981672109006343,
+      "test_precision": 0.19581775377371555,
+      "test_recall": 0.8426698450536353,
+      "test_specificity": 0.5912865990990991,
+      "test_npv": 0.969532602423543,
+      "test_f1": 0.3177885155635465,
+      "test_tp": 1414,
+      "test_fp": 5807,
+      "test_tn": 8401,
+      "test_fn": 264
+    },
+    "cost": {
+      "strategy": "cost",
+      "threshold": 0.05115075376884422,
+      "val_precision": 0.17694408509414977,
+      "val_recall": 0.9172876304023845,
+      "val_flag_rate": 0.547407349122669,
+      "test_label": "cost",
+      "test_n": 15886,
+      "test_prevalence": 0.10562759662595997,
+      "test_threshold": 0.05115075376884422,
+      "test_roc_auc": 0.7965481684008204,
+      "test_pr_auc": 0.3236809191951322,
+      "test_brier": 0.08230482169038535,
+      "test_ece": 0.005981672109006343,
+      "test_precision": 0.17434172369794687,
+      "test_recall": 0.8957091775923719,
+      "test_specificity": 0.49901463963963966,
+      "test_npv": 0.9759119064005506,
+      "test_f1": 0.29187299737838623,
+      "test_tp": 1503,
+      "test_fp": 7118,
+      "test_tn": 7090,
+      "test_fn": 175
+    }
+  },
+  "chosen": "target_recall",
+  "threshold": 0.07121105527638191,
+  "bootstrap_ci": {
+    "screening model|roc_auc": {
+      "metric": "roc_auc",
+      "point": 0.7965481684008204,
+      "lo": 0.7864119785714203,
+      "hi": 0.8068875638976482,
+      "n_boot": 2000
+    },
+    "screening model|pr_auc": {
+      "metric": "pr_auc",
+      "point": 0.3236809191951322,
+      "lo": 0.3025972987920819,
+      "hi": 0.3471066180305858,
+      "n_boot": 2000
+    },
+    "ADA questionnaire|roc_auc": {
+      "metric": "roc_auc",
+      "point": 0.7791385764302742,
+      "lo": 0.7691753477255946,
+      "hi": 0.7891581613527339,
+      "n_boot": 2000
+    },
+    "ADA questionnaire|pr_auc": {
+      "metric": "pr_auc",
+      "point": 0.26001377304316103,
+      "lo": 0.24411957265213538,
+      "hi": 0.276860502028117,
+      "n_boot": 2000
+    }
+  },
+  "calibration": {
+    "plain_brier": 0.08230482169038535,
+    "plain_ece": 0.005981672109006343,
+    "smote_brier": 0.11588146366524646,
+    "smote_ece": 0.14593638810585255
+  },
+  "dca_useful_range": [
+    0.01,
+    0.49
+  ]
+}

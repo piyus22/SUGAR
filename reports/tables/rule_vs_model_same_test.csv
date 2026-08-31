@@ -1,0 +1,3 @@
+contender,accuracy,precision,recall,f1
+"Tuned LightGBM (all features, SMOTE)",0.9708,0.9386792452830188,0.7023529411764706,0.8034993270524899
+Four-line rule (no machine learning),0.9723,1.0,0.6741176470588235,0.8053408292340126
