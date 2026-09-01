@@ -13,7 +13,12 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python scripts/export_web_model.py && python scripts/build_site.py
+      # enablement:true provisions the Pages site on first run. Without it the
+      # action calls GET /repos/{o}/{r}/pages, which 404s until Pages has been
+      # switched on by hand in Settings -> Pages.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
   deploy:
