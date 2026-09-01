@@ -1,8 +1,53 @@
-# Ignore the notes.txt file
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+._*
+.idea/
+.vscode/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Tooling caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# v1 leftovers (kept in git history; not in the working tree of v2)
+# ---------------------------------------------------------------------------
+catboost_info/
+_legacy/
 *notes.txt
 
-# ignore the images directory
-# images/
+# ---------------------------------------------------------------------------
+# Scratch / archives
+# ---------------------------------------------------------------------------
+*.zip
+delete_this.txt
 
-# ignore the catboost_info directory
-catboost_info/
+# ---------------------------------------------------------------------------
+# NOT ignored, deliberately:
+#   models/*.pkl, models/*.npz, reports/tables/, reports/figures/
+# Streamlit Community Cloud clones the repo and cannot run `make all`, so the
+# app loads these artifacts at runtime. See README, "Running and deploying the
+# app". Do not add them here.
+# ---------------------------------------------------------------------------
