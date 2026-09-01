@@ -1,3 +1,15 @@
+# Deploy the static site to GitHub Pages.
+#
+# PREREQUISITE, one time, by a repo admin:
+#   Settings -> Pages -> Source: "GitHub Actions"
+#
+# This cannot be done from the workflow. configure-pages can be asked to
+# provision the site itself (enablement: true), but that POSTs to
+# /repos/{owner}/{repo}/pages, which the default GITHUB_TOKEN is not permitted
+# to call -- it fails with "Resource not accessible by integration" regardless
+# of the permissions block below, because creating a Pages site needs admin
+# rights that no workflow token carries. So the switch is flipped by hand once,
+# and after that every run finds the site and deploys normally.
 name: Deploy site to GitHub Pages
 on:
   push: { branches: [main] }
@@ -8,18 +20,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python scripts/export_web_model.py && python scripts/build_site.py
-      # enablement:true provisions the Pages site on first run. Without it the
-      # action calls GET /repos/{o}/{r}/pages, which 404s until Pages has been
-      # switched on by hand in Settings -> Pages.
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
   deploy:
     needs: build
@@ -29,4 +36,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
