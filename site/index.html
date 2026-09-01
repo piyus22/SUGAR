@@ -83,6 +83,18 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
   padding:13px 17px;border-radius:0 8px 8px 0;font-size:14px}
 .gap b{color:var(--accent)}
 
+.dist{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
+.dist h3{font-size:13px;font-weight:660;color:var(--muted);margin:0 0 4px;letter-spacing:0}
+.dist .unit{margin-top:16px}
+.dist .unit:first-of-type{margin-top:6px}
+.dist svg{width:100%;height:auto;display:block;margin:8px 0 4px}
+.dist .bar-f{fill:var(--rule-strong)}
+.dist .bar-hi{fill:var(--accent);opacity:.9}
+.dist .mk{stroke:var(--accent);stroke-width:2}
+.dist .axl{fill:var(--faint);font:11px var(--mono)}
+.dist .cap{font-size:13.5px;color:var(--muted);margin:0}
+.dist .cap b{color:var(--ink);font-weight:660}
+.dist .warn{font-size:12.5px;color:var(--faint);margin:6px 0 0;font-style:italic}
 .sens{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
 .sens h3{font-size:13px;font-weight:660;color:var(--muted);margin:0 0 12px;letter-spacing:0}
 .sens .row{display:grid;grid-template-columns:120px 1fr 70px;gap:12px;align-items:center;padding:5px 0;font-size:13.5px}
@@ -219,6 +231,7 @@ footer a{color:var(--muted)}
     <div class="out" id="out"><div class="card lead"><span class="note">Loading model…</span></div></div>
     <p class="note" id="note"></p>
     <div id="gap"></div>
+    <div class="dist" id="dist"></div>
     <div class="sens" id="sens"></div>
   </div>
 
@@ -415,7 +428,101 @@ const SWEEPS = {
 };
 const LABEL = {age:"Age", bmi:"BMI", gender:"Sex", smoking_history:"Smoking",
                hypertension:"Hypertension", heart_disease:"Heart disease"};
-let SCREENING = null, FULL = null, fullPending = false;
+let SCREENING = null, FULL = null, fullPending = false, DIST = null;
+
+/* ---- placing a patient in the reference population ---------------------- */
+
+/** Percentile of v against a sorted quantile array (0.1% resolution). */
+function pctContinuous(q, v){
+  if (v <= q[0]) return 0;
+  if (v >= q[q.length-1]) return 100;
+  let lo = 0, hi = q.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (q[mid] < v) lo = mid + 1; else hi = mid; }
+  return (lo / (q.length - 1)) * 100;
+}
+
+/** Percentile on a discrete distribution. HbA1c takes 18 values here, so ties
+ *  are the norm rather than the exception -- mid-rank is the honest treatment,
+ *  otherwise everyone sharing a value gets credited with the whole block. */
+function pctDiscrete(values, counts, v){
+  const total = counts.reduce((a,b)=>a+b, 0);
+  let below = 0, at = 0;
+  values.forEach((x,i) => { if (x < v) below += counts[i]; else if (x === v) at += counts[i]; });
+  return ((below + at/2) / total) * 100;
+}
+
+const ordinal = n => {
+  const r = Math.round(n);
+  const s = ["th","st","nd","rd"][(r%100-r%10!=10)*(r%10<4)*(r%10)];
+  return r + (s || "th");
+};
+
+/** Histogram with a marker at the patient's value. */
+function chartBinned(bins, lo, hi, v){
+  const W = 600, H = 74, max = Math.max(...bins, 1), n = bins.length, bw = W / n;
+  const at = Math.min(Math.max((v - lo) / (hi - lo), 0), 1) * W;
+  const bars = bins.map((c,i) => {
+    const h = (c / max) * (H - 14);
+    const cls = (i * bw <= at && at < (i+1) * bw) ? "bar-hi" : "bar-f";
+    return `<rect class="${cls}" x="${(i*bw).toFixed(1)}" y="${(H-14-h).toFixed(1)}" `
+         + `width="${(bw-0.7).toFixed(1)}" height="${h.toFixed(1)}" rx="1"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bars}`
+       + `<line class="mk" x1="${at.toFixed(1)}" y1="0" x2="${at.toFixed(1)}" y2="${H-14}"/>`
+       + `<text class="axl" x="0" y="${H-2}">${(lo*100).toFixed(0)}%</text>`
+       + `<text class="axl" x="${W}" y="${H-2}" text-anchor="end">${(hi*100).toFixed(0)}%</text></svg>`;
+}
+
+/** Discrete distribution, bars positioned by value so spacing stays truthful. */
+function chartDiscrete(values, counts, v){
+  const W = 600, H = 74, max = Math.max(...counts, 1);
+  const lo = values[0], hi = values[values.length-1], span = hi - lo || 1;
+  const x = t => ((t - lo) / span) * (W - 16) + 8;
+  const at = x(Math.min(Math.max(v, lo), hi));
+  const bars = values.map((val,i) => {
+    const h = (counts[i] / max) * (H - 14);
+    const cls = Math.abs(val - v) < 0.25 ? "bar-hi" : "bar-f";
+    return `<rect class="${cls}" x="${(x(val)-5).toFixed(1)}" y="${(H-14-h).toFixed(1)}" `
+         + `width="10" height="${h.toFixed(1)}" rx="1"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bars}`
+       + `<line class="mk" x1="${at.toFixed(1)}" y1="0" x2="${at.toFixed(1)}" y2="${H-14}"/>`
+       + `<text class="axl" x="0" y="${H-2}">${lo.toFixed(1)}</text>`
+       + `<text class="axl" x="${W}" y="${H-2}" text-anchor="end">${hi.toFixed(1)}</text></svg>`;
+}
+
+function renderDist(prob){
+  if (!DIST) { el("dist").innerHTML = ""; return; }
+  const sex = el("gender").value;
+  const asked = DIST.groups[sex];
+  const usable = asked && asked.reliable;
+  const g = usable ? asked : DIST.groups.All;
+  const who = usable ? ({Female:"women", Male:"men"}[sex] || `patients recorded as \u201c${sex}\u201d`)
+                     : "patients";
+
+  let html = `<h3>Where this sits</h3>`;
+  const pc = pctContinuous(g.prob.q, prob);
+  html += `<div class="unit">${chartBinned(g.prob.bins, g.prob.lo, g.prob.hi, prob)}`
+        + `<p class="cap">This estimate is higher than <b>${pc.toFixed(0)}%</b> of ${who} in the `
+        + `dataset (n = ${g.n.toLocaleString()}), whose diabetes rate is `
+        + `<b>${(g.prevalence*100).toFixed(1)}%</b>.</p></div>`;
+
+  if (el("uselabs").checked) {
+    const v = +el("hba1c").value;
+    const ph = pctDiscrete(g.hba1c.values, g.hba1c.counts, v);
+    html += `<div class="unit">${chartDiscrete(g.hba1c.values, g.hba1c.counts, v)}`
+          + `<p class="cap">An HbA1c of <b>${v.toFixed(1)}%</b> is at the <b>${ordinal(ph)}</b> `
+          + `percentile among the same ${who}. Note the gaps: this column takes only `
+          + `${g.hba1c.values.length} distinct values in ${DIST.n_total.toLocaleString()} patients.</p></div>`;
+  }
+
+  if (!usable && asked) {
+    html += `<p class="warn">Only ${asked.n} patients in this dataset record sex as `
+          + `\u201c${sex}\u201d \u2014 too few to compare against, so the reference above is all `
+          + `${DIST.n_total.toLocaleString()} patients.</p>`;
+  }
+  el("dist").innerHTML = html;
+}
 
 const base = () => ({
   age:+el("age").value, bmi:+el("bmi").value,
@@ -477,6 +584,8 @@ function render(){
     `At this threshold the model finds 84% of true cases and 20% of its ` +
     `flags are real. Both figures are from a held-out test set.`;
 
+  renderDist(scr);
+
   const rows = sensitivity(SCREENING, p, SWEEPS);
   const by = {};
   for (const r of rows) (by[r.field] ??= []).push(r.delta);
@@ -503,6 +612,9 @@ el("uselabs").addEventListener("change", () => {
       .catch(() => { fullPending = false; render(); });
   } else render();
 });
+
+fetch("./distributions.json").then(r => r.json())
+  .then(d => { DIST = d; render(); }).catch(() => {});
 
 render();
 fetch("./model.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })

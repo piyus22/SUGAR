@@ -39,6 +39,7 @@ app:
 
 site:
 	$(PY) scripts/export_web_model.py
+	$(PY) scripts/export_distributions.py
 	$(PY) scripts/build_site.py
 
 serve: site

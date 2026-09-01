@@ -15,4 +15,5 @@ jobs:
       # Rebuild the browser model so the parity test scores the CURRENT pickle,
       # not a stale export. Drift between them is exactly what this catches.
       - run: python scripts/export_web_model.py
+      - run: python scripts/export_distributions.py
       - run: python -m pytest tests/ -q
