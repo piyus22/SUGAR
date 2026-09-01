@@ -39,10 +39,25 @@ def load_model():
     error page — training on 79k rows takes a few seconds and is cached.
     """
     path = C.MODELS_DIR / "screening_model.pkl"
+    model = None
+    reason = "Model artifact not found"
+
     if path.exists():
-        model = joblib.load(path)
-    else:
-        with st.spinner("Model artifact not found — training it now (one-off, ~10s)…"):
+        try:
+            model = joblib.load(path)
+        except Exception as exc:  # noqa: BLE001 - any unpickling failure is recoverable
+            # A pickle is only portable across matching library versions. On a
+            # host whose numpy/scikit-learn/LightGBM differ from the build
+            # machine, joblib.load raises and — before this guard — took the
+            # whole app down with an unhandled exception at import time, which
+            # renders as a blank platform error page with no traceback of ours.
+            # Retraining is deterministic (seeded) and takes a few seconds, so
+            # degrading to it always beats failing to boot.
+            model = None
+            reason = f"Model artifact unreadable on this host ({type(exc).__name__})"
+
+    if model is None:
+        with st.spinner(f"{reason} — training it now (one-off, ~10s)…"):
             from sugar.data import load_analysis
             from sugar.features import get_xy
             from sugar.models import build_model, make_split
@@ -52,8 +67,11 @@ def load_model():
             split = make_split(X, y)
             model = build_model(list(X.columns))
             model.fit(split.X_train, split.y_train)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            joblib.dump(model, path)
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                joblib.dump(model, path)
+            except OSError:
+                pass  # read-only filesystem: keep the in-memory model anyway
 
     # Turn a silent encoding mismatch into a startup crash. This is the check
     # that the v1 app lacked, which let gender and smoking silently drop out.
