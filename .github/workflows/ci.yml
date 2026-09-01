@@ -1,0 +1,18 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -r requirements-dev.txt
+      # Rebuild the browser model so the parity test scores the CURRENT pickle,
+      # not a stale export. A drift between them is exactly what this catches.
+      - run: python scripts/export_web_model.py
+      - run: python -m pytest tests/ -q

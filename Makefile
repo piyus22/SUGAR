@@ -1,7 +1,7 @@
 # SUGAR — every number and figure in the repository is reproducible from `make all`.
-PY ?= python
+PY ?= python3
 
-.PHONY: help all audit train evaluate explain test app clean lint
+.PHONY: help all audit train evaluate explain test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -11,6 +11,8 @@ help:
 	@echo "make explain   stage 4 — SHAP attribution"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
+	@echo "make site      build the static site into site/"
+	@echo "make serve     build the static site and serve it locally"
 	@echo "make clean     delete generated artifacts"
 
 all: audit train evaluate explain
@@ -34,6 +36,14 @@ test:
 
 app:
 	$(PY) -m streamlit run app/streamlit_app.py
+
+site:
+	$(PY) scripts/export_web_model.py
+	$(PY) scripts/build_site.py
+
+serve: site
+	@echo "http://localhost:8000"
+	$(PY) -m http.server 8000 --directory site
 
 clean:
 	rm -f models/*.pkl models/*.npz reports/figures/*.png reports/tables/*

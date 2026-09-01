@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUGAR — auditing a diabetes benchmark</title>
+<meta name="description" content="A widely used medical ML benchmark reports 0.98 AUC. A four-line if statement matches it. This is the audit.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#129658;</text></svg>">
+<style>
+:root{
+  --bg:#fbfaf9; --panel:#ffffff; --ink:#17171a; --muted:#6a6a72; --faint:#8d8d95;
+  --rule:#e6e3df; --rule-strong:#d3cfc9;
+  --accent:#b3402a; --accent-soft:#fdf0ec;
+  --good:#1f6f4a; --good-soft:#eef6f1;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131315; --panel:#1a1a1d; --ink:#eceaea; --muted:#9c9ca6; --faint:#7d7d87;
+    --rule:#2a2a2f; --rule-strong:#3a3a41;
+    --accent:#e07358; --accent-soft:#2a1a15;
+    --good:#5cbf90; --good-soft:#14241c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{line-height:1.2;letter-spacing:-0.02em}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+nav .brand{font-weight:650;letter-spacing:-0.02em;margin-right:auto;font-size:15px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+@media(max-width:620px){nav .brand{display:none} nav .wrap{gap:16px;justify-content:space-between}}
+
+/* ---------- hero ---------- */
+header.hero{padding:72px 0 44px;border-bottom:1px solid var(--rule)}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px}
+h1{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:600;margin:0 0 22px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0}
+.lede strong{color:var(--ink);font-weight:600}
+
+/* ---------- stat tiles ---------- */
+.tiles{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:10px;overflow:hidden;margin:36px 0;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.tile{background:var(--panel);padding:18px 20px}
+.tile .n{font-size:29px;font-weight:640;letter-spacing:-0.03em;line-height:1.1}
+.tile .n.alert{color:var(--accent)}
+.tile .k{font-size:12.5px;color:var(--faint);margin-top:7px;line-height:1.45}
+
+/* ---------- sections ---------- */
+section{padding:60px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:var(--serif);font-size:31px;font-weight:600;margin:0 0 6px}
+h2 .num{font-family:var(--mono);font-size:13px;color:var(--accent);
+  display:block;margin-bottom:10px;letter-spacing:.1em}
+h3{font-size:17px;font-weight:640;margin:38px 0 12px}
+p{margin:0 0 18px;max-width:68ch}
+code{font-family:var(--mono);font-size:.87em;background:var(--rule);
+  padding:2px 5px;border-radius:4px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:16px 20px;border-radius:0 8px 8px 0;margin:26px 0}
+.callout p:last-child{margin:0}
+
+/* ---------- figures ---------- */
+figure{margin:30px 0}
+figure img{border:1px solid var(--rule);border-radius:8px;background:#fff}
+figcaption{font-size:13.5px;color:var(--faint);margin-top:10px;max-width:64ch}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto;margin:26px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:620;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--faint)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.win{color:var(--accent);font-weight:640}
+
+/* ---------- predictor ---------- */
+.calc{background:var(--panel);border:1px solid var(--rule);border-radius:12px;
+  padding:26px;margin:28px 0}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{width:100%;padding:9px 11px;font:inherit;font-size:14.5px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule-strong);border-radius:7px}
+.val{font-family:var(--mono);font-size:13px;color:var(--ink);float:right;font-weight:600}
+.checks{display:flex;gap:24px;flex-wrap:wrap;margin-top:4px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:14.5px;
+  color:var(--ink);font-weight:500;cursor:pointer;margin:0}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+
+.result{margin-top:26px;padding-top:24px;border-top:1px solid var(--rule);
+  display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
+.result .big{font-size:46px;font-weight:660;letter-spacing:-0.035em;line-height:1}
+.verdict{font-size:14.5px;padding:7px 13px;border-radius:99px;font-weight:600}
+.verdict.flag{background:var(--accent-soft);color:var(--accent)}
+.verdict.clear{background:var(--good-soft);color:var(--good)}
+.note{font-size:13.5px;color:var(--faint);margin-top:16px;max-width:64ch}
+
+.sens{margin-top:26px}
+.sens .row{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;
+  align-items:center;padding:7px 0;font-size:13.5px}
+.sens .nm{color:var(--muted)}
+.bar{position:relative;height:7px;background:var(--rule);border-radius:99px}
+.bar i{position:absolute;top:0;height:100%;background:var(--accent);
+  border-radius:99px;opacity:.8}
+.sens .rg{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+@media(max-width:560px){.sens .row{grid-template-columns:96px 1fr 66px}}
+
+.disclaim{border:1px solid var(--rule-strong);border-radius:10px;padding:18px 22px;
+  font-size:13.5px;color:var(--muted);margin-top:30px}
+.disclaim strong{color:var(--ink)}
+footer{padding:44px 0 64px;font-size:13.5px;color:var(--faint)}
+footer a{color:var(--muted)}
+.loading{color:var(--faint);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">SUGAR</span>
+  <a href="#leak">The leak</a>
+  <a href="#model">The honest model</a>
+  <a href="#try">Try it</a>
+  <a href="https://github.com/piyus22/SUGAR">GitHub&nbsp;↗</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Dataset forensics</div>
+  <h1>A benchmark that grades its own homework</h1>
+  <p class="lede">A widely used medical ML dataset reports <strong>0.978 ROC AUC</strong>.
+  A four-line <code>if</code> statement matches it — and beats it on accuracy. This is the audit:
+  what the leak is, why correlation analysis cannot see it, and what an honest model looks like
+  once the leak is removed.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="n alert">64%</div>
+      <div class="k">of labels fixed exactly by two columns</div></div>
+    <div class="tile"><div class="n">0.978</div>
+      <div class="k">published ROC AUC, all features</div></div>
+    <div class="tile"><div class="n">0.322</div>
+      <div class="k">PR-AUC once the leak is removed, from 0.881</div></div>
+    <div class="tile"><div class="n">18</div>
+      <div class="k">distinct HbA1c values across 100,000 patients</div></div>
+  </div>
+</div></header>
+
+<section id="leak"><div class="wrap">
+  <h2><span class="num">01</span>The leak</h2>
+  <p><code>HbA1c_level</code> and <code>blood_glucose_level</code> are the laboratory criteria
+  clinicians use to <em>diagnose</em> diabetes, so some association is expected. What is not
+  expected is that each takes only 18 distinct values across 100,000 patients,
+  and that the outcome is constant across most of them.</p>
+
+  <p>Above <code>HbA1c ≥ 6.8</code>, every patient is diabetic — across all
+  6 distinct values in that range. At or below <code>5.0</code>, across
+  5 values, none are. There is no transition band. Real biomarkers do not
+  behave this way; generated labels do.</p>
+
+  <figure>
+    <img src="assets/01_leakage_step_function.png" alt="P(diabetes) by HbA1c and glucose, showing step functions">
+    <figcaption>P(diabetes) against each diagnostic column. Not a gradient — a step.</figcaption>
+  </figure>
+
+  <h3>Why correlation analysis cannot see it</h3>
+  <p>This is the part worth carrying to other projects. <code>HbA1c_level</code> correlates just
+  <strong>0.40</strong> with the outcome, which reads as medically sensible — while
+  determining <strong>42%</strong> of rows outright. Correlation averages over a
+  feature's whole range, and the leak lives in the tails. A gradient-boosted tree does not
+  average; it partitions, and it finds a pure region on the first split.</p>
+
+  <div class="callout"><p>The right question is not <em>how strongly does this feature
+  correlate?</em> but <strong>is there any band of this feature in which the outcome never
+  varies?</strong></p></div>
+
+  <figure>
+    <img src="assets/02_determinism_share.png" alt="Share of rows determined by each column">
+    <figcaption>Share of rows whose label is fixed outright by each column, alone and combined.
+    Together they settle 64,223 of 100,000 rows — 64% of the benchmark,
+    and 67% of all positive cases.</figcaption>
+  </figure>
+
+  <h3>Other fingerprints of a generated dataset</h3>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Finding</th><th class="n">Count</th></tr></thead>
+    <tbody>
+      <tr><td>Exact duplicate rows (would straddle train/test)</td><td class="n">3,854</td></tr>
+      <tr><td>Identical patients with <em>contradictory</em> labels</td><td class="n">91</td></tr>
+      <tr><td><code>bmi</code> exactly 27.32 — mean imputation published as data</td>
+        <td class="n">25,495 (25.5%)</td></tr>
+      <tr><td>Patients under 18 in a type-2 diabetes cohort</td><td class="n">17,219</td></tr>
+      <tr><td>Age of the youngest &ldquo;patient&rdquo;, in years</td><td class="n">0.08</td></tr>
+      <tr><td><code>gender = "Other"</code></td><td class="n">18</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Applying the real ADA diagnostic criteria (HbA1c ≥ 6.5 or glucose ≥ 126) to this data gives
+  <strong>11%</strong> precision. The generator did not use clinical thresholds —
+  it invented its own.</p>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <h2><span class="num">02</span>The honest model</h2>
+
+  <div class="tiles">
+    <div class="tile"><div class="n">0.978</div><div class="k">ROC AUC — all features (as published)</div></div>
+    <div class="tile"><div class="n">0.797</div><div class="k">ROC AUC — no diagnostic columns (-0.181)</div></div>
+    <div class="tile"><div class="n alert">0.322</div><div class="k">PR-AUC — the metric that matters (-0.560)</div></div>
+  </div>
+
+  <p>Removing the two diagnostic columns is the whole experiment. ROC AUC falls from
+  0.978 to 0.797, which looks survivable. But PR-AUC falls from 0.881 to
+  0.322 — from strong to barely above the no-skill floor at 10.6% prevalence.
+  <strong>The defensible model is the second one.</strong></p>
+
+  <figure>
+    <img src="assets/03_performance_cliff.png" alt="Performance with and without the diagnostic columns">
+    <figcaption>The same model, with and without the two diagnostic columns.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/08_shap_attribution.png" alt="SHAP attribution for both models">
+    <figcaption>Where each model looks. The leaky model reads the label; the screening model reads the patient.</figcaption>
+  </figure>
+
+  <h3>Are the probabilities honest?</h3>
+  <p>Calibration error is 0.006 without resampling and 0.146 with SMOTE. SMOTE
+  buys recall and destroys the probability scale — which matters the moment a number is shown to
+  a clinician as &ldquo;your risk is 12%&rdquo;.</p>
+  <figure>
+    <img src="assets/04_calibration.png" alt="Calibration curves">
+    <figcaption>Predicted against observed risk. SMOTE buys recall and destroys calibration.</figcaption>
+  </figure>
+
+  <h3>Where should the threshold sit?</h3>
+  <figure>
+    <img src="assets/05_threshold.png" alt="Threshold sweep">
+    <figcaption>Precision, recall and cost across the threshold range. Chosen on validation only — the test set is touched once.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/06_decision_curve.png" alt="Decision curve analysis">
+    <figcaption>Net benefit against treat-all and treat-none — is acting on this model better than the default policy?</figcaption>
+  </figure>
+
+  <h3>Does it work equally well for everyone?</h3>
+  <figure>
+    <img src="assets/07_subgroups.png" alt="Subgroup performance">
+    <figcaption>Performance within strata. Overall AUC overstates what holds inside any one age band.</figcaption>
+  </figure>
+
+  <div class="callout"><p>What survives: on identical inputs the leakage-free model still beats
+  the published ADA risk questionnaire — PR-AUC <strong>0.324 [0.303, 0.347]</strong> against
+  <strong>0.260 [0.244, 0.277]</strong>. The intervals do not overlap.</p></div>
+</div></section>
+
+<section id="try"><div class="wrap">
+  <h2><span class="num">03</span>Try the model</h2>
+  <p>The screening model at its frozen operating point of <code>p ≥ 0.071</code>, chosen
+  on validation data and never on the test set. It sees no laboratory values. Everything below runs
+  in your browser — the 0.79 MB tree ensemble is scored client-side, with no server.</p>
+
+  <div class="calc">
+    <div class="grid">
+      <div>
+        <label for="age">Age <span class="val" id="age-v">55</span></label>
+        <input type="range" id="age" min="18" max="90" value="55" step="1">
+      </div>
+      <div>
+        <label for="bmi">BMI <span class="val" id="bmi-v">31.0</span></label>
+        <input type="range" id="bmi" min="15" max="55" value="31" step="0.1">
+      </div>
+      <div>
+        <label for="gender">Sex</label>
+        <select id="gender"><option>Female</option><option>Male</option><option>Other</option></select>
+      </div>
+      <div>
+        <label for="smoking">Smoking history</label>
+        <select id="smoking">
+          <option value="never">Never smoked</option>
+          <option value="No Info">Not reported</option>
+          <option value="former">Former smoker</option>
+          <option value="current">Current smoker</option>
+          <option value="ever">Ever smoked</option>
+          <option value="not current">Not currently smoking</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks" style="margin-top:18px">
+      <label><input type="checkbox" id="htn"> Hypertension</label>
+      <label><input type="checkbox" id="chd"> Heart disease</label>
+    </div>
+
+    <div class="result" id="result"><span class="loading">Loading model…</span></div>
+    <p class="note" id="note"></p>
+
+    <div class="sens" id="sens"></div>
+  </div>
+
+  <div class="disclaim">
+    <strong>This is not a diagnostic tool.</strong> It is a worked example of label leakage.
+    The model is trained on a synthetic public dataset, is not validated on real patients, is not
+    a medical device, and is not for clinical use. See the
+    <a href="https://github.com/piyus22/SUGAR/blob/main/MODEL_CARD.md">model card</a> for the full
+    list of limitations.
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Every number on this page is read at build time from the same tables
+  <code>make all</code> produces — nothing here is hand-typed.
+  Browser scoring is asserted identical to the Python pipeline to within 1e-12 by
+  <code>tests/test_web_parity.py</code>.</p>
+  <p><a href="https://github.com/piyus22/SUGAR">Repository</a> ·
+     <a href="https://github.com/piyus22/SUGAR/blob/main/FINDINGS.md">Findings</a> ·
+     <a href="https://github.com/piyus22/SUGAR/blob/main/MODEL_CARD.md">Model card</a> ·
+     <a href="https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset">Dataset</a></p>
+</div></footer>
+
+<script type="module">
+import { predictProba, sensitivity } from "./js/predict.js";
+
+const THRESHOLD = 0.071;
+const el = id => document.getElementById(id);
+const SWEEPS = {
+  gender: ["Female","Male","Other"],
+  smoking_history: ["never","No Info","former","current","ever","not current"],
+  hypertension: [0,1], heart_disease: [0,1],
+  age: [25,40,55,70,85], bmi: [20,25,30,35,42],
+};
+const LABEL = {age:"Age", bmi:"BMI", gender:"Sex", smoking_history:"Smoking",
+               hypertension:"Hypertension", heart_disease:"Heart disease"};
+let MODEL = null;
+
+const patient = () => ({
+  age: +el("age").value, bmi: +el("bmi").value,
+  gender: el("gender").value, smoking_history: el("smoking").value,
+  hypertension: el("htn").checked ? 1 : 0,
+  heart_disease: el("chd").checked ? 1 : 0,
+});
+
+function render() {
+  el("age-v").textContent = el("age").value;
+  el("bmi-v").textContent = (+el("bmi").value).toFixed(1);
+  if (!MODEL) return;
+
+  const p = patient();
+  const prob = predictProba(MODEL, p);
+  const flagged = prob >= THRESHOLD;
+
+  el("result").innerHTML =
+    `<span class="big">${(prob*100).toFixed(1)}%</span>` +
+    `<span class="verdict ${flagged ? "flag" : "clear"}">` +
+    `${flagged ? "Above" : "Below"} the screening threshold (${(THRESHOLD*100).toFixed(1)}%)</span>`;
+  el("note").textContent = flagged
+    ? `At this threshold the model finds 84% of true cases and 20% of its flags are real — a confirmatory HbA1c test would be indicated. Both figures are from a held-out test set.`
+    : `At this threshold the model finds 84% of true cases and 20% of its flags are real. Both figures are from a held-out test set.`;
+
+  // Per-field range of movement. A flat row would mean the model ignores that field
+  // — the exact failure that shipped in v1 of this project's app.
+  const rows = sensitivity(MODEL, p, SWEEPS);
+  const byField = {};
+  for (const r of rows) (byField[r.field] ??= []).push(r.delta);
+  const spans = Object.entries(byField).map(([f, ds]) =>
+    ({ f, lo: Math.min(...ds), hi: Math.max(...ds) }));
+  const widest = Math.max(...spans.map(s => s.hi - s.lo), 1e-9);
+
+  el("sens").innerHTML =
+    `<h3 style="margin:0 0 10px">How the estimate moves if one input changes</h3>` +
+    spans.map(s => {
+      const pct = ((s.hi - s.lo) / widest) * 100;
+      return `<div class="row"><span class="nm">${LABEL[s.f]}</span>` +
+             `<span class="bar"><i style="left:0;width:${pct.toFixed(1)}%"></i></span>` +
+             `<span class="rg">${((s.hi - s.lo)*100).toFixed(1)} pp</span></div>`;
+    }).join("");
+}
+
+for (const id of ["age","bmi","gender","smoking","htn","chd"])
+  el(id).addEventListener("input", render);
+render();
+
+fetch("./model.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(m => { MODEL = m; render(); })
+  .catch(e => {
+    el("result").innerHTML =
+      `<span class="loading">Could not load the model (${e.message}). ` +
+      `If you opened this file directly, serve the folder over HTTP instead.</span>`;
+  });
+</script>
+</body>
+</html>
