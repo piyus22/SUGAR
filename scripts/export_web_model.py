@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from sugar import config as C  # noqa: E402
 
-OUT = ROOT / "site" / "model.json"
+SITE = ROOT / "site"
+MODELS = {"screening_model.pkl": "model.json", "leaky_model.pkl": "model_full.json"}
 
 
 def _node(n: dict) -> dict:
@@ -38,8 +39,8 @@ def _node(n: dict) -> dict:
     }
 
 
-def main() -> None:
-    model = joblib.load(C.MODELS_DIR / "screening_model.pkl")
+def export(pkl_name: str, out_name: str) -> None:
+    model = joblib.load(C.MODELS_DIR / pkl_name)
     pre, clf = model.named_steps["pre"], model.named_steps["clf"]
 
     num_cols = list(pre.transformers_[0][2])
@@ -52,6 +53,7 @@ def main() -> None:
 
     payload = {
         "schema": 1,
+        "source": pkl_name,
         "n_features": int(clf.booster_.num_feature()),
         # Column order out of the ColumnTransformer: numeric block, then the
         # one-hot block in category order. This IS the model's input order.
@@ -67,18 +69,24 @@ def main() -> None:
             "categories": [[str(c) for c in arr] for arr in ohe.categories_],
         },
         "trees": trees,
-        # LightGBM binary objective carries a sigmoid coefficient; read it rather
-        # than assuming 1.0.
+        # LightGBM's binary objective carries a sigmoid coefficient; read it
+        # rather than assuming 1.0.
         "sigmoid": float(
             next((p.split(":")[1] for p in dumped["objective"].split() if p.startswith("sigmoid:")), 1.0)
         ),
         "objective": dumped["objective"],
     }
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    print(f"[web] {OUT.relative_to(ROOT)}  {OUT.stat().st_size/1e6:.2f} MB  "
-          f"{len(trees)} trees, {payload['n_features']} features, objective={payload['objective']!r}")
+    out = SITE / out_name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(f"[web] {out.relative_to(ROOT)}  {out.stat().st_size/1e6:.2f} MB  "
+          f"{len(trees)} trees, {payload['n_features']} features  <- {pkl_name}")
+
+
+def main() -> None:
+    for pkl_name, out_name in MODELS.items():
+        export(pkl_name, out_name)
 
 
 if __name__ == "__main__":

@@ -22,16 +22,24 @@ sys.path.insert(0, str(ROOT / "src"))
 from sugar import config as C  # noqa: E402
 from sugar.serving import GENDER_CHOICES, SMOKING_CHOICES, Patient, predict_risk  # noqa: E402
 
-MODEL_JSON = ROOT / "site" / "model.json"
 SCORER = ROOT / "scripts" / "score_web_model.mjs"
+
+# (browser artifact, pickle, feature set). Both models the site can run are
+# checked -- the screening model behind the default predictor, and the leaky
+# model behind the "add lab values" comparison.
+MODELS = [
+    ("model.json", "screening_model.pkl", "screening"),
+    ("model_full.json", "leaky_model.pkl", "all"),
+]
 
 pytestmark = [
     pytest.mark.skipif(shutil.which("node") is None, reason="node not installed"),
-    pytest.mark.skipif(not MODEL_JSON.exists(), reason="run scripts/export_web_model.py first"),
+    pytest.mark.skipif(not (ROOT / "site" / "model.json").exists(),
+                       reason="run scripts/export_web_model.py first"),
 ]
 
 
-def _random_patients(n: int, seed: int = 0) -> list[dict]:
+def _random_patients(n: int, seed: int = 0, labs: bool = False) -> list[dict]:
     rng = np.random.default_rng(seed)
     genders = list(GENDER_CHOICES.values())
     smokes = list(SMOKING_CHOICES.values())
@@ -45,37 +53,53 @@ def _random_patients(n: int, seed: int = 0) -> list[dict]:
             "gender": str(rng.choice(genders)),
             "smoking_history": str(rng.choice(smokes)),
         })
+        if labs:
+            out[-1]["HbA1c_level"] = round(float(rng.uniform(3.5, 9.0)), 1)
+            out[-1]["blood_glucose_level"] = round(float(rng.uniform(80, 300)), 0)
     return out
 
 
-def _score_js(patients: list[dict]) -> list[float]:
+def _score_js(patients: list[dict], model_json: str = "model.json") -> list[float]:
     proc = subprocess.run(
         ["node", str(SCORER)],
-        input=json.dumps({"patients": patients}),
+        input=json.dumps({"model": model_json, "patients": patients}),
         capture_output=True, text=True, cwd=ROOT, check=True,
     )
     return json.loads(proc.stdout)["probabilities"]
 
 
-def _score_py(patients: list[dict]) -> list[float]:
+def _score_py(patients: list[dict], pkl: str = "screening_model.pkl",
+              feature_set: str = "screening") -> list[float]:
+    """Score through the real pipeline, using the same column order it was fit on."""
     import joblib
-    model = joblib.load(C.MODELS_DIR / "screening_model.pkl")
-    return [
-        predict_risk(model, Patient(
-            age=p["age"], gender=p["gender"], bmi=p["bmi"],
-            hypertension=bool(p["hypertension"]),
-            heart_disease=bool(p["heart_disease"]),
-            smoking_history=p["smoking_history"],
-        ), 0.5)["probability"]
-        for p in patients
-    ]
+    import pandas as pd
+    model = joblib.load(C.MODELS_DIR / pkl)
+    X = pd.DataFrame(patients)[C.FEATURE_SETS[feature_set]]
+    return [float(v) for v in model.predict_proba(X)[:, 1]]
 
 
-def test_js_matches_python_across_the_input_space():
-    patients = _random_patients(2000)
-    js, py = np.array(_score_js(patients)), np.array(_score_py(patients))
+@pytest.mark.parametrize("model_json,pkl,feature_set", MODELS)
+def test_js_matches_python_across_the_input_space(model_json, pkl, feature_set):
+    patients = _random_patients(2000, labs=(feature_set == "all"))
+    js = np.array(_score_js(patients, model_json))
+    py = np.array(_score_py(patients, pkl, feature_set))
     worst = float(np.abs(js - py).max())
-    assert worst < 1e-12, f"JS/Python disagree by {worst:.3e}"
+    assert worst < 1e-12, f"{model_json}: JS/Python disagree by {worst:.3e}"
+
+
+def test_the_leak_is_visible_in_the_browser():
+    """The comparison the site is built around must actually reproduce.
+
+    A patient above the generator's cut-point is called ~certain by the leaky
+    model and merely elevated by the screening model. If this collapses, the
+    side-by-side has stopped demonstrating anything.
+    """
+    p = {"age": 55, "bmi": 31.0, "hypertension": 0, "heart_disease": 0,
+         "gender": "Female", "smoking_history": "never"}
+    screening = _score_js([p], "model.json")[0]
+    full = _score_js([{**p, "HbA1c_level": 6.9, "blood_glucose_level": 155}], "model_full.json")[0]
+    assert full > 0.95, f"leaky model should be near-certain above the cut-point, got {full:.3f}"
+    assert screening < 0.30, f"screening model should be uncertain, got {screening:.3f}"
 
 
 @pytest.mark.parametrize("extreme", [

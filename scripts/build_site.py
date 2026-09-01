@@ -69,6 +69,9 @@ def build_context() -> dict[str, str]:
         "FRAC_DETERMINED": f"{j['frac_determined']:.0%}",
         "FRAC_POS_DETERMINED": f"{j['frac_positives_determined']:.0%}",
         "N_DETERMINED": _fmt(j["n_determined"]),
+        "N_AMBIGUOUS": _fmt(j["n_ambiguous"]),
+        "AMBIG_PREV": f"{j['ambiguous_prevalence']:.1%}",
+        "FRAC_AMBIGUOUS": f"{1 - j['frac_determined']:.0%}",
         "HBA1C_DISTINCT": str(q["hba1c_distinct"]),
         # Only the values at or above the cut-point are pure, not all 18.
         "HBA1C_PURE_POS_N": str(len(ast.literal_eval(hba1c["pure_positive_values"]))),
