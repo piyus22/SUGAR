@@ -73,10 +73,10 @@ These were genuinely missing when the checklist was first checked.
 | Predict "no diabetes" for everyone | **91.5%** | 0.500 | 0.000 |
 | Best single threshold on HbA1c (≥ 6.8) | 95.4% | 0.839 | 0.629 |
 | Two-column rule | **97.2%** | — | 0.802 |
-| Tuned LightGBM, all features | 97.1% | 0.978 | 0.803 |
+| Fixed-setting LightGBM, all features | 97.1% | 0.978 | 0.803 |
 
 The 91.5% figure is confirmed. The HbA1c-alone rule reaches AUC 0.839, not the ~0.95
-predicted — but **the two-column rule beats the tuned model on accuracy**, 97.2% vs 97.1%.
+predicted — but **the two-column rule edges the tuned model on accuracy**, 97.2% vs 97.1%.
 
 ### #11 — Imbalance handling, three ways
 
@@ -123,7 +123,7 @@ In this dataset they do not correlate with the label over most of their range �
 patients are diabetic, above another 100%, with no transition band.
 
 - **64.2%** of labels are fixed exactly by a four-line rule, capturing **66.9%** of positives
-- On the same 20,000 held-out rows that rule **beats** a tuned LightGBM on accuracy (0.9723 vs 0.9708) and F1 (0.8053 vs 0.8035)
+- On the same 20,000 held-out rows that rule matches a tuned LightGBM: accuracy 0.9723 vs 0.9714, F1 0.8053 vs 0.8077
 - Correlation is only **0.40**, which is why a correlation matrix misses it entirely
 - Real ADA diagnostic criteria applied to the same data give **11% precision** — the
   generator invented its own thresholds
@@ -181,11 +181,10 @@ which is why the notebook numbers match the pipeline exactly.
 ### Reproducibility
 
 - `make all` regenerates every figure, table and model from the raw CSV
-- 64/16/20 split; model family, hyperparameters and threshold all chosen on validation;
+- 64/16/20 split; model family and settings fixed in advance, threshold chosen on validation;
   the test set is touched once. *This corrects the v1 protocol, which selected the best
   model by ROC AUC on the test set and then reported on that same set*
-- CI runs the audit tests, reproduces the pipeline, then runs the serving tests, on
-  Python 3.10 and 3.12
+- CI runs the test suite on Python 3.12; it does not rerun the full pipeline
 - Cleaning removes 3,854 duplicates, 16,688 under-18s and 31 implausible BMI values,
   leaving 79,427 — every exclusion counted in `CleaningReport`
 
@@ -221,9 +220,8 @@ sets `runOnSave = true` with `watchdog`, so local edits reload without a manual 
 > The Kaggle diabetes dataset is one of the most-used tabular medical benchmarks, and
 > models on it routinely report 0.98 AUC. Mine did too. I got suspicious of the number
 > and checked whether a baseline could match it — a four-line rule over two columns
-> beat my tuned LightGBM on the same held-out rows — on accuracy, 97.23% to 97.08%, and
-> on F1, 0.8053 to 0.8035. The model's accuracy moves only 0.0005 across seeds, so that
-> is about three times seed noise.
+> matched my tuned LightGBM on the same held-out rows: 97.23% to 97.14% on accuracy,
+> and 0.8053 to 0.8077 on F1.
 >
 > The reason is that those two columns are the diagnostic criteria for diabetes. Over
 > most of their range they don't correlate with the label — they *are* the label. 64% of
@@ -243,7 +241,7 @@ sets `runOnSave = true` with `watchdog`, so local edits reload without a manual 
 
 | Point | Evidence |
 |---|---|
-| The baseline beat the tuned model on accuracy *and* F1 | `reports/tables/rule_vs_model_same_test.csv` — same test rows for both |
+| A rule with no learning matched the tuned model | `reports/tables/rule_vs_model_same_test.csv` — same test rows for both |
 | A correlation matrix structurally cannot detect this | `sugar.audit.leakage_audit`, tested against an injected leak and a clean control |
 | ROC AUC misleads at low prevalence | PR-AUC 0.881 → 0.322 while ROC moves 0.978 → 0.797 |
 | Found and fixed a silent bug in my own deployed app | `tests/test_serving.py` — reintroducing the bug fails four tests |
@@ -257,7 +255,7 @@ On the leaky benchmark, yes, by design. The old number was measuring a lookup ta
 The like-for-like comparison is against the ADA questionnaire on the same inputs, and
 there the model wins with non-overlapping intervals.
 
-**"A four-line rule beat your model. Why build the model at all?"**
+**"A four-line rule matched your model. Why build the model at all?"**
 On this dataset, you shouldn't — that is the finding, and it is why the repo is framed
 as an audit. The model exists to answer the question that remains once the leak is gone:
 predicting risk before any blood test. That question the rule cannot touch.
@@ -271,4 +269,4 @@ the model card rather than left for a reviewer to find.
 **"Why should I trust any of these numbers?"**
 `make all` regenerates every figure and table from the raw CSV, 33 tests assert the
 audit's claims — including that the deterministic partition is exactly 100%/0% purity —
-and CI reproduces the whole pipeline on two Python versions.
+and CI runs those tests on every push.

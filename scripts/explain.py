@@ -108,7 +108,7 @@ viz.fig_title(fig,
     "Share of total mean |SHAP| per feature. Red marks the diagnostic criteria. Strip them out and the\n"
     "model redistributes onto age, BMI and comorbidity — the factors a screening tool is supposed to use.",
     x=0.045, y=1.0)
-viz.footnote(fig, f"TreeSHAP on {SAMPLE:,} held-out patients. One-hot columns are summed back to their "
+viz.footnote(fig, f"TreeSHAP on {SAMPLE:,} patients sampled from the analysis cohort, including training rows. One-hot columns are summed back to their "
                   "source variable so the two panels are directly comparable.")
 viz.save(fig, "08_shap_attribution.png")
 

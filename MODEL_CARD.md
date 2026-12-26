@@ -65,7 +65,7 @@ The two exclusions are the central design decision. Including them yields 0.98 A
 | Item | |
 |---|---|
 | Split | 64 / 16 / 20 train / validation / test, stratified on outcome, random |
-| Selection discipline | Model family, hyperparameters and decision threshold all chosen on **validation**. The test set is evaluated once |
+| Selection discipline | Model family and settings fixed in advance; decision threshold chosen on **validation**. The test set is used only for reporting |
 | Preprocessing | Median imputation + standardisation (numeric); mode imputation + one-hot (categorical). Fit **inside** the pipeline, so statistics never cross folds |
 | Algorithm | LightGBM, 300 trees, learning rate 0.05, defaults otherwise |
 | Class imbalance | **No resampling.** Handled by threshold selection instead. SMOTE and class weights were both tested and rejected on calibration grounds (§6) |
@@ -202,8 +202,8 @@ No race, ethnicity, or socioeconomic variables exist in the dataset, so those ax
 |---|---|
 | Retraining | None planned; the dataset is static and synthetic |
 | Monitoring | Not applicable — not deployed for clinical use |
-| Regression protection | 33 tests in CI, including the serving-contract suite that catches the v1 encoding bug |
-| Reproducibility | `make all` regenerates every artifact from the raw CSV; CI runs it on Python 3.10 and 3.12 |
+| Regression protection | The test suite runs in CI, including the serving-contract suite that catches the v1 encoding bug |
+| Reproducibility | `make all` regenerates every artifact from the raw CSV; CI runs the tests on Python 3.12 but does not rerun the full pipeline |
 
 ---
 
@@ -219,7 +219,7 @@ The demo application carries a non-diagnostic disclaimer, presents the leakage f
 
 Summarised here because TRIPOD+AI requires outcome definition to be stated, and here it cannot be.
 
-`HbA1c_level` and `blood_glucose_level` each take 18 distinct values. Below one cut-point the outcome is 0% across every value; above another it is 100%. A four-line rule reproduces **64.2%** of all labels exactly and captures **66.9%** of positives, and on the same held-out rows it **beats** a tuned LightGBM on both accuracy (0.9723 vs 0.9708) and F1 (0.8053 vs 0.8035). Real ADA criteria applied to the same data give 11% precision, so the generator's thresholds are invented.
+`HbA1c_level` and `blood_glucose_level` each take 18 distinct values. Below one cut-point the outcome is 0% across every value; above another it is 100%. A four-line rule reproduces **64.2%** of all labels exactly and captures **66.9%** of positives, and on the same held-out rows it matches a tuned LightGBM: accuracy 0.9723 vs 0.9714, F1 0.8053 vs 0.8077. Real ADA criteria applied to the same data give 11% precision, so the generator's thresholds are invented.
 
 Full evidence: **[FINDINGS.md](FINDINGS.md)**. Assertions: [`tests/test_audit.py`](tests/test_audit.py).
 

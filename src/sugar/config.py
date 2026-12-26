@@ -31,6 +31,19 @@ CV_FOLDS = 5
 
 TARGET = "diabetes"
 
+# Best parameters from the v1 randomised search (30 iterations, 3-fold CV on the
+# 80% training split), read back from the saved v1 pipeline. Recorded here so the
+# "tuned" comparison scores the tuned model and not a fixed-setting stand-in.
+V1_TUNED_PARAMS = {
+    "n_estimators": 330,
+    "learning_rate": 0.09832802589188683,
+    "max_depth": 4,
+    "num_leaves": 47,
+    "min_child_samples": 37,
+    "subsample": 0.7088528997538541,
+    "colsample_bytree": 0.7666039791481465,
+}
+
 # --------------------------------------------------------------------------- #
 # Feature sets
 # --------------------------------------------------------------------------- #
