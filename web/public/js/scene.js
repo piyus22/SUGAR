@@ -12,10 +12,10 @@ export function place(w, h, heroEnd, radii) {
   const foot = h * 0.07;
   const clock = foot + 56;
   const tall = w / h < 0.85;
-  // The whole cell shows, centred in the space under the tagline.
-  const below = heroEnd + 24, space = h - below;
-  const cell = Math.min(w * (tall ? 0.42 : 0.36), (space - 16) / 1.95);
-  const A = [w / 2, below + space * (tall ? 0.45 : 0.5), cell, Math.max(tall ? 0.8 : 1, cell / 480)];
+  // The whole cell shows, with clear space on every side. Tilted, it hangs a little below its own centre.
+  const space = h - heroEnd;
+  const cell = Math.min(w * (tall ? 0.33 : 0.2), space * 0.35);
+  const A = [w / 2, heroEnd + space / 2 - cell * 0.12, cell, Math.max(tall ? 0.8 : 1, cell / 480)];
 
   // Groups stand on a shared line with their labels beneath. On a tall screen the largest has its own line.
   const half = 60, room = h - CAPTION - clock;
