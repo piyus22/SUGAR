@@ -76,5 +76,5 @@ NHANES 1999-2018, ten two-year cycles of a US health survey, linked to death rec
 ## Where it is
 
 `src/sugar/nhanes.py` builds the cohort. `scripts/survival_analysis.py`, `scripts/adjusted_survival.py`
-and `scripts/cox_diagnostics.R` run the analysis. Results are in the
-[README](../README.md#survival-with-diabetes-real-people-real-deaths).
+and `scripts/cox_diagnostics.R` run the analysis. The numbers are in the
+[detailed results](results.md#survival-with-diabetes-real-people-real-deaths).
