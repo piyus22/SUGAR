@@ -12,8 +12,10 @@ export function place(w, h, heroEnd, radii) {
   const foot = h * 0.07;
   const clock = foot + 56;
   const tall = w / h < 0.85;
-  const cell = tall ? Math.min(w * 0.6, h * 0.34) : Math.min(w * 0.42, h * 0.6);
-  const A = [w / 2, Math.max(h * (tall ? 0.64 : 0.8), heroEnd + 24 + cell * 0.8), cell, tall ? Math.max(0.8, cell / 400) : Math.max(1, cell / 480)];
+  // Turned to any angle, the molecule stays within 0.95 radii above its centre and 1.09 below and to the sides.
+  const below = heroEnd + 24, space = h - below;
+  const cell = tall ? Math.min(w * 0.45, space / 2.1) : Math.min(w * 0.4, space / 1.45);
+  const A = [w / 2, below + cell * 0.95 + (tall ? Math.max(0, space - cell * 2.04) * 0.4 : 0), cell, Math.max(tall ? 0.8 : 1, cell / 480)];
 
   // Groups stand on a shared line with their labels beneath. On a tall screen the largest has its own line.
   const half = 60, room = h - CAPTION - clock;

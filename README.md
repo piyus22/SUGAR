@@ -6,7 +6,7 @@ those answers can be trusted.
 
 ### [Open the app](https://sugar.piyus23-pm.workers.dev/)
 
-[![The app: a red blood cell made of 48,249 people](docs/images/app-home.jpg)](https://sugar.piyus23-pm.workers.dev/)
+[![The app: hemoglobin made of 48,249 people](docs/images/app-home.jpg)](https://sugar.piyus23-pm.workers.dev/)
 
 [![CI](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml/badge.svg)](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml)
 
@@ -28,7 +28,7 @@ those answers can be trusted.
 
 Both models run in the browser, so nothing a visitor enters is sent anywhere.
 
-- **Home.** A red blood cell breaks into one point per person. They sort by diabetes status, and fall as people die over ten years.
+- **Home.** Hemoglobin, the protein whose sugar the HbA1c test measures, breaks into one point per person. They sort by diabetes status, and fall as people die over ten years.
   The curves are not adjusted for age, and people with diabetes are older, so most of the gap is age.
 - **Tool.** A 10-year survival estimate, the risk of undiagnosed diabetes, and a Kaplan-Meier plot
   from simulated groups, your own `time,event,group` rows, or NHANES.
@@ -101,4 +101,5 @@ Also: the [benchmark findings](FINDINGS.md), [model card for the benchmark model
 
 Built by [Piyus Mohanty](https://www.linkedin.com/in/piyus-mohanty/). MIT licence. The app uses
 [Three.js](https://threejs.org) (MIT), [GSAP](https://gsap.com/standard-license), [Lenis](https://github.com/darkroomengineering/lenis) (MIT), and the
-Hedvig Letters Serif and Figtree fonts (SIL Open Font License).
+Hedvig Letters Serif and Figtree fonts (SIL Open Font License). The hemoglobin is drawn from the measured
+structure [PDB 4HHB](https://www.rcsb.org/structure/4HHB) by `scripts/hemoglobin_shape.py`.

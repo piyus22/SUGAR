@@ -3,7 +3,7 @@ import { kmTool } from "./km.js";
 import { adaPoints, survivalCurve, undiagnosedRisk } from "./models.js";
 
 export const $ = (s) => document.querySelector(s);
-const load = async (name) => {
+export const load = async (name) => {
   const r = await fetch(new URL(`../data/${name}.json`, import.meta.url));
   if (!r.ok) throw new Error(`${name}: ${r.status}`);
   return r.json();

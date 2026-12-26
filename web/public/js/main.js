@@ -1,4 +1,4 @@
-import { $, calm, smoothScroll, start } from "./core.js";
+import { $, calm, load, smoothScroll, start } from "./core.js";
 import { place } from "./scene.js";
 
 const { gsap, ScrollTrigger } = window;
@@ -72,9 +72,9 @@ function paint(seconds = 0) {
 async function begin(results) {
   curves = results.survival[0].curves;
   try {
-    const { cells, RADII } = await import("./cells.js");
+    const [{ cells, RADII }, shape] = await Promise.all([import("./cells.js"), load("hemoglobin")]);
     radii = RADII;
-    scene = cells($("#cells"), curves);
+    scene = cells($("#cells"), curves, shape);
   } catch (error) {
     console.error("The home page picture could not be drawn.", error);
     document.documentElement.classList.add("is-still");
@@ -102,7 +102,7 @@ async function begin(results) {
     const to = { x: gsap.quickTo(lean, "x", { duration: 1.2, ease: "power3" }), y: gsap.quickTo(lean, "y", { duration: 1.2, ease: "power3" }) };
     addEventListener("pointermove", (e) => { to.x((0.5 - e.clientX / innerWidth) * 0.22); to.y((e.clientY / innerHeight - 0.5) * 0.22); }, { passive: true });
   }
-  // The cell turns once in ninety seconds and stops when it is out of sight.
+  // The molecule turns once in ninety seconds and stops when it is out of sight.
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($(".stage"));
   gsap.ticker.add((time, delta) => {
