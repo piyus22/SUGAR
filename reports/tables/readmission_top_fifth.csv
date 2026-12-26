@@ -1,0 +1,37 @@
+metric,estimate,lo,hi,model
+flagged,0.2,0.1936,0.2071,LACE index
+sensitivity,0.2734,0.2523,0.299,LACE index
+specificity,0.8096,0.8026,0.816,LACE index
+ppv,0.1592,0.1461,0.171,LACE index
+found_per_1000,31.8462,28.6988,34.6692,LACE index
+tests_per_case,6.2812,5.8488,6.8428,LACE index
+flagged,0.2,0.1925,0.2081,Past inpatient visits only
+sensitivity,0.3441,0.3232,0.3723,Past inpatient visits only
+specificity,0.819,0.811,0.8261,Past inpatient visits only
+ppv,0.2004,0.1869,0.2157,Past inpatient visits only
+found_per_1000,40.0875,36.8028,44.4516,Past inpatient visits only
+tests_per_case,4.9898,4.6355,5.3516,Past inpatient visits only
+flagged,0.2,0.1924,0.2083,Logistic regression
+sensitivity,0.3856,0.3641,0.4104,Logistic regression
+specificity,0.8244,0.8168,0.8314,Logistic regression
+ppv,0.2246,0.2104,0.2391,Logistic regression
+found_per_1000,44.9204,41.3639,49.3711,Logistic regression
+tests_per_case,4.453,4.1823,4.7519,Logistic regression
+flagged,0.2,0.1925,0.2085,LightGBM
+sensitivity,0.3934,0.3737,0.4217,LightGBM
+specificity,0.8255,0.8185,0.8326,LightGBM
+ppv,0.2291,0.216,0.2456,LightGBM
+found_per_1000,45.8361,42.3846,50.2267,LightGBM
+tests_per_case,4.364,4.072,4.6296,LightGBM
+flagged,0.2,0.1923,0.208,Extra trees
+sensitivity,0.3817,0.3615,0.4078,Extra trees
+specificity,0.8239,0.8172,0.8312,Extra trees
+ppv,0.2223,0.2099,0.2367,Extra trees
+found_per_1000,44.4625,41.2557,48.6186,Extra trees
+tests_per_case,4.4989,4.2256,4.7641,Extra trees
+flagged,0.2,0.1924,0.2086,Stacked
+sensitivity,0.3952,0.3755,0.4233,Stacked
+specificity,0.8257,0.818,0.8329,Stacked
+ppv,0.2302,0.2169,0.2465,Stacked
+found_per_1000,46.0396,42.8226,50.5317,Stacked
+tests_per_case,4.3448,4.0569,4.6094,Stacked

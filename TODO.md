@@ -10,7 +10,7 @@ SUGAR is being extended from a leakage audit into a study on real health data.
 | 3 | Kaplan-Meier, log-rank, Cox and its diagnostics, competing risks, framing mistakes | Done |
 | 4 | Detect undiagnosed diabetes; validate on later survey years | Done |
 | 5 | Survival machine learning: penalised Cox, random survival forest, boosted and neural models; Harrell and Uno C, time-dependent AUC, integrated Brier score, calibration | Done |
-| 6 | 30-day readmission on Diabetes 130-US hospitals | Not started |
+| 6 | 30-day readmission on Diabetes 130-US hospitals | Done |
 | 7 | Causal question: smoking and mortality in adults with diabetes | Not started |
 | 8 | Fairness, model card and release. The web app in `web/` is built | Started |
 

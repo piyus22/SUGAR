@@ -285,11 +285,43 @@ Settings were tuned by leaving out one survey cycle at a time.
 | Gradient boosting | 0.886 (0.874-0.900) | 0.904 | 0.0330 | 1.13 |
 | Neural network (DeepSurv, in NumPy) | 0.890 (0.878-0.901) | 0.908 | 0.0335 | 1.13 |
 
+The C-index takes two people, where one is known to have died first, and asks how often the
+model gave that person the higher risk: 0.5 is a coin flip and 1 is perfect.
+
 Machine learning did not rank people better than the Cox model. Every model predicts 11% to
 14% too many deaths, because people examined later died less often. The web app uses the Cox model.
 
 Run `make survival-ml` (about 25 minutes) after `make survival`. Walkthrough:
 [`notebooks/07_survival_machine_learning.ipynb`](notebooks/07_survival_machine_learning.ipynb).
+
+## Predicting readmission after a hospital stay
+
+98,490 hospital stays by 69,311 people with diabetes, from
+[130 US hospitals, 1999-2008](https://archive.ics.uci.edu/dataset/296). 11% were followed by
+another stay within 30 days. Predictions are made at discharge and tested on 19,657 stays by
+patients the models never saw.
+
+| | ROC AUC (95% interval) | Readmissions found by following up 20% of stays |
+|---|---|---|
+| LACE index (approximate) | 0.573 (0.559-0.588) | 27% |
+| Past inpatient visits only | 0.610 (0.598-0.624) | 34% |
+| Logistic regression | 0.674 (0.662-0.686) | 39% |
+| Extra trees | 0.670 (0.658-0.682) | 38% |
+| **LightGBM** | 0.683 (0.671-0.696) | 39% |
+| Stacked | 0.682 (0.670-0.694) | 40% |
+
+LightGBM beats logistic regression by a small margin, 0.010 (0.004-0.015), and stacking the
+models adds nothing. Balancing the classes keeps the ranking but predicts four times too many
+readmissions ([calibration and decision curve](reports/figures/20_readmission_calibration_benefit.png)).
+
+- **Whole patients are held out.** 41% of stays would otherwise share a patient with the
+  training data. Here that changed the AUC by less than 0.002 ([table](reports/tables/readmission_split.csv)).
+- **Not survival analysis.** The file says only "within 30 days", "later" or "no", never the day.
+- **Limits.** Returns to other hospitals and deaths after discharge are not recorded, planned
+  returns cannot be told apart, and there are no dates to test on later years.
+
+Run `make readmission`. Walkthrough:
+[`notebooks/08_hospital_readmission.ipynb`](notebooks/08_hospital_readmission.ipynb).
 
 ---
 
@@ -310,6 +342,7 @@ src/sugar/
   missing.py     multiple imputation and Rubin's rules
   neural.py      DeepSurv, a neural network with a Cox loss, in NumPy
   survival_ml.py inputs and weighted metrics for the 10-year models
+  readmission.py hospital stays, inputs, LACE score and patient-level bootstrap
   survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
 notebooks/       narrative walkthroughs (00_legacy_* = the original v1 work, kept for contrast)
@@ -323,6 +356,7 @@ app/             the original Streamlit demo
 |---|---|
 | `make all` | reproduce the audit from the raw CSV |
 | `make nhanes survival population detection survival-ml` | download NHANES and reproduce the NHANES studies |
+| `make readmission` | download the hospital stays and reproduce the readmission study |
 | `make web-data` | rebuild the numbers and models behind the web app |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |

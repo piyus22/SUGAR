@@ -1,0 +1,5 @@
+group,stays,readmitted,LACE index,Logistic regression,LightGBM,Extra trees,Stacked
+All test stays,19657,0.1165,0.5731,0.6736,0.683,0.6698,0.6817
+One stay per patient,13863,0.0906,0.5603,0.6581,0.6714,0.6604,0.6714
+Not moved to another facility,18565,0.1097,0.5738,0.6644,0.6726,0.6579,0.6709
+No inpatient stay in the past year,13115,0.0872,0.5674,0.6442,0.6561,0.638,0.6538
