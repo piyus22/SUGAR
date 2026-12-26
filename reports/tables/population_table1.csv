@@ -1,0 +1,52 @@
+characteristic,group,estimate,lo,hi
+"Age, years",No diabetes,45.9063,45.5184,46.3257
+"Age, years",Undiagnosed,56.9474,56.0403,58.0718
+"Age, years",Diagnosed,59.8512,59.4246,60.2514
+Male,No diabetes,0.4842,0.4799,0.4891
+Male,Undiagnosed,0.5333,0.495,0.5744
+Male,Diagnosed,0.5073,0.4877,0.5232
+Non-Hispanic White,No diabetes,0.6985,0.6839,0.7189
+Non-Hispanic White,Undiagnosed,0.5245,0.479,0.5755
+Non-Hispanic White,Diagnosed,0.6194,0.5949,0.6528
+Non-Hispanic Black,No diabetes,0.1014,0.0903,0.1117
+Non-Hispanic Black,Undiagnosed,0.1758,0.1499,0.1994
+Non-Hispanic Black,Diagnosed,0.1477,0.1303,0.1641
+Mexican American,No diabetes,0.0793,0.0704,0.0882
+Mexican American,Undiagnosed,0.1206,0.097,0.1426
+Mexican American,Diagnosed,0.0892,0.0729,0.104
+Other Hispanic,No diabetes,0.0552,0.0467,0.0643
+Other Hispanic,Undiagnosed,0.0753,0.057,0.0941
+Other Hispanic,Diagnosed,0.0589,0.0451,0.0726
+Other,No diabetes,0.0656,0.0595,0.0711
+Other,Undiagnosed,0.1036,0.0775,0.1265
+Other,Diagnosed,0.0848,0.0741,0.095
+College degree,No diabetes,0.2888,0.2758,0.3033
+College degree,Undiagnosed,0.1814,0.1518,0.208
+College degree,Diagnosed,0.1853,0.1699,0.2002
+Income to poverty ratio,No diabetes,3.0424,2.9906,3.0902
+Income to poverty ratio,Undiagnosed,2.663,2.5138,2.7897
+Income to poverty ratio,Diagnosed,2.6883,2.6226,2.7482
+Current smoker (cotinine),No diabetes,0.2669,0.2575,0.2767
+Current smoker (cotinine),Undiagnosed,0.2422,0.2104,0.2715
+Current smoker (cotinine),Diagnosed,0.2126,0.1967,0.2269
+"Body mass index, kg/m2",No diabetes,28.2463,28.127,28.3841
+"Body mass index, kg/m2",Undiagnosed,33.9493,33.3622,34.4393
+"Body mass index, kg/m2",Diagnosed,32.7512,32.4502,33.0893
+"Systolic blood pressure, mm Hg",No diabetes,121.8096,121.4964,122.0982
+"Systolic blood pressure, mm Hg",Undiagnosed,133.135,131.4726,134.6561
+"Systolic blood pressure, mm Hg",Diagnosed,130.8544,130.1407,131.5369
+"Total cholesterol, mg/dL",No diabetes,197.0044,196.3387,197.7143
+"Total cholesterol, mg/dL",Undiagnosed,205.4923,202.1788,208.8613
+"Total cholesterol, mg/dL",Diagnosed,185.6693,183.8748,187.5158
+"HDL cholesterol, mg/dL",No diabetes,53.8021,53.4407,54.0991
+"HDL cholesterol, mg/dL",Undiagnosed,45.1031,44.3119,45.9306
+"HDL cholesterol, mg/dL",Diagnosed,47.3883,46.8329,47.8689
+Told of high blood pressure,No diabetes,0.268,0.2607,0.2757
+Told of high blood pressure,Undiagnosed,0.5212,0.4852,0.5574
+Told of high blood pressure,Diagnosed,0.6726,0.6544,0.693
+Heart disease or stroke,No diabetes,0.0621,0.0589,0.0664
+Heart disease or stroke,Undiagnosed,0.1374,0.1185,0.159
+Heart disease or stroke,Diagnosed,0.2621,0.2453,0.2803
+Cancer,No diabetes,0.0883,0.0851,0.092
+Cancer,Undiagnosed,0.1047,0.0814,0.125
+Cancer,Diagnosed,0.1616,0.1484,0.1737

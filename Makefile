@@ -1,7 +1,7 @@
-# SUGAR — `make all` reproduces the audit; `make nhanes survival survival-r` the survival study.
+# SUGAR — `make all` reproduces the audit; `make nhanes survival population survival-r` the NHANES study.
 PY ?= python3
 
-.PHONY: help all audit train evaluate explain nhanes survival survival-r test app site serve clean lint
+.PHONY: help all audit train evaluate explain nhanes survival population survival-r test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -9,14 +9,15 @@ help:
 	@echo "make train     stage 2 — model comparison"
 	@echo "make evaluate  stage 3 — clinical evaluation"
 	@echo "make explain   stage 4 — SHAP attribution"
-	@echo "make nhanes    download the NHANES files (about 1.1 GB)"
+	@echo "make nhanes    download the NHANES files (about 1.9 GB)"
 	@echo "make survival  survival analysis on NHANES"
+	@echo "make population  prevalence, Table 1, missing data, adjusted models"
 	@echo "make survival-r  repeat it in R and check the Cox assumptions"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
 	@echo "make site      build the static site into site/"
 	@echo "make serve     build the static site and serve it locally"
-	@echo "make clean     delete generated audit artifacts (keeps the survival results)"
+	@echo "make clean     delete generated audit artifacts (keeps the NHANES results)"
 
 all: audit train evaluate explain
 	@echo ""
@@ -42,6 +43,11 @@ survival:
 	$(PY) scripts/survival_analysis.py
 	$(PY) scripts/survival_framing.py
 
+# Run after `survival`, which builds the cohort. About 8 minutes, mostly refitting Cox models.
+population:
+	$(PY) scripts/describe_population.py
+	$(PY) scripts/adjusted_survival.py
+
 # Needs R with the survey and survival packages.
 survival-r:
 	Rscript scripts/check_survival.R $(NHANES_DIR)/cohort.csv reports/tables/survival_r_check.csv
@@ -65,5 +71,5 @@ serve: site
 
 clean:
 	rm -f models/*.pkl models/*.npz reports/figures/0[1-8]*.png
-	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' -delete
+	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' ! -name 'population_*' ! -name 'adjusted_*' -delete
 	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true

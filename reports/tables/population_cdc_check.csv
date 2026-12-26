@@ -1,0 +1,7 @@
+measure,status,n,estimate,lo,hi,cdc
+Age-adjusted,Diagnosed,4616,9.68,8.64,10.69,9.7
+Age-adjusted,Total,4616,13.81,12.63,15.03,14.0
+Age-adjusted,Undiagnosed,4616,4.13,3.32,4.81,4.3
+Crude,Diagnosed,4616,10.51,9.2,11.77,10.5
+Crude,Total,4616,14.86,13.4,16.23,15.0
+Crude,Undiagnosed,4616,4.35,3.53,5.04,4.5

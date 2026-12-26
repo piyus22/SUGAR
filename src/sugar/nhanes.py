@@ -20,21 +20,24 @@ from . import config as C
 
 NHANES_DIR = Path(os.environ.get("NHANES_DIR", C.ROOT / "data" / "nhanes"))
 N_CYCLES = 10                 # 1999-2000 to 2017-2018
+COTININE_SMOKER = 10.0        # ng/mL; at or above this counts as a current smoker
 HBA1C_DIABETES = C.ADA_HBA1C_DIAGNOSTIC
 GROUPS = ["No diabetes", "Undiagnosed", "Diagnosed"]
 
 COLUMNS = {
     "mortality_clean.csv": ["SEQN_new", "ELIGSTAT", "MORTSTAT", "UCOD_LEADING", "PERMTH_EXM"],
     "demographics_clean.csv": ["SEQN_new", "SDDSRVYR", "RIDSTATR", "RIDAGEYR", "RIAGENDR",
-                               "RIDRETH1", "INDFMPIR", "RIDEXPRG", "SDMVPSU", "SDMVSTRA",
+                               "RIDRETH1", "INDFMPIR", "DMDEDUC2", "RIDEXPRG", "SDMVPSU", "SDMVSTRA",
                                "WTMEC2YR", "WTMEC4YR"],
-    "response_clean.csv": ["SEQN_new", "LBXGH", "BMXBMI"],
-    "questionnaire_clean.csv": ["SEQN_new", "DIQ010", "DID040"],
+    "response_clean.csv": ["SEQN_new", "LBXGH", "BMXBMI", "VNAVEBPXSY", "LBXTC", "LBDHDD"],
+    "questionnaire_clean.csv": ["SEQN_new", "DIQ010", "DID040", "BPQ020", "MCQ160B", "MCQ160C",
+                                "MCQ160E", "MCQ160F", "MCQ220"],
+    "chemicals_clean.csv": ["SEQN_new", "LBXCOT"],
 }
 
 
 def load_raw_nhanes(folder: Path | None = None) -> pd.DataFrame:
-    """Join the four modules on ``SEQN_new``.
+    """Join the modules on ``SEQN_new``.
 
     ``SEQN`` alone is not unique: NHANES III and the continuous survey reuse it.
     """
@@ -45,6 +48,20 @@ def load_raw_nhanes(folder: Path | None = None) -> pd.DataFrame:
         out = part if out is None else out.merge(part, on="SEQN_new", how="outer",
                                                  validate="one_to_one")
     return out
+
+
+def yes_no(s: pd.Series) -> pd.Series:
+    """Survey answers as 1/0. Refused (7) and don't know (9) become missing."""
+    return s.map({1: 1.0, 2: 0.0})
+
+
+def heart_or_stroke(df: pd.DataFrame) -> pd.Series:
+    """Ever told of heart failure, coronary disease, heart attack or stroke.
+
+    One yes is enough. Without a yes, any unanswered item leaves it unknown.
+    """
+    items = df[["MCQ160B", "MCQ160C", "MCQ160E", "MCQ160F"]].apply(yes_no)
+    return items.max(axis=1).where((items == 1).any(axis=1) | items.notna().all(axis=1))
 
 
 def pooled_weight(df: pd.DataFrame) -> pd.Series:
@@ -116,6 +133,17 @@ def build_cohort(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         "income_ratio": df["INDFMPIR"],
         "bmi": df["BMXBMI"],
         "hba1c": df["LBXGH"],
+        # 1 below high school, 2 high school, 3 some college, 4 college degree
+        "education": df["DMDEDUC2"].map({1: 1, 2: 1, 3: 2, 4: 3, 5: 4}),
+        "systolic_bp": df["VNAVEBPXSY"],
+        "cholesterol": df["LBXTC"],
+        "hdl": df["LBDHDD"],
+        # The Kaggle copy has no smoking questionnaire after 1994. Cotinine, a
+        # nicotine marker, shows current exposure but cannot identify ex-smokers.
+        "log_cotinine": np.log(df["LBXCOT"].clip(lower=0.01)),
+        "told_high_bp": yes_no(df["BPQ020"]),
+        "heart_or_stroke": heart_or_stroke(df),
+        "cancer": yes_no(df["MCQ220"]),
     }).reset_index(drop=True)
     # 0 alive, 1 heart disease, 2 other cause, NaN when the cause is not known.
     cause = np.where(df["MORTSTAT"] == 0, 0.0,

@@ -84,7 +84,9 @@ def _raw(**over):
     row = dict(SEQN_new="C-1", ELIGSTAT=1, MORTSTAT=0, UCOD_LEADING=np.nan, PERMTH_EXM=120,
                SDDSRVYR=3, RIDSTATR=2, RIDAGEYR=50, RIAGENDR=1, RIDRETH1=3, INDFMPIR=2.0,
                RIDEXPRG=np.nan, SDMVPSU=1, SDMVSTRA=30, WTMEC2YR=1000.0, WTMEC4YR=np.nan,
-               LBXGH=5.4, BMXBMI=27.0, DIQ010=2, DID040=np.nan)
+               LBXGH=5.4, BMXBMI=27.0, DIQ010=2, DID040=np.nan, DMDEDUC2=4,
+               VNAVEBPXSY=120.0, LBXTC=190.0, LBDHDD=50.0, LBXCOT=0.05, BPQ020=2,
+               MCQ160B=2, MCQ160C=2, MCQ160E=2, MCQ160F=2, MCQ220=2)
     return {**row, **over}
 
 
@@ -131,3 +133,10 @@ def test_age_at_diagnosis_codes():
     raw = pd.DataFrame([_raw(DIQ010=1, DID040=v) for v in (40, 666, 999, 85)] + [_raw(DID040=40)])
     got = build_cohort(raw)[0]["age_diagnosed"]
     np.testing.assert_array_equal(got, [40, 0, np.nan, 50, np.nan])
+
+
+def test_unknown_answers_stay_unknown():
+    raw = pd.DataFrame([_raw(), _raw(MCQ160E=1, MCQ160B=9), _raw(MCQ160B=9), _raw(MCQ220=7)])
+    df = build_cohort(raw)[0]
+    np.testing.assert_array_equal(df["heart_or_stroke"], [0, 1, np.nan, 0])
+    np.testing.assert_array_equal(df["cancer"], [0, 0, 0, np.nan])

@@ -216,8 +216,16 @@ HbA1c of 6.5% or more in someone who had never been told they have diabetes.
 
 At any point in follow-up, an adult with diagnosed diabetes had about 1.8 times the death
 rate of someone of the same age, sex and ethnicity without it. Most of the raw gap was
-age. These are associations: smoking, weight and income are not adjusted for yet.
+age. Adding smoking, education and income lowers it to 1.70, and adding weight, blood
+pressure, cholesterol and heart disease to 1.57 ([figure](reports/figures/15_adjusted_hazard_ratios.png)).
+These are associations, not proof of cause.
 
+- **Checked against CDC.** The same code gives 14.9% total diabetes prevalence for 2013-2016;
+  [CDC published 15.0%](https://www.cdc.gov/nchs/products/databriefs/db319.htm)
+  ([table](reports/tables/population_cdc_check.csv)).
+- **Missing data.** 15% of people lack at least one added risk factor, and they died more often
+  (22% against 15%). Gaps are filled by multiple imputation; dropping those people
+  instead moves the undiagnosed ratio from 1.22 to 1.31 ([table](reports/tables/adjusted_cox.csv)).
 - **Survey design.** Estimates are weighted, and intervals account for clustered sampling.
   Hazard ratios match R's `survey` package to three decimals ([table](reports/tables/survival_r_check.csv)).
 - **Assumptions.** The diabetes groups pass the proportional hazards test (p = 0.12); age and
@@ -232,14 +240,17 @@ age. These are associations: smoking, weight and income are not adjusted for yet
   delayed entry turns 83% ten-year survival into 94% ([figure](reports/figures/13_framing_mistakes.png)).
 
 ```bash
-make nhanes       # about 1.1 GB, no Kaggle account needed
+make nhanes       # about 1.9 GB, no Kaggle account needed
 make survival     # about 2 minutes
+make population   # about 8 minutes
 make survival-r   # optional; needs R with the survey package
 ```
 
-Walkthrough with exercises: [`notebooks/04_survival_analysis.ipynb`](notebooks/04_survival_analysis.ipynb).
+Walkthroughs with exercises: [survival analysis](notebooks/04_survival_analysis.ipynb), then
+[population and missing data](notebooks/05_population_and_missing_data.ipynb).
 
-**Limits.** Everything was measured once, at the exam. All censoring comes from the study
+**Limits.** Everything was measured once, at the exam. Smoking comes from a blood marker, so
+ex-smokers count as non-smokers. All censoring comes from the study
 ending; deaths the record linkage missed count as alive. Diabetes status rests on one
 HbA1c test. Causes of death are only heart disease or other here.
 
@@ -258,6 +269,7 @@ src/sugar/
   serving.py     testable serving layer (the v1 bug lived here, untested)
   viz.py         house chart style
   nhanes.py      NHANES cohort, survey weights, diabetes groups
+  missing.py     multiple imputation and Rubin's rules
   survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
 notebooks/       narrative walkthroughs (00_legacy_* = the original v1 work, kept for contrast)
@@ -269,7 +281,7 @@ app/             Streamlit demo
 | Command | |
 |---|---|
 | `make all` | reproduce the audit from the raw CSV |
-| `make nhanes survival` | download NHANES and reproduce the survival study |
+| `make nhanes survival population` | download NHANES and reproduce the survival study |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |
 

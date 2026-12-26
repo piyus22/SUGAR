@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the four NHANES modules used here (about 1.1 GB) into data/nhanes.
+"""Download the NHANES modules used here (about 1.9 GB) into data/nhanes.
 
 Source: Kaggle nguyenvy/nhanes-19882018, CC BY 4.0. The files are git-ignored.
 NHANES data-use terms: statistical analysis only, no attempt to identify anyone.
@@ -17,7 +17,8 @@ from sugar.nhanes import COLUMNS, NHANES_DIR   # noqa: E402
 URL = "https://www.kaggle.com/api/v1/datasets/download/nguyenvy/nhanes-19882018/"
 
 NHANES_DIR.mkdir(parents=True, exist_ok=True)
-for name in COLUMNS:
+# The fasting-sample weights are only needed for the check against CDC figures.
+for name in [*COLUMNS, "weights_clean.csv"]:
     target = NHANES_DIR / name
     if target.exists():
         print(f"{name}: already here")

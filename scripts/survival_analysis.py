@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Survival by diabetes status in NHANES 1999-2018, followed to 31 Dec 2019.
 
-Writes reports/tables/survival_*.csv and figures 09-11. Needs the four NHANES
+Writes reports/tables/survival_*.csv and figures 09-11. Needs the NHANES
 modules in data/nhanes (or $NHANES_DIR); see `make nhanes`.
 """
 from __future__ import annotations
