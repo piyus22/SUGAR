@@ -121,8 +121,8 @@ const skin = () => new THREE.MeshPhysicalMaterial({
 });
 
 /** Small cells drifting either side of the name, on wide windows only: place across and down the window, then depth, size against the window and phase. */
-const DRIFT = [[0.1, 0.2, -1.4, 0.13, 0.4], [0.045, 0.5, -3.2, 0.13, 2.1], [0.17, 0.41, -4.6, 0.12, 4.4],
-  [0.91, 0.27, -1.8, 0.14, 1.2], [0.83, 0.42, -4.2, 0.12, 5.2], [0.965, 0.56, -3, 0.13, 3.3]];
+const DRIFT = [[0.1, 0.2, -1.4, 0.13, 0.4], [0.07, 0.5, -3.2, 0.13, 2.1], [0.17, 0.41, -4.6, 0.12, 4.4],
+  [0.91, 0.27, -1.8, 0.14, 1.2], [0.83, 0.42, -4.2, 0.12, 5.2], [0.935, 0.56, -3, 0.13, 3.3]];
 
 export function cells(canvas, curves) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -214,7 +214,7 @@ if (crumble > 0.) {
           const across = (x * frame.w - frame.A[0]) / frame.A[2], up = (frame.A[1] - y * frame.h) / frame.A[2];
           pose.position.set(across * deep * (1 + leave * 0.4) + Math.sin(seconds * 0.17 + phase) * 0.03, up * deep + Math.sin(seconds * 0.23 + phase * 2) * 0.05, z);
           pose.rotation.set(phase + seconds * 0.11, phase * 2 + seconds * 0.07, phase);
-          pose.scale.setScalar(size * (frame.w * 0.375 / frame.A[2]) * grown * (1 - leave) * state.intro);
+          pose.scale.setScalar(size * (Math.min(frame.w * 0.36, frame.h * 0.62) / frame.A[2]) * grown * (1 - leave) * state.intro);
           pose.updateMatrix();
           small.setMatrixAt(i, pose.matrix);
         });

@@ -132,7 +132,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .risk { width: calc(100% - 48px + 1.5rem); margin-top: var(--space-sm); border-collapse: collapse; table-layout: fixed; font-size: var(--text-table); font-variant-numeric: tabular-nums; }
 .risk th, .risk td { padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0; text-align: left; font-weight: 400; }
 .risk tr:first-child th { color: var(--color-muted); }
-.risk tr > :first-child { font-weight: 500; }
+.risk tr > :first-child { width: 7.2em; font-weight: 500; overflow-wrap: anywhere; }
 
 /* What's this? */
 .about { display: grid; gap: var(--space-lg); }
