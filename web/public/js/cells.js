@@ -4,7 +4,7 @@ import { BLOOD, COLORS } from "./scene.js";
 
 const PEOPLE = [40762, 1464, 6023];
 export const RADII = PEOPLE.map((n) => Math.sqrt(n / PEOPLE[0]));
-const TILT = 0.95;
+const TILT = 0.72, ROLL = -0.3;   // leaning back and to one side, so the dimple and the rim both show
 const NEAR = 1 / 0.28;   // camera distance, in cell radii
 const PAPER = 0xf6f7f8;   // --color-paper
 
@@ -46,7 +46,7 @@ void main() {
   ${BLOOD}
   // Intact, the points are a fine grain on the surface. They take over where it breaks.
   float loose = smoothstep(leave - .16, leave, sort * 3. + (seed - .5) * .1) * smoothstep(0., .03, sort);
-  vec3 grain = mix(blood * .8, vec3(.98, .62, .6), light);
+  vec3 grain = mix(blood * .8, vec3(.98, .62, .6), light) * mix(.45, 1., smoothstep(.05, .72, length(position.xz)));
   vec3 rgb = mix(mix(grain, blood, loose), tints[g], max(s, c));
   float alpha = mix(mix(.26 * front, .3 + .7 * front, loose) * intro, .95 * (1. - gone * gone * gone), s);
   alpha = mix(alpha, .85, c);
@@ -106,15 +106,21 @@ function cellShape(around) {
     const r = Math.max(0, Math.cos(t));
     profile.push(new THREE.Vector2(r, Math.sign(t) * thick(r * r)));
   }
-  return new THREE.LatheGeometry(profile, around);
+  const shape = new THREE.LatheGeometry(profile, around);
+  // Less light reaches the dimple.
+  const at = shape.attributes.position, shade = new Float32Array(at.count * 3);
+  for (let i = 0; i < at.count; i++) shade.fill(0.42 + 0.58 * THREE.MathUtils.smoothstep(Math.hypot(at.getX(i), at.getZ(i)), 0.05, 0.72), i * 3, i * 3 + 3);
+  shape.setAttribute("color", new THREE.BufferAttribute(shade, 3));
+  return shape;
 }
 
 const skin = () => new THREE.MeshPhysicalMaterial({
+  vertexColors: true,
   color: 0x9c0a1e, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35,
-  sheen: 0.35, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xff7a78),
+  sheen: 0.2, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xff7a78),
 });
 
-/** Small cells drifting either side of the name, on wide windows only: place across and down the window, then depth, size and phase. */
+/** Small cells drifting either side of the name, on wide windows only: place across and down the window, then depth, size against the window and phase. */
 const DRIFT = [[0.1, 0.2, -1.4, 0.13, 0.4], [0.045, 0.5, -3.2, 0.13, 2.1], [0.17, 0.41, -4.6, 0.12, 4.4],
   [0.91, 0.27, -1.8, 0.14, 1.2], [0.83, 0.42, -4.2, 0.12, 5.2], [0.965, 0.56, -3, 0.13, 3.3]];
 
@@ -193,14 +199,14 @@ if (crumble > 0.) {
     paint(state, lean, seconds) {
       for (const k of ["sort", "year", "draw", "intro"]) uniforms[k].value = state[k];
       const grown = 0.86 + 0.14 * state.intro;
-      cell.rotation.set(TILT + lean.y, state.spin, lean.x);
+      cell.rotation.set(TILT + lean.y + Math.sin(seconds * 0.31) * 0.1, state.spin, ROLL + lean.x + Math.sin(seconds * 0.23) * 0.09);
       cell.updateMatrix();
       uniforms.turn.value.setFromMatrix4(cell.matrix);
       uniforms.frameA.value.z = frame.A[2] * grown;
       cell.scale.setScalar(grown);
       crumble.value = state.sort * 3;
       cell.visible = crumble.value < 1;
-      small.visible = cell.visible && frame.w > 1000 && frame.w > frame.h * 1.3;
+      small.visible = cell.visible && frame.w > 760 && frame.w > frame.h * 1.3;
       if (small.visible) {
         const leave = Math.min(1, crumble.value);
         DRIFT.forEach(([x, y, z, size, phase], i) => {
@@ -208,7 +214,7 @@ if (crumble > 0.) {
           const across = (x * frame.w - frame.A[0]) / frame.A[2], up = (frame.A[1] - y * frame.h) / frame.A[2];
           pose.position.set(across * deep * (1 + leave * 0.4) + Math.sin(seconds * 0.17 + phase) * 0.03, up * deep + Math.sin(seconds * 0.23 + phase * 2) * 0.05, z);
           pose.rotation.set(phase + seconds * 0.11, phase * 2 + seconds * 0.07, phase);
-          pose.scale.setScalar(size * grown * (1 - leave) * state.intro);
+          pose.scale.setScalar(size * (frame.w * 0.375 / frame.A[2]) * grown * (1 - leave) * state.intro);
           pose.updateMatrix();
           small.setMatrixAt(i, pose.matrix);
         });
