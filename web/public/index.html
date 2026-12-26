@@ -1,185 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>SUGAR: survival with diabetes</title>
+<meta name="description" content="Estimate 10-year survival, check the risk of undiagnosed diabetes and draw Kaplan-Meier curves. Built on 48,249 US adults.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUGAR: survival with and without diabetes</title>
-<meta name="description" content="Survival analysis and machine learning on 48,249 US adults from NHANES, with models that run in your browser.">
-<meta name="theme-color" content="#c4cbd0">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css">
-<script type="module" src="js/app.js"></script>
+<meta name="theme-color" content="#f6f7f8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="container nav__row">
-    <a class="wordmark" href="#main">SUGAR</a>
-    <nav aria-label="Page">
-      <a href="#estimate">Estimate</a>
-      <a href="#screen">Screening</a>
-      <a href="#models">Models</a>
-      <a href="#method">Method</a>
-    </nav>
-  </div>
-</header>
-
+<header class="nav"><div class="container nav__row">
+  <a class="wordmark" href="#home">SUGAR</a>
+  <nav aria-label="Pages"><a href="#tool">Tool</a><a href="#about">What’s this?</a></nav>
+</div></header>
 <main id="main">
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <h1>Ten years on,<br>with and without<br>diabetes.</h1>
-        <p class="lead">What happened to 48,249 US adults after one health exam.</p>
-        <p class="actions"><a class="btn btn--primary" href="#estimate">Estimate a survival curve</a></p>
+<div class="view" id="view-home">
+  <section class="story" id="story">
+    <div class="stage">
+      <canvas id="cells" aria-hidden="true"></canvas>
+      <svg id="axes" aria-hidden="true"></svg>
+      <div class="labels">
+        <p class="tag s-none"><b>No diabetes</b><span></span></p>
+        <p class="tag s-undiagnosed"><b>Undiagnosed</b><span></span></p>
+        <p class="tag s-diagnosed"><b>Diagnosed</b><span></span></p>
       </div>
-      <figure class="sheet hero__chart" id="km">
-        <figcaption class="sheet__head">
-          <strong>Share still alive</strong>
-          <fieldset class="seg" id="km-bands"><legend class="visually-hidden">Age at the exam</legend></fieldset>
-        </figcaption>
-        <div class="chart" id="km-chart"></div>
-        <div class="scroll"><table class="data" id="km-table"></table></div>
-        <p class="caption">Kaplan-Meier estimates, weighted to US adults. Shading is the 95% interval. NHANES exams 1999 to 2018, deaths to 2019.</p>
-      </figure>
+      <div class="clock" aria-hidden="true"><span class="clock__fill"></span><b id="clock"></b></div>
+    </div>
+    <div class="beats">
+      <div class="beat beat--hero container"><div><div class="hero__words"><h1>SUGAR</h1><p>Survival with diabetes, person by person</p></div></div></div>
+      <div class="beat beat--sort"></div>
+      <div class="beat beat--years container"><div><p class="lead">Each fall is a death</p></div></div>
+      <div class="beat container"><div><a class="btn btn--primary" href="#tool">Open the tool</a></div></div>
     </div>
   </section>
-
-  <section class="section" id="estimate">
-    <div class="container">
-      <div class="head head--split">
-        <h2>One person, ten years ahead</h2>
-        <p class="lead">Change an answer and the curve redraws. Nothing you enter leaves this page.</p>
-      </div>
-      <div class="tool">
-        <form class="fields" id="cox-form">
-          <label class="field field--range"><span>Age</span><output></output><input type="range" name="age" min="20" max="80" value="60"></label>
+</div>
+<div class="view view--page" id="view-tool" hidden>
+  <div class="container"><h1 class="visually-hidden">Tool</h1>
+    <fieldset class="tabs" id="tabs"><legend class="visually-hidden">Calculator</legend>
+      <input type="radio" name="tab" id="tab-estimate" value="estimate" checked><label for="tab-estimate">Survival</label>
+      <input type="radio" name="tab" id="tab-screen" value="screen"><label for="tab-screen">Diabetes risk</label>
+      <input type="radio" name="tab" id="tab-kmplot" value="kmplot"><label for="tab-kmplot">Kaplan-Meier</label>
+    </fieldset>
+  </div>
+  <section class="section" id="estimate"><div class="container">
+    <h2 class="visually-hidden">Survival</h2>
+    <div class="tool">
+      <form class="fields" id="cox-form">
+          <label class="field"><span>Age</span><output></output><input type="range" name="age" min="20" max="80" value="60"></label>
           <label class="field"><span>Sex</span><select name="male"><option value="0">Female</option><option value="1" selected>Male</option></select></label>
-          <label class="field"><span>Diabetes</span><select name="group"><option>No diabetes</option><option value="Undiagnosed">High HbA1c, never diagnosed</option><option value="Diagnosed" selected>Diagnosed</option></select></label>
+          <label class="field"><span>Diabetes</span><select name="group"><option>No diabetes</option><option>Undiagnosed</option><option selected>Diagnosed</option></select></label>
           <label class="field"><span>Smoking</span><select name="smoking"><option value="0">Never</option><option value="1">Former</option><option value="2">Current</option></select></label>
-          <label class="field field--range"><span>Body mass index</span><output></output><input type="range" name="bmi" min="16" max="50" step="0.5" value="28"></label>
-          <label class="field field--range"><span>Systolic blood pressure</span><output data-unit=" mmHg"></output><input type="range" name="systolic_bp" min="90" max="200" value="125"></label>
-          <fieldset class="checks"><legend>A doctor has said they have had</legend>
+          <details><summary>More</summary><div class="fields fields--more"><label class="field"><span>Body mass index</span><output></output><input type="range" name="bmi" min="16" max="50" step="0.5" value="28"></label>
+          <label class="field"><span>Blood pressure</span><output data-unit=" mmHg"></output><input type="range" name="systolic_bp" min="90" max="200" value="125"></label>
+          <fieldset class="checks"><legend>History</legend>
             <label><input type="checkbox" name="told_high_bp"> High blood pressure</label>
             <label><input type="checkbox" name="heart_or_stroke"> Heart disease or stroke</label>
             <label><input type="checkbox" name="cancer"> Cancer</label>
           </fieldset>
-          <details><summary>Blood tests and background</summary>
-            <div class="fields fields--more">
-              <label class="field"><span>HbA1c, %</span><input type="number" name="hba1c" min="4" max="15" step="0.1" placeholder="Typical" inputmode="decimal"></label>
-              <label class="field"><span>Total cholesterol, mg/dL</span><input type="number" name="cholesterol" min="80" max="400" placeholder="Typical" inputmode="numeric"></label>
-              <label class="field"><span>HDL cholesterol, mg/dL</span><input type="number" name="hdl" min="15" max="150" placeholder="Typical" inputmode="numeric"></label>
-              <label class="field"><span>Education</span><select name="education"><option value="">Not given</option><option value="1">Less than high school</option><option value="2">High school</option><option value="3">Some college</option><option value="4">College degree</option></select></label>
-              <label class="field"><span>Ethnicity, as NHANES records it</span><select name="ethnicity"><option value="">Not given</option><option>Mexican American</option><option>Other Hispanic</option><option>Non-Hispanic White</option><option>Non-Hispanic Black</option><option>Other</option></select></label>
-            </div>
-          </details>
-          <p class="live" id="cox-live" aria-hidden="true"></p>
+          </div></details>
+        <p class="live" id="cox-live" aria-hidden="true"></p>
         </form>
-        <figure class="sheet tool__result">
-          <p class="answer" id="cox-answer" aria-live="polite"></p>
-          <div class="chart" id="cox-chart"></div>
-          <div class="scroll"><table class="data" id="cox-table"></table></div>
-          <p class="caption">A penalised Cox model fitted to exams from 1999 to 2004. In later exams it predicted 11% too many deaths. An average for similar people, not medical advice.</p>
-        </figure>
-      </div>
+      <figure class="tool__result">
+        <dl class="score" id="cox-answer" aria-live="polite"></dl>
+        <div class="chart" id="cox-chart"></div>
+        <div class="visually-hidden"><table id="cox-table"></table></div>
+      </figure>
     </div>
-  </section>
-
-  <section class="section band" id="screen">
-    <div class="container screen">
-      <div class="screen__text">
-        <h2>Who should get a blood test?</h2>
-        <p class="lead">Answer without a lab result. About one in ten people it flags has diabetes and has never been told.</p>
-        <div class="sheet screen__result" aria-live="polite">
-          <p class="figure" id="screen-risk"></p>
-          <p id="screen-text"></p>
-          <table class="data" id="screen-table"></table>
-        </div>
-      </div>
+  </div></section>
+  <section class="section" id="screen" hidden><div class="container">
+    <h2 class="visually-hidden">Diabetes risk</h2>
+    <div class="tool">
       <form class="fields" id="screen-form">
-        <label class="field field--range"><span>Age</span><output></output><input type="range" name="age" min="20" max="80" value="52"></label>
+        <label class="field"><span>Age</span><output></output><input type="range" name="age" min="20" max="80" value="52"></label>
         <label class="field"><span>Sex</span><select name="male"><option value="0">Female</option><option value="1" selected>Male</option></select></label>
-        <label class="field field--range"><span>Height</span><output data-as="height"></output><input type="range" name="height" min="140" max="205" value="175"></label>
-        <label class="field field--range"><span>Weight</span><output data-as="weight"></output><input type="range" name="weight" min="40" max="180" value="92"></label>
-        <label class="field"><span>Waist, cm</span><input type="number" name="waist" min="50" max="200" placeholder="Estimated from BMI" inputmode="numeric"></label>
-        <label class="field"><span>Regular physical activity</span><select name="activity"><option value="free">In free time</option><option value="work">Only at work</option><option value="none">None</option></select></label>
-        <fieldset class="checks"><legend>Tick any that apply</legend>
-          <label><input type="checkbox" name="family_history" checked> Parent or sibling with diabetes</label>
+        <label class="field"><span>Height</span><output data-as="height"></output><input type="range" name="height" min="140" max="205" value="175"></label>
+        <label class="field"><span>Weight</span><output data-as="weight"></output><input type="range" name="weight" min="40" max="180" value="92"></label>
+        <details><summary>More</summary><div class="fields fields--more"><label class="field"><span>Exercise</span><select name="activity"><option value="free">In free time</option><option value="work">Only at work</option><option value="none">None</option></select></label>
+        <fieldset class="checks"><legend>History</legend>
+          <label><input type="checkbox" name="family_history"> Parent or sibling with diabetes</label>
           <label><input type="checkbox" name="told_high_bp"> High blood pressure</label>
           <label data-female><input type="checkbox" name="gestational"> Diabetes during pregnancy</label>
         </fieldset>
-        <details><summary>Background</summary>
-          <div class="fields fields--more">
-        <label class="field"><span>Education</span><select name="education"><option value="">Not given</option><option value="1">Less than high school</option><option value="2">High school</option><option value="3">Some college</option><option value="4">College degree</option></select></label>
-        <label class="field"><span>Ethnicity, as NHANES records it</span><select name="ethnicity"><option value="">Not given</option><option>Mexican American</option><option>Other Hispanic</option><option>Non-Hispanic White</option><option>Non-Hispanic Black</option><option>Other</option></select></label>
-          </div>
-        </details>
+        </div></details>
         <p class="live" id="screen-live" aria-hidden="true"></p>
       </form>
-    </div>
-  </section>
-
-  <section class="section" id="models">
-    <div class="container">
-      <div class="head">
-        <h2>Five models, the same 9,482 people</h2>
-        <p class="lead">Machine learning ranks people no better than a Cox model. All five predict 11% to 14% too many deaths.</p>
+      <div class="screen__result" aria-live="polite">
+        <p class="figure" id="screen-risk"></p>
+        <p class="verdict" id="screen-text"></p>
+        <div class="visually-hidden"><table id="screen-table"></table></div>
       </div>
-      <div class="scroll"><table class="data data--wide" id="models-table"></table></div>
-      <p class="caption">Trained on exams from 1999 to 2004, tested on 2005 to 2008. C-index: how often the model ranks two people correctly. Brier score: average squared error of the predicted curve, lower is better.</p>
     </div>
-  </section>
-
-  <section class="section" id="framing">
-    <div class="container framing">
-      <div class="head">
-        <h2>Same deaths, three answers</h2>
-        <p class="lead">Ten-year risk of death with diagnosed diabetes. Only the first count is right.</p>
-      </div>
-      <dl class="bars" id="framing-bars"></dl>
+  </div></section>
+  <section class="section" id="kmplot" hidden><div class="container">
+    <h2 class="visually-hidden">Kaplan-Meier</h2>
+    <div class="tool">
+      <form class="km__form">
+        <fieldset class="seg" id="km-modes"><legend class="visually-hidden">Data</legend>
+          <input type="radio" name="km-mode" id="km-m1" value="simulate" checked><label for="km-m1">Simulate</label>
+          <input type="radio" name="km-mode" id="km-m2" value="own"><label for="km-m2">Your data</label>
+          <input type="radio" name="km-mode" id="km-m3" value="nhanes"><label for="km-m3">NHANES</label>
+        </fieldset>
+        <div class="fields" data-mode="simulate">
+          <label class="field"><span>Group A, 10-year risk</span><output></output><input type="range" id="km-risk-a" min="1" max="95" value="15"></label>
+          <label class="field"><span>Group B, 10-year risk</span><output></output><input type="range" id="km-risk-b" min="1" max="95" value="40"></label>
+          <details><summary>More</summary><div class="fields fields--more"><label class="field"><span>People per group</span><output></output><input type="range" id="km-size" min="10" max="500" step="10" value="120"></label>
+          <label class="field"><span>Lost to follow-up</span><output></output><input type="range" id="km-dropout" min="0" max="80" value="20"></label></div></details>
+          <button class="btn btn--quiet" type="button" id="km-new">New sample</button>
+        </div>
+        <div class="own" data-mode="own" hidden>
+          <label for="km-data">Time, event (1 = died), group</label>
+          <textarea id="km-data" rows="7" spellcheck="false"></textarea>
+          <label class="btn btn--quiet file">Upload CSV<input type="file" id="km-file" accept=".csv,text/csv,text/plain"></label>
+        </div>
+        <fieldset class="seg" data-mode="nhanes" hidden><legend>Age</legend>
+          <input type="radio" name="km-age" id="km-a0" value="0" checked><label for="km-a0">All</label>
+          <input type="radio" name="km-age" id="km-a1" value="1"><label for="km-a1">20 to 44</label>
+          <input type="radio" name="km-age" id="km-a2" value="2"><label for="km-a2">45 to 64</label>
+          <input type="radio" name="km-age" id="km-a3" value="3"><label for="km-a3">65 +</label>
+        </fieldset>
+        <p class="error" id="km-error" role="alert"></p>
+      </form>
+      <figure class="tool__result">
+        <dl class="score score--small" id="km-score"></dl>
+        <div class="chart" id="km-chart"></div>
+        <details><summary>People at risk</summary><table class="risk" id="km-risk"></table></details>
+      </figure>
     </div>
-  </section>
-
-  <section class="section ink" id="audit">
-    <div class="container ink__grid">
-      <div>
-        <h2>The first dataset gave away its answers</h2>
-        <p class="lead">This rule matches a tuned model on a popular 100,000-row diabetes benchmark.</p>
-        <pre class="code"><code>if hba1c &gt;= 6.8 or glucose &gt;= 220:
-    diabetes = True
-else:
-    diabetes = False</code></pre>
-      </div>
-      <table class="data">
-        <thead><tr><th scope="col">On 20,000 unseen rows</th><th scope="col">Accuracy</th><th scope="col">F1</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">The rule</th><td>97.23%</td><td>0.805</td></tr>
-          <tr><th scope="row">Tuned LightGBM</th><td>97.15%</td><td>0.808</td></tr>
-          <tr><th scope="row">Always &ldquo;no diabetes&rdquo;</th><td>91.50%</td><td>0.000</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section" id="method">
-    <div class="container method">
-      <h2>What the numbers rest on</h2>
-      <dl class="rows">
-        <div><dt>The people</dt><dd>NHANES, a national health exam, linked by the CDC to death records.</dd></div>
-        <div><dt>The weights</dt><dd>Survey weights throughout. Intervals come from resampling whole clusters.</dd></div>
-        <div><dt>The check</dt><dd>The main results were repeated in R and agree.</dd></div>
-        <div><dt>The limits</dt><dd>Each person was examined once. These are associations, not effects of diabetes.</dd></div>
-      </dl>
-    </div>
-  </section>
+  </div></section>
+</div>
+<div class="view view--page" id="view-about" hidden><div class="container about">
+  <h1>What’s this?</h1>
+  <p class="lead">Ten-year survival with diabetes, with undiagnosed diabetes and without.</p>
+  <ol class="path">
+    <li><h2>1999 to 2018</h2><p>48,249 US adults have a health exam</p></li>
+    <li><h2>2019</h2><p>Their records are linked to deaths</p></li>
+    <li><h2>Model</h2><p>Kaplan-Meier curves and a Cox model</p></li>
+    <li><h2>Test</h2><p>Scored on people it had never seen</p></li>
+    <li><h2>App</h2><p>Runs in your browser, keeps nothing</p></li>
+  </ol>
+  <p><a href="https://github.com/piyus22/SUGAR#readme">Method and data</a></p>
+  <p class="caption">Curves on the home page are not adjusted for age. Not medical advice.</p>
+</div></div>
 </main>
-
-<footer class="footer">
-  <div class="container footer__row">
-    <p class="footer__line">Built to be checked.</p>
-    <p>Code, notebooks and tests are on <a href="https://github.com/piyus22/SUGAR">GitHub</a>. Data from <a href="https://wwwn.cdc.gov/nchs/nhanes/">CDC NHANES</a> and its <a href="https://www.kaggle.com/datasets/nguyenvy/nhanes-19882018">cleaned copy on Kaggle</a>, used for statistics only. Nothing here is medical advice.</p>
-  </div>
-</footer>
-<noscript><p class="container">The charts and estimates need JavaScript. The full results are on GitHub.</p></noscript>
+<noscript><p class="container">This page needs JavaScript.</p></noscript>
+<script src="/js/vendor/gsap.min.js"></script>
+<script src="/js/vendor/ScrollTrigger.min.js"></script>
+<script src="/js/vendor/lenis.min.js"></script>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>
