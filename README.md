@@ -329,10 +329,24 @@ app/             the original Streamlit demo
 
 ### The web app
 
-`web/` is a static site: Kaplan-Meier curves by age, a 10-year survival estimate and a
-screening check for undiagnosed diabetes. Both models run in the browser, so nothing a
-visitor enters is sent anywhere. `tests/test_app_parity.py` checks the JavaScript against
-Python on 200 made-up people, and `make web-data` checks it on the real ones.
+`web/` is a static site with three screens:
+
+- **Home.** 48,249 points, one for each NHANES adult, form a red blood cell, sort into three groups
+  (no diabetes, undiagnosed, diagnosed) and become survival curves as the page scrolls through ten
+  years. The share that falls each year follows the weighted Kaplan-Meier estimate. The curves are
+  **not adjusted for age**, and people with diabetes are older, so most of the gap is age. See the
+  adjusted hazard ratios above.
+- **Tool.** A 10-year survival estimate from the Cox model, the risk of undiagnosed diabetes, and a
+  Kaplan-Meier plot generator with 95% intervals and a log-rank test. The generator takes simulated
+  groups, a visitor's own `time,event,group` rows, or the NHANES curves by age.
+  Income, education and ethnicity are optional. Low income is under 1.3 times the federal poverty line, and high
+  is 3.5 times or more: about $43,000 and $115,000 for a family of four in 2026.
+- **What's this?** One paragraph and a timeline of how the project was built.
+
+Everything runs in the browser, so nothing a visitor enters is sent anywhere.
+`tests/test_app_parity.py` checks both models against Python on 200 made-up people, `make web-data`
+checks them on the real ones, and `tests/test_app_km.py` checks the Kaplan-Meier tool against
+scikit-survival. With reduced motion switched on, the home page shows the picture without the animation.
 
 ```bash
 make web                                 # local, http://localhost:8000
@@ -341,6 +355,9 @@ cd web && npx wrangler deploy            # Cloudflare Workers static assets
 
 To deploy on every push, connect the repository in Cloudflare with **root directory**
 `web`, no build command, and deploy command `npx wrangler deploy`.
+
+The page uses [GSAP](https://gsap.com/standard-license) and [Lenis](https://github.com/darkroomengineering/lenis)
+(MIT) for motion, and the Hedvig Letters Serif and Figtree fonts (SIL Open Font License). All are served from `web/`.
 
 ### The original Streamlit demo
 
