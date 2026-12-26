@@ -1,0 +1,23 @@
+model,input,c_index_drop
+Penalised Cox,Age,0.2758
+Penalised Cox,Sex,0.0044
+Penalised Cox,Diabetes status,0.0089
+Penalised Cox,Smoking,0.0147
+Penalised Cox,Blood pressure,0.0005
+Penalised Cox,Cholesterol,-0.0001
+Penalised Cox,Heart disease or stroke,0.0059
+Penalised Cox,Cancer,0.0001
+Penalised Cox,BMI,0.0023
+Penalised Cox,Income and education,0.0071
+Penalised Cox,Ethnicity,0.0025
+Gradient boosting,Age,0.2368
+Gradient boosting,Sex,0.0023
+Gradient boosting,Diabetes status,0.0053
+Gradient boosting,Smoking,0.0104
+Gradient boosting,Blood pressure,0.0055
+Gradient boosting,Cholesterol,0.0026
+Gradient boosting,Heart disease or stroke,0.0079
+Gradient boosting,Cancer,0.0008
+Gradient boosting,BMI,0.0023
+Gradient boosting,Income and education,0.0053
+Gradient boosting,Ethnicity,0.0004

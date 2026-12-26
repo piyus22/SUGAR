@@ -1,7 +1,7 @@
-# SUGAR — `make all` reproduces the audit; `make nhanes survival population detection survival-r` the NHANES study.
+# SUGAR — `make all` reproduces the audit; `make nhanes survival population detection survival-ml survival-r` the NHANES study.
 PY ?= python3
 
-.PHONY: help all audit train evaluate explain nhanes survival population detection survival-r test app site serve clean lint
+.PHONY: help all audit train evaluate explain nhanes survival population detection survival-ml survival-r web-data web test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -13,6 +13,9 @@ help:
 	@echo "make survival  survival analysis on NHANES"
 	@echo "make population  prevalence, Table 1, missing data, adjusted models"
 	@echo "make detection   models for undiagnosed diabetes"
+	@echo "make survival-ml  10-year survival models"
+	@echo "make web-data  export results and models for the web app"
+	@echo "make web       serve the web app locally"
 	@echo "make survival-r  repeat it in R and check the Cox assumptions"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
@@ -51,6 +54,18 @@ population:
 
 detection:
 	$(PY) scripts/detect_undiagnosed.py
+
+# Run after `survival`. About 25 minutes on 4 cores, mostly tuning.
+survival-ml:
+	$(PY) scripts/survival_ml.py
+
+# Run after everything above.
+web-data:
+	$(PY) scripts/export_app_data.py
+
+web:
+	@echo "http://localhost:8000"
+	$(PY) -m http.server 8000 --directory web/public
 
 # Needs R with the survey and survival packages.
 survival-r:
