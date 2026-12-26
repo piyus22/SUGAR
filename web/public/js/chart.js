@@ -1,7 +1,7 @@
 /** Survival chart: step or smooth lines, 95% bands, and a readout that follows the pointer or arrow keys. */
 
 const NS = "http://www.w3.org/2000/svg";
-const PAD = { top: 12, right: 48, bottom: 40, left: 44 };
+const PAD = { top: 12, right: 48, bottom: 40, left: 52 };
 
 function el(name, attrs = {}, parent) {
   const node = document.createElementNS(NS, name);
@@ -13,7 +13,7 @@ function el(name, attrs = {}, parent) {
 export const percent = (v, digits = 0) => `${(100 * v).toFixed(digits)}%`;
 
 /** series: [{ name, css, values, lo?, hi? }], all on the same `years`. */
-export function drawChart(box, { years, series, label, height = 300, step = true }) {
+export function drawChart(box, { years, series, label, height = 300, step = true, unit = "Years after the exam" }) {
   const width = box.clientWidth;
   if (!width) return;
   const maxYear = years.at(-1);
@@ -34,11 +34,11 @@ export function drawChart(box, { years, series, label, height = 300, step = true
     el("line", { class: v ? "grid" : "axis", x1: PAD.left, x2: width - PAD.right, y1: y(v), y2: y(v) }, svg);
     el("text", { x: PAD.left - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = percent(v);
   }
-  const every = maxYear > 10 ? 5 : 2;
-  for (let t = 0; t <= maxYear; t += every) {
-    el("text", { x: x(t), y: height - PAD.bottom + 18, "text-anchor": "middle" }, svg).textContent = t;
+  const every = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((e) => maxYear / e <= 5) ?? maxYear;
+  for (let t = 0; t <= maxYear * 1.0001; t += every) {
+    el("text", { x: x(t), y: height - PAD.bottom + 18, "text-anchor": "middle" }, svg).textContent = Number(t.toFixed(1));
   }
-  el("text", { class: "unit", x: x(maxYear / 2), y: height - 4, "text-anchor": "middle" }, svg).textContent = "Years after the exam";
+  el("text", { class: "unit", x: x(maxYear / 2), y: height - 4, "text-anchor": "middle" }, svg).textContent = unit;
 
   for (const s of series) {
     const g = el("g", { class: s.css }, svg);
@@ -66,12 +66,17 @@ export function drawChart(box, { years, series, label, height = 300, step = true
     const px = x(years[at]);
     rule.setAttribute("x1", px);
     rule.setAttribute("x2", px);
-    dots.forEach((d, k) => { d.setAttribute("cx", px); d.setAttribute("cy", y(series[k].values[at])); });
+    dots.forEach((d, k) => {
+      const v = series[k].values[at];
+      d.setAttribute("visibility", v === undefined ? "hidden" : "inherit");
+      d.setAttribute("cx", px);
+      if (v !== undefined) d.setAttribute("cy", y(v));
+    });
     cross.setAttribute("visibility", "visible");
-    tip.replaceChildren(`Year ${Number(years[at].toFixed(1))}`, ...series.map((s) => {
+    tip.replaceChildren(`${unit === "Time" ? "Time" : "Year"} ${Number(years[at].toFixed(1))}`, ...series.map((s) => {
       const row = document.createElement("div");
       const value = document.createElement("b");
-      value.textContent = percent(s.values[at], 1);
+      value.textContent = s.values[at] === undefined ? "ended" : percent(s.values[at], 1);
       row.append(value, ` ${s.name}`);
       return row;
     }));
