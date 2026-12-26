@@ -339,6 +339,8 @@ app/             the original Streamlit demo
 - **Tool.** A 10-year survival estimate from the Cox model, the risk of undiagnosed diabetes, and a
   Kaplan-Meier plot generator with 95% intervals and a log-rank test. The generator takes simulated
   groups, a visitor's own `time,event,group` rows, or the NHANES curves by age.
+  Income, education and ethnicity are optional. Low income is under 1.3 times the federal poverty line, and high
+  is 3.5 times or more: about $43,000 and $115,000 for a family of four in 2026.
 - **What's this?** One paragraph and a timeline of how the project was built.
 
 Everything runs in the browser, so nothing a visitor enters is sent anywhere.
