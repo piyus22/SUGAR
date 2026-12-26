@@ -1,0 +1,19 @@
+period,model,metric,estimate,lo,hi
+2015-2018,ADA risk test,flagged,0.3777,0.3487,0.4083
+2015-2018,ADA risk test,sensitivity,0.7327,0.6746,0.796
+2015-2018,ADA risk test,specificity,0.6417,0.611,0.6719
+2015-2018,ADA risk test,ppv,0.1007,0.0824,0.119
+2015-2018,ADA risk test,found_per_1000,38.0239,31.0199,45.1147
+2015-2018,ADA risk test,tests_per_case,9.9339,8.4033,12.1414
+2015-2018,LightGBM,flagged,0.3968,0.3676,0.4277
+2015-2018,LightGBM,sensitivity,0.7918,0.7327,0.8774
+2015-2018,LightGBM,specificity,0.6248,0.5942,0.6542
+2015-2018,LightGBM,ppv,0.1036,0.0873,0.1181
+2015-2018,LightGBM,found_per_1000,41.0906,34.7653,47.4113
+2015-2018,LightGBM,tests_per_case,9.6565,8.4664,11.4588
+2015-2018,Logistic regression,flagged,0.4027,0.373,0.4358
+2015-2018,Logistic regression,sensitivity,0.8126,0.7497,0.9001
+2015-2018,Logistic regression,specificity,0.6197,0.5887,0.6472
+2015-2018,Logistic regression,ppv,0.1047,0.0875,0.1211
+2015-2018,Logistic regression,found_per_1000,42.168,35.3543,48.8733
+2015-2018,Logistic regression,tests_per_case,9.5505,8.2573,11.4293

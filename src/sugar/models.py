@@ -2,8 +2,9 @@
 
 Protocol note. The v1 pipeline selected its best model by ROC AUC measured on the
 test set, then tuned and reported on that same set — so the headline number was
-partly a selection artifact. Here every choice (model family, hyperparameters,
-decision threshold) is made on a validation split that the test set never sees.
+partly a selection artifact. Here the model family and settings are fixed in
+advance and the decision threshold is chosen on a validation split that the test
+set never sees.
 The test set is touched once, at the end.
 """
 from __future__ import annotations

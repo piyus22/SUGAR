@@ -1,0 +1,4 @@
+group,n,deaths,weighted_share,mean_age,male,median_followup_years
+No diabetes,40762,5541,0.889,45.9063,0.4842,9.4167
+Undiagnosed,1464,346,0.0206,56.9474,0.5333,8.1667
+Diagnosed,6023,1815,0.0904,59.8512,0.5073,6.75

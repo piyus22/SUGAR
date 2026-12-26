@@ -1,7 +1,7 @@
-# SUGAR — every number and figure in the repository is reproducible from `make all`.
+# SUGAR — `make all` reproduces the audit; `make nhanes survival population detection survival-ml survival-r` the NHANES study.
 PY ?= python3
 
-.PHONY: help all audit train evaluate explain test app site serve clean lint
+.PHONY: help all audit train evaluate explain nhanes survival population detection survival-ml survival-r web-data web test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -9,11 +9,19 @@ help:
 	@echo "make train     stage 2 — model comparison"
 	@echo "make evaluate  stage 3 — clinical evaluation"
 	@echo "make explain   stage 4 — SHAP attribution"
+	@echo "make nhanes    download the NHANES files (about 1.9 GB)"
+	@echo "make survival  survival analysis on NHANES"
+	@echo "make population  prevalence, Table 1, missing data, adjusted models"
+	@echo "make detection   models for undiagnosed diabetes"
+	@echo "make survival-ml  10-year survival models"
+	@echo "make web-data  export results and models for the web app"
+	@echo "make web       serve the web app locally"
+	@echo "make survival-r  repeat it in R and check the Cox assumptions"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
 	@echo "make site      build the static site into site/"
 	@echo "make serve     build the static site and serve it locally"
-	@echo "make clean     delete generated artifacts"
+	@echo "make clean     delete generated audit artifacts (keeps the NHANES results)"
 
 all: audit train evaluate explain
 	@echo ""
@@ -31,6 +39,40 @@ evaluate:
 explain:
 	$(PY) scripts/explain.py
 
+nhanes:
+	$(PY) scripts/download_nhanes.py
+
+NHANES_DIR ?= data/nhanes
+survival:
+	$(PY) scripts/survival_analysis.py
+	$(PY) scripts/survival_framing.py
+
+# Run after `survival`, which builds the cohort. About 8 minutes, mostly refitting Cox models.
+population:
+	$(PY) scripts/describe_population.py
+	$(PY) scripts/adjusted_survival.py
+
+detection:
+	$(PY) scripts/detect_undiagnosed.py
+
+# Run after `survival`. About 25 minutes on 4 cores, mostly tuning.
+survival-ml:
+	$(PY) scripts/survival_ml.py
+
+# Run after everything above.
+web-data:
+	$(PY) scripts/export_app_data.py
+
+web:
+	@echo "http://localhost:8000"
+	$(PY) -m http.server 8000 --directory web/public
+
+# Needs R with the survey and survival packages.
+survival-r:
+	Rscript scripts/check_survival.R $(NHANES_DIR)/cohort.csv reports/tables/survival_r_check.csv
+	Rscript scripts/cox_diagnostics.R $(NHANES_DIR)/cohort.csv reports/tables
+	$(PY) scripts/cox_diagnostic_figures.py
+
 test:
 	$(PY) -m pytest tests/ -v
 
@@ -47,5 +89,6 @@ serve: site
 	$(PY) -m http.server 8000 --directory site
 
 clean:
-	rm -f models/*.pkl models/*.npz reports/figures/*.png reports/tables/*
+	rm -f models/*.pkl models/*.npz reports/figures/0[1-8]*.png
+	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' ! -name 'population_*' ! -name 'adjusted_*' ! -name 'detection_*' -delete
 	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true

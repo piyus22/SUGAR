@@ -1,0 +1,15 @@
+"model","measure","group","estimate","lo","hi"
+"Age as a straight line","hazard ratio","Undiagnosed",1.28871308790145,1.11819019052221,1.48524055836411
+"Age as a straight line","hazard ratio","Diagnosed",1.73965842483769,1.62618379282406,1.86105128366395
+"Age as a spline","hazard ratio","Undiagnosed",1.31785264384698,1.14037144489229,1.52295604969178
+"Age as a spline","hazard ratio","Diagnosed",1.81390427607561,1.6961468228414,1.93983721129373
+"Stratified by age band and sex","hazard ratio","Undiagnosed",1.31103532117084,1.13179278674124,1.51866457667263
+"Stratified by age band and sex","hazard ratio","Diagnosed",1.81047373602438,1.69268445146736,1.93645965495376
+"Spline, without outliers","hazard ratio","Undiagnosed",1.32926912237945,1.14760947620446,1.53968439294818
+"Spline, without outliers","hazard ratio","Diagnosed",1.85597359903322,1.73308242197022,1.98757886909518
+"Weibull accelerated failure time","survival time ratio","Undiagnosed",0.835285967521678,0.735669983491905,0.948390804565568
+"Weibull accelerated failure time","survival time ratio","Diagnosed",0.678862932143855,0.64077083116,0.719219505988838
+"Heart disease, cause-specific","hazard ratio","Undiagnosed",1.32688895387671,1.01194454432109,1.73985255002412
+"Heart disease, cause-specific","hazard ratio","Diagnosed",2.29580723753518,2.02716535581083,2.60004979702839
+"Heart disease, Fine-Gray","subdistribution hazard ratio","Undiagnosed",1.22945736762452,0.937822242134239,1.61178243690008
+"Heart disease, Fine-Gray","subdistribution hazard ratio","Diagnosed",1.98157521627776,1.71784252591126,2.28579760865059

@@ -39,6 +39,11 @@ _legacy/
 *notes.txt
 
 # ---------------------------------------------------------------------------
+# NHANES source files and person-level cohort: download with `make nhanes`
+# ---------------------------------------------------------------------------
+data/nhanes/
+
+# ---------------------------------------------------------------------------
 # Scratch / archives
 # ---------------------------------------------------------------------------
 *.zip
@@ -51,3 +56,7 @@ delete_this.txt
 # app loads these artifacts at runtime. See README, "Running and deploying the
 # app". Do not add them here.
 # ---------------------------------------------------------------------------
+
+# design checker and Cloudflare local state
+.hallmark/
+.wrangler/

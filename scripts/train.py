@@ -104,8 +104,20 @@ y_true = v1["split"].y_test
 rule_pred = rule_only_prediction(v1["df"].loc[test_idx])
 model_pred = (v1["probs"]["test"] >= 0.5).astype(int)
 
+# The v1 search was fitted on the full 80% (train + validation here), so refit the
+# tuned parameters on the same rows. The held-out 20% is identical.
+_sp = v1["split"]
+tuned = build_model(list(_sp.X_train.columns), balance="smote", seed=C.SEED, **C.V1_TUNED_PARAMS)
+tuned.fit(pd.concat([_sp.X_train, _sp.X_val]), pd.concat([_sp.y_train, _sp.y_val]))
+tuned_pred = (tuned.predict_proba(_sp.X_test)[:, 1] >= 0.5).astype(int)
+
 head = pd.DataFrame([
-    {"contender": "Tuned LightGBM (all features, SMOTE)",
+    {"contender": "Tuned LightGBM (v1 randomised search, SMOTE)",
+     "accuracy": accuracy_score(y_true, tuned_pred),
+     "precision": precision_score(y_true, tuned_pred, zero_division=0),
+     "recall": recall_score(y_true, tuned_pred, zero_division=0),
+     "f1": f1_score(y_true, tuned_pred, zero_division=0)},
+    {"contender": "Fixed-setting LightGBM (all features, SMOTE)",
      "accuracy": accuracy_score(y_true, model_pred),
      "precision": precision_score(y_true, model_pred, zero_division=0),
      "recall": recall_score(y_true, model_pred, zero_division=0),
@@ -117,13 +129,12 @@ head = pd.DataFrame([
      "f1": f1_score(y_true, rule_pred, zero_division=0)},
 ])
 head.to_csv(C.TABLES_DIR / "rule_vs_model_same_test.csv", index=False)
-print(f"\n--- Rule vs tuned model on the SAME {len(y_true):,} held-out rows ---")
+print(f"\n--- Rule vs both LightGBM models on the SAME {len(y_true):,} held-out rows ---")
 print(head.round(4).to_string(index=False))
-d_acc = head.accuracy.iloc[1] - head.accuracy.iloc[0]
-d_f1 = head.f1.iloc[1] - head.f1.iloc[0]
-sd_acc = float(np.std([p["n"] and 0 for p in []] or [0])) if False else None
-print(f"  rule - model:  accuracy {d_acc:+.4f}   F1 {d_f1:+.4f}   "
-      f"(model accuracy SD across {C.N_SEEDS} seeds: {np.std([a for a in seed_accs]):.4f})")
+d_acc = head.accuracy.iloc[2] - head.accuracy.iloc[0]
+d_f1 = head.f1.iloc[2] - head.f1.iloc[0]
+print(f"  rule - tuned model:  accuracy {d_acc:+.4f}   F1 {d_f1:+.4f}   "
+      f"(fixed-setting accuracy SD across {C.N_SEEDS} seeds: {np.std([a for a in seed_accs]):.4f})")
 
 # --------------------------------------------------------------------------- #
 # External comparator: the published ADA questionnaire on the same patients

@@ -71,10 +71,11 @@ Both scored on the **same 20,000-row held-out test set** — scoring the rule on
 
 | | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Tuned LightGBM (SMOTE + 30-iteration randomised search) | 0.9708 | 0.939 | 0.702 | 0.8035 |
-| The four-line rule above | **0.9723** | **1.000** | 0.674 | **0.8053** |
+| Tuned LightGBM (SMOTE, 30-iteration randomised search) | 0.9714 | 0.945 | 0.705 | **0.8077** |
+| Fixed-setting LightGBM (SMOTE) | 0.9707 | 0.933 | 0.706 | 0.8038 |
+| The four-line rule above | **0.9723** | **1.000** | 0.674 | 0.8053 |
 
-**The rule wins on both accuracy and F1**, and attains perfect precision, which the tuned model does not. The model's accuracy varies by 0.0005 across five seeds, so the 0.0015 gap is about three times seed noise. Whatever the gradient boosting contributed, it was not the headline number.
+**The rule edges the tuned model on accuracy and trails it slightly on F1**, with perfect precision, which neither model reaches. It beats the fixed-setting model on both. The gaps are small, so the fair reading is that the rule matches the model. Whatever the gradient boosting contributed, it was not the headline number.
 
 Reproduced by `make train` into `reports/tables/rule_vs_model_same_test.csv`.
 
@@ -85,11 +86,11 @@ Reproduced by `make train` into `reports/tables/rule_vs_model_same_test.csv`.
 | Predict "no diabetes" for everyone | 91.5% | 0.500 | 0.000 |
 | Best single threshold on HbA1c (≥ 6.8) | 95.4% | 0.839 | 0.629 |
 | Two-column rule | **97.2%** | — | **0.805** |
-| Tuned LightGBM, all features | 97.1% | 0.978 | 0.804 |
+| Fixed-setting LightGBM, all features | 97.1% | 0.978 | 0.804 |
 
 The do-nothing baseline is already 91.5% because the classes are 91.5/8.5. Reported
 accuracy on this dataset is therefore close to meaningless — and the two-column rule
-edges out the tuned model on it.
+edges out both LightGBM models on it.
 
 ---
 

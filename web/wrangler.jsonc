@@ -1,0 +1,10 @@
+{
+  // Static site on Cloudflare Workers. No server code runs: both models score in the browser.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "sugar",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

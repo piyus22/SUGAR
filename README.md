@@ -1,19 +1,19 @@
 # SUGAR — auditing a diabetes benchmark
 
-**A widely used medical ML benchmark reports 0.98 AUC. A four-line `if` statement matches it — and beats it on accuracy. This repository proves that, removes the leak, and shows the honest model still outperforms a published clinical risk instrument with non-overlapping confidence intervals.**
+**A widely used medical ML benchmark reports 0.98 AUC. A four-line `if` statement matches it, and edges it on accuracy. This repository proves that, removes the leak, and shows the honest model still outperforms a published clinical risk instrument with non-overlapping confidence intervals.**
 
 [![CI](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml/badge.svg)](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml)
 
 ```bash
 pip install -r requirements.txt && pip install -e .
-make all          # reproduces every number and figure below from the raw CSV
+make all          # reproduces every audit number and figure below from the raw CSV
 ```
 
 ### Headline results
 
 | | |
 |---|---|
-| **The leak** | 64.2% of labels are fixed exactly by a rule over two columns. On the *same* 20,000 held-out rows that rule beats a tuned LightGBM on both metrics: **accuracy 0.9723 vs 0.9708**, **F1 0.8053 vs 0.8035** |
+| **The leak** | 64.2% of labels are fixed exactly by a rule over two columns. On the *same* 20,000 held-out rows that rule matches a tuned LightGBM: **accuracy 0.9723 vs 0.9714**, F1 0.8053 vs 0.8077 |
 | **Why it was missed** | The leaking column correlates just **0.40** with the outcome. A correlation matrix structurally cannot detect this — the leak lives in the tails, and trees partition rather than average |
 | **The cost of removing it** | ROC AUC 0.978 → 0.797. PR-AUC **0.881 → 0.322** — the metric that matters at 10.6% prevalence falls to just above the no-skill floor |
 | **What survives** | The leakage-free model still beats the published ADA risk questionnaire on identical inputs: **PR-AUC 0.324 [0.303, 0.347] vs 0.260 [0.244, 0.277]**. The intervals do not overlap |
@@ -39,12 +39,15 @@ Both scored on the **same 20,000-row held-out test set**:
 
 | | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Tuned LightGBM — SMOTE, 30-iteration randomised search | 0.9708 | 0.939 | 0.702 | 0.8035 |
-| `if HbA1c >= 6.8 or glucose >= 220: return 1` | **0.9723** | **1.000** | 0.674 | **0.8053** |
+| Tuned LightGBM (SMOTE, 30-iteration randomised search) | 0.9714 | 0.945 | 0.705 | **0.8077** |
+| Fixed-setting LightGBM (SMOTE) | 0.9707 | 0.933 | 0.706 | 0.8038 |
+| `if HbA1c >= 6.8 or glucose >= 220: return 1` | **0.9723** | **1.000** | 0.674 | 0.8053 |
 
-**The rule wins on both accuracy (+0.0015) and F1 (+0.0018)**, with perfect precision.
-The model's accuracy varies by only 0.0005 across seeds, so the gap is roughly three
-times seed noise — not a coincidence of one split. Full evidence in **[FINDINGS.md](FINDINGS.md)**.
+**The rule edges the tuned model on accuracy (+0.0009) and trails it on F1 (-0.0023)**,
+with perfect precision. It beats the fixed-setting model on both. These gaps are small:
+the finding is that a rule with no learning matches the model, not that it is clearly
+better. An earlier version of this table labelled the fixed-setting model "tuned" and
+claimed a win on both metrics; that was wrong. Full evidence in **[FINDINGS.md](FINDINGS.md)**.
 
 ### What zero machine learning already gets you
 
@@ -53,12 +56,12 @@ times seed noise — not a coincidence of one split. Full evidence in **[FINDING
 | Predict "no diabetes" for everyone | **91.5%** | 0.500 | 0.085 | 0.000 |
 | Best single threshold on HbA1c (≥ 6.8) | 95.4% | 0.839 | 0.569 | 0.629 |
 | Two-column rule (HbA1c + glucose) | **97.2%** | — | — | **0.805** |
-| Tuned LightGBM, all features | 97.1% | 0.978 | 0.881 | 0.804 |
+| Fixed-setting LightGBM, all features | 97.1% | 0.978 | 0.881 | 0.804 |
 
 **Accuracy is never headlined in this repository, and this table is why.** The
 do-nothing baseline is 91.5%, so any accuracy figure below that is worse than not
-building a model at all. The two-column rule reaches 97.2% — *higher* than the tuned
-model's 97.1%, on the same rows.
+building a model at all. The two-column rule reaches 97.2% — *higher* than the
+LightGBM's 97.1%, on the same rows.
 
 ### Why the usual leakage check misses it
 
@@ -196,6 +199,100 @@ The general lesson: a serving path that cannot be unit-tested will eventually di
 
 ---
 
+## Survival with diabetes: real people, real deaths
+
+The benchmark above is synthetic and has no follow-up, so it cannot say what happens to
+people. This part uses NHANES 1999-2018, a US health survey linked to death records:
+**48,249 adults and 7,702 deaths**, followed to the end of 2019. "Undiagnosed" means
+HbA1c of 6.5% or more in someone who had never been told they have diabetes.
+
+![Kaplan-Meier curves](reports/figures/09_kaplan_meier.png)
+
+| | No diabetes | Undiagnosed | Diagnosed |
+|---|---|---|---|
+| Alive at 10 years | 91.3% | 80.4% | 72.1% |
+| Hazard ratio, unadjusted | 1 | 2.55 | 3.71 |
+| **Hazard ratio, adjusted for age, sex and ethnicity** | 1 | **1.32 (1.15-1.51)** | **1.80 (1.68-1.92)** |
+
+At any point in follow-up, an adult with diagnosed diabetes had about 1.8 times the death
+rate of someone of the same age, sex and ethnicity without it. Most of the raw gap was
+age. Adding smoking, education and income lowers it to 1.70, and adding weight, blood
+pressure, cholesterol and heart disease to 1.57 ([figure](reports/figures/15_adjusted_hazard_ratios.png)).
+These are associations, not proof of cause.
+
+- **Checked against CDC.** The same code gives 14.9% total diabetes prevalence for 2013-2016;
+  [CDC published 15.0%](https://www.cdc.gov/nchs/products/databriefs/db319.htm)
+  ([table](reports/tables/population_cdc_check.csv)).
+- **Missing data.** 15% of people lack at least one added risk factor, and they died more often
+  (22% against 15%). Gaps are filled by multiple imputation; dropping those people
+  instead moves the undiagnosed ratio from 1.22 to 1.31 ([table](reports/tables/adjusted_cox.csv)).
+- **Survey design.** Estimates are weighted, and intervals account for clustered sampling.
+  Hazard ratios match R's `survey` package to three decimals ([table](reports/tables/survival_r_check.csv)).
+- **Assumptions.** The diabetes groups pass the proportional hazards test (p = 0.12); age and
+  sex fail it. Stratifying by both fixes that and leaves the hazard ratios at 1.31 and 1.81.
+  Splines, an accelerated failure time model and removing outliers do not change the
+  conclusion ([figure](reports/figures/12_cox_diagnostics.png), [table](reports/tables/cox_sensitivity.csv)).
+- **Competing risks.** Ten-year heart disease death is 2.0%, 5.6% and 8.4% across the groups
+  ([figure](reports/figures/11_competing_causes.png)). The Fine-Gray ratio for diagnosed
+  diabetes is 1.98 (1.72-2.29).
+- **Framing.** Recasting this as yes/no classification and dropping people with short
+  follow-up turns a 28% ten-year risk into 38%. Starting the clock at diagnosis without
+  delayed entry turns 83% ten-year survival into 94% ([figure](reports/figures/13_framing_mistakes.png)).
+
+```bash
+make nhanes       # about 1.9 GB, no Kaggle account needed
+make survival     # about 2 minutes
+make population   # about 8 minutes
+make survival-r   # optional; needs R with the survey package
+```
+
+Walkthroughs with exercises: [survival analysis](notebooks/04_survival_analysis.ipynb), then
+[population and missing data](notebooks/05_population_and_missing_data.ipynb).
+
+**Limits.** Everything was measured once, at the exam. Smoking comes from a blood marker, so
+ex-smokers count as non-smokers. All censoring comes from the study
+ending; deaths the record linkage missed count as alive. Diabetes status rests on one
+HbA1c test. Causes of death are only heart disease or other here.
+
+## Finding undiagnosed diabetes without a blood test
+
+The same question as the screening model above, now on real people. Trained on NHANES
+2007-2014 and tested on later years, using only questions and body measurements.
+
+| ROC AUC (95% interval) | 2015-2018, all inputs | 2021-2023, inputs asked in both periods |
+|---|---|---|
+| ADA risk test | 0.748 (0.714-0.783) | 0.777 (0.744-0.817), 4 of 7 items |
+| LightGBM, tuned | 0.770 (0.734-0.814) | 0.813 (0.771-0.851) |
+| **Logistic regression** | **0.775 (0.740-0.819)** | **0.817 (0.771-0.856)** |
+
+The gain over the ADA test is small but holds in both periods: 0.027 (0.009-0.049) and
+0.041 (0.014-0.062). LightGBM did not beat logistic regression. With either tool, about 10
+blood tests find one case ([calibration and decision curves](reports/figures/16_detection_calibration_benefit.png)).
+
+Run `make detection` (about 1 minute) after `make nhanes`. Walkthrough:
+[`notebooks/06_detecting_undiagnosed_diabetes.ipynb`](notebooks/06_detecting_undiagnosed_diabetes.ipynb).
+
+## Predicting 10-year survival
+
+Five models trained on exams from 1999-2004 and tested on 9,482 people examined in 2005-2008.
+Settings were tuned by leaving out one survey cycle at a time.
+
+| | C-index (95% interval) | AUC at 10 years | Integrated Brier score | Predicted / actual deaths |
+|---|---|---|---|---|
+| Age and sex only | 0.859 (0.845-0.873) | 0.876 | 0.0354 | 1.14 |
+| **Penalised Cox** | **0.889 (0.875-0.901)** | 0.907 | 0.0335 | 1.11 |
+| Random survival forest | 0.885 (0.874-0.897) | 0.903 | 0.0335 | 1.12 |
+| Gradient boosting | 0.886 (0.874-0.900) | 0.904 | 0.0330 | 1.13 |
+| Neural network (DeepSurv, in NumPy) | 0.890 (0.878-0.901) | 0.908 | 0.0335 | 1.13 |
+
+Machine learning did not rank people better than the Cox model. Every model predicts 11% to
+14% too many deaths, because people examined later died less often. The web app uses the Cox model.
+
+Run `make survival-ml` (about 25 minutes) after `make survival`. Walkthrough:
+[`notebooks/07_survival_machine_learning.ipynb`](notebooks/07_survival_machine_learning.ipynb).
+
+---
+
 ## Repository
 
 ```
@@ -208,20 +305,44 @@ src/sugar/
   clinical.py    reduced ADA risk questionnaire comparator
   serving.py     testable serving layer (the v1 bug lived here, untested)
   viz.py         house chart style
+  nhanes.py      NHANES cohort, survey weights, diabetes groups
+  detection.py   inputs, outcome and weighted metrics for undiagnosed diabetes
+  missing.py     multiple imputation and Rubin's rules
+  neural.py      DeepSurv, a neural network with a Cox loss, in NumPy
+  survival_ml.py inputs and weighted metrics for the 10-year models
+  survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
 notebooks/       narrative walkthroughs (00_legacy_* = the original v1 work, kept for contrast)
-tests/           33 tests: audit claims, metrics, ADA scoring, serving contract
-reports/         every table and figure, regenerated by `make all`
-app/             Streamlit demo
+tests/           audit claims, metrics, ADA scoring, serving contract, survival estimators
+reports/         every table and figure, regenerated by the commands below
+web/             the web app, deployed to Cloudflare
+app/             the original Streamlit demo
 ```
 
 | Command | |
 |---|---|
-| `make all` | reproduce everything from the raw CSV |
+| `make all` | reproduce the audit from the raw CSV |
+| `make nhanes survival population detection survival-ml` | download NHANES and reproduce the NHANES studies |
+| `make web-data` | rebuild the numbers and models behind the web app |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |
 
-### Running and deploying the app
+### The web app
+
+`web/` is a static site: Kaplan-Meier curves by age, a 10-year survival estimate and a
+screening check for undiagnosed diabetes. Both models run in the browser, so nothing a
+visitor enters is sent anywhere. `tests/test_app_parity.py` checks the JavaScript against
+Python on 200 made-up people, and `make web-data` checks it on the real ones.
+
+```bash
+make web                                 # local, http://localhost:8000
+cd web && npx wrangler deploy            # Cloudflare Workers static assets
+```
+
+To deploy on every push, connect the repository in Cloudflare with **root directory**
+`web`, no build command, and deploy command `npx wrangler deploy`.
+
+### The original Streamlit demo
 
 ```bash
 make app            # local, with auto-reload on save
@@ -240,7 +361,7 @@ and cannot run `make`:
 - If the model artifact is missing anyway, the app trains it on first load (~4s, cached),
   so a fresh clone still works.
 
-**Method notes.** 64/16/20 train/validation/test, stratified. Model family, hyperparameters and decision threshold are all chosen on validation; the test set is touched once. Metrics are averaged over 5 seeds with standard deviations. Cleaning removes 3,854 duplicate rows, 16,688 patients under 18, and 31 implausible BMI values, leaving 79,427 — every exclusion is counted in [`CleaningReport`](src/sugar/data.py).
+**Method notes.** 64/16/20 train/validation/test, stratified. The model family and settings are fixed in advance and the decision threshold is chosen on validation; the test set is used only for reporting. Metrics are averaged over 5 seeds with standard deviations. Cleaning removes 3,854 duplicate rows, 16,688 patients under 18, and 31 implausible BMI values, leaving 79,427 — every exclusion is counted in [`CleaningReport`](src/sugar/data.py).
 
 *This corrects the v1 protocol, which selected its best model by ROC AUC measured on the test set and then reported on that same set.*
 
@@ -248,9 +369,9 @@ and cannot run `make`:
 
 ## Limitations
 
-This dataset is synthetic. **No result here is a claim about real patients**, and the screening model is not a medical device. The ADA comparator is a reduced 4-of-7-item version, since the dataset lacks family history, gestational diabetes and physical activity — it is a relative benchmark, not a validated absolute risk. Full accounting in **[MODEL_CARD.md](MODEL_CARD.md)**; deferred work in **[TODO.md](TODO.md)**; the v1 → v2 change record is in **[REFACTOR.md](REFACTOR.md)**.
+The audited dataset is synthetic. **No audit or screening result here is a claim about real patients**, and the screening model is not a medical device. The ADA comparator is a reduced 4-of-7-item version, since the dataset lacks family history, gestational diabetes and physical activity — it is a relative benchmark, not a validated absolute risk. Full accounting in **[MODEL_CARD.md](MODEL_CARD.md)**; deferred work in **[TODO.md](TODO.md)**; the v1 → v2 change record is in **[REFACTOR.md](REFACTOR.md)**.
 
-The natural next step is re-running this pipeline on **NHANES**, where the labels are real and *undiagnosed* diabetes is a genuine clinical prediction target. That would convert the result from "beats a published instrument on synthetic data" to "beats it on real patients" — the difference between a methods demonstration and a finding.
+The NHANES models use real people, but their outcome rests on one blood draw and they have not been tested in a clinic.
 
 ---
 

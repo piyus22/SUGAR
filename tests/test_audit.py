@@ -69,26 +69,33 @@ def test_audit_clean_dataset_reports_nothing():
     assert not rep.loc["x", "leaks"]
 
 
-def test_rule_beats_tuned_model_on_same_test_rows():
-    """The headline claim, asserted on identical rows.
+def test_rule_against_lightgbm_on_same_test_rows():
+    """The headline claim, asserted on identical rows and against both models.
 
-    Comparing the rule on the full dataset against the model on its test split
-    would compare different row sets — the earlier version of this claim did
-    exactly that and got the F1 direction wrong. Both are scored here on the
-    same held-out index.
+    An earlier version scored a fixed-setting LightGBM and called it "tuned". The
+    rule beats that model on accuracy and F1, but beats the model that really was
+    tuned on accuracy only; on F1 the tuned model is level or slightly ahead.
     """
-    import pandas as pd
     from sklearn.metrics import accuracy_score, f1_score
 
     from sugar.features import get_xy
-    from sugar.models import build_model, fit_predict, make_split
+    from sugar.models import build_model, make_split
 
     df = pd.read_csv(C.DATA_RAW)
     X, y = get_xy(df, "all")
     split = make_split(X, y)
+    rule = rule_only_prediction(df.loc[split.X_test.index])
 
-    model_pred = (fit_predict(build_model(list(X.columns), balance="smote"), split)["test"] >= 0.5).astype(int)
-    rule_pred = rule_only_prediction(df.loc[split.X_test.index])
+    def predict(X_fit, y_fit, **params):
+        m = build_model(list(X.columns), balance="smote", **params).fit(X_fit, y_fit)
+        return (m.predict_proba(split.X_test)[:, 1] >= 0.5).astype(int)
 
-    assert accuracy_score(split.y_test, rule_pred) >= accuracy_score(split.y_test, model_pred)
-    assert f1_score(split.y_test, rule_pred) >= f1_score(split.y_test, model_pred)
+    fixed = predict(split.X_train, split.y_train)
+    tuned = predict(pd.concat([split.X_train, split.X_val]),
+                    pd.concat([split.y_train, split.y_val]), **C.V1_TUNED_PARAMS)
+
+    acc = lambda p: accuracy_score(split.y_test, p)  # noqa: E731
+    f1 = lambda p: f1_score(split.y_test, p)         # noqa: E731
+    assert acc(rule) >= acc(fixed) and f1(rule) >= f1(fixed)
+    assert acc(rule) >= acc(tuned)
+    assert abs(f1(rule) - f1(tuned)) < 0.005

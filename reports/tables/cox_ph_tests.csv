@@ -1,0 +1,10 @@
+"model","term","chisq","df","p"
+"Spline for age","group",4.19529731062648,2,0.122744704310283
+"Spline for age","male",8.03723831655584,1,0.00458253487859053
+"Spline for age","ethnicity",1.31336059120308,4,0.859104666527403
+"Spline for age","ns(age10, 4)",63.0786106330462,4,6.53223822803852e-13
+"Spline for age","GLOBAL",69.9834657217764,11,1.23054806253267e-10
+"Stratified by age band and sex","group",0.89918243979428,2,0.637888854604645
+"Stratified by age band and sex","age10",1.20157826192848,1,0.273006462636921
+"Stratified by age band and sex","ethnicity",0.951584287236003,4,0.917046360347363
+"Stratified by age band and sex","GLOBAL",3.0135934882407,7,0.883741880015761

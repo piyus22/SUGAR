@@ -1,0 +1,9 @@
+model,group,hazard_ratio,lo,hi,n,deaths
+Unadjusted,undiagnosed,2.5464,2.1851,2.9674,48249,7702
+Unadjusted,diagnosed,3.708,3.4413,3.9953,48249,7702
+"Adjusted for age, sex, ethnicity",undiagnosed,1.3159,1.1453,1.512,48249,7702
+"Adjusted for age, sex, ethnicity",diagnosed,1.796,1.6798,1.9202,48249,7702
+"Adjusted, years 0-5",undiagnosed,1.2964,1.0006,1.6796,48249,2917
+"Adjusted, years 0-5",diagnosed,1.7979,1.6079,2.0103,48249,2917
+"Adjusted, after year 5",undiagnosed,1.3278,1.1341,1.5545,35503,4785
+"Adjusted, after year 5",diagnosed,1.8062,1.6507,1.9764,35503,4785
