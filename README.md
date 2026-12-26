@@ -246,7 +246,8 @@ make population   # about 8 minutes
 make survival-r   # optional; needs R with the survey package
 ```
 
-Walkthroughs with exercises: [survival analysis](notebooks/04_survival_analysis.ipynb), then
+The rules for who is included and what is compared are in the [protocol](docs/protocol_survival.md),
+written after the analysis. Walkthroughs with exercises: [survival analysis](notebooks/04_survival_analysis.ipynb), then
 [population and missing data](notebooks/05_population_and_missing_data.ipynb).
 
 **Limits.** Everything was measured once, at the exam. Smoking comes from a blood marker, so
@@ -349,6 +350,23 @@ includes no effect. The data point towards a benefit and cannot rule out none.
 Run `make smoking` after `make survival`. Walkthrough:
 [`notebooks/09_smoking_causal_effect.ipynb`](notebooks/09_smoking_causal_effect.ipynb).
 
+## Do the models work for everyone?
+
+Each model was checked by sex, age and ethnicity, and the two in the app by income and education too.
+
+- **One cut-off misses young people.** The diabetes model finds 62% of cases under 45 and 94% over 65.
+  A cut-off per age group narrows the gap but finds fewer cases overall ([figure](reports/figures/25_fairness_detection.png)).
+- **Ethnic groups have similar shares of cases found**, 82% to 88%. Refitting without ethnicity made that worse, so it
+  stays as an input.
+- **The survival model predicts too many deaths**, most of all in adults under 45 and in Mexican American
+  and high-income adults ([figure](reports/figures/26_fairness_survival.png)).
+- **The app's short form shifts error onto poorer people.** It does not ask for income, education or
+  ethnicity. AUC barely changes, but low-income adults are given 71% of their real risk of undiagnosed
+  diabetes and 84% of their real risk of death.
+
+Details are in the [model card](docs/model_card_app.md) and the [table](reports/tables/fairness_groups.csv).
+Run `make fairness`. Walkthrough: [`notebooks/10_fairness.ipynb`](notebooks/10_fairness.ipynb).
+
 ---
 
 ## Repository
@@ -369,6 +387,7 @@ src/sugar/
   neural.py      DeepSurv, a neural network with a Cox loss, in NumPy
   survival_ml.py inputs and weighted metrics for the 10-year models
   readmission.py hospital stays, inputs, LACE score and patient-level bootstrap
+  fairness.py    metrics by group and the gap to everyone else, with intervals
   causal.py      smokers with diabetes, weighting, doubly robust estimate, E-value
   survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
@@ -385,6 +404,7 @@ app/             the original Streamlit demo
 | `make nhanes survival population detection survival-ml` | download NHANES and reproduce the NHANES studies |
 | `make readmission` | download the hospital stays and reproduce the readmission study |
 | `make smoking` | estimate the effect of having quit smoking (after `make survival`) |
+| `make fairness` | check the models group by group |
 | `make web-data` | rebuild the numbers and models behind the web app |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |

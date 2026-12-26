@@ -1,0 +1,898 @@
+model,sample,version,by,group,people,cases,metric,estimate,lo,hi,gap,gap_lo,gap_hi
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,observed,0.0519,0.043,0.0625,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,roc_auc,0.7748,0.7293,0.815,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,expected_over_observed,1.0741,0.9069,1.2786,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,flagged,0.4027,0.3741,0.4321,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,sensitivity,0.8126,0.7413,0.8924,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,specificity,0.6197,0.587,0.6478,,,
+Undiagnosed diabetes,2015-2018,All inputs,Everyone,Everyone,3771,270,ppv,0.1047,0.0859,0.1284,,,
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,observed,0.0572,0.0404,0.0764,0.0102,-0.0151,0.0318
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,roc_auc,0.7584,0.6946,0.8153,-0.0294,-0.115,0.0489
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,expected_over_observed,1.1468,0.8794,1.6156,0.1541,-0.2697,0.7668
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,flagged,0.4759,0.442,0.5123,0.1405,0.0975,0.1869
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,sensitivity,0.8374,0.7497,0.9306,0.0526,-0.1217,0.2019
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,specificity,0.546,0.5071,0.5796,-0.1408,-0.1874,-0.1005
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Men,1783,140,ppv,0.1006,0.0679,0.1328,-0.0094,-0.0565,0.0338
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,observed,0.047,0.0365,0.0588,-0.0102,-0.0318,0.0151
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,roc_auc,0.7878,0.7312,0.8562,0.0294,-0.0489,0.115
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,expected_over_observed,0.9928,0.8281,1.2627,-0.1541,-0.7668,0.2697
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,flagged,0.3354,0.297,0.3738,-0.1405,-0.1869,-0.0975
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,sensitivity,0.7848,0.6659,0.913,-0.0526,-0.2019,0.1217
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,specificity,0.6868,0.6514,0.7237,0.1408,0.1005,0.1874
+Undiagnosed diabetes,2015-2018,All inputs,Sex,Women,1988,130,ppv,0.11,0.0836,0.1371,0.0094,-0.0338,0.0565
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,observed,0.0244,0.0163,0.0334,-0.0519,-0.0709,-0.0342
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,roc_auc,0.8579,0.8193,0.8934,0.1703,0.1011,0.2291
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,expected_over_observed,1.0217,0.7862,1.5191,-0.0673,-0.3851,0.4133
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,flagged,0.1611,0.1311,0.1912,-0.4565,-0.4969,-0.4197
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,sensitivity,0.7044,0.5782,0.8164,-0.139,-0.2899,0.0022
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,specificity,0.8525,0.8256,0.8774,0.4515,0.4135,0.492
+Undiagnosed diabetes,2015-2018,All inputs,Age,20 to 44,1643,49,ppv,0.1069,0.0761,0.1396,0.0027,-0.039,0.0401
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,observed,0.0724,0.0508,0.0972,0.0315,0.0071,0.0558
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,roc_auc,0.6944,0.6032,0.7833,-0.1256,-0.2192,-0.0436
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,expected_over_observed,0.9779,0.7565,1.3588,-0.1882,-0.5909,0.235
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,flagged,0.5599,0.5116,0.6215,0.242,0.2009,0.2922
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,sensitivity,0.7666,0.6333,0.9094,-0.09,-0.2326,0.051
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,specificity,0.4562,0.3872,0.5056,-0.2488,-0.2979,-0.2089
+Undiagnosed diabetes,2015-2018,All inputs,Age,45 to 64,1326,128,ppv,0.0991,0.0659,0.1314,-0.0109,-0.0532,0.0294
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,observed,0.084,0.0598,0.1065,0.0391,0.0122,0.0637
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,roc_auc,0.659,0.5998,0.7209,-0.132,-0.2038,-0.0542
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,expected_over_observed,1.2767,1.0214,1.8142,0.2851,-0.1065,0.8885
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,flagged,0.7309,0.6849,0.78,0.3996,0.3508,0.4529
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,sensitivity,0.9732,0.9309,1.0,0.2261,0.1172,0.336
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,specificity,0.2913,0.2395,0.3395,-0.3969,-0.4525,-0.35
+Undiagnosed diabetes,2015-2018,All inputs,Age,65 and over,802,93,ppv,0.1119,0.0774,0.1454,0.0106,-0.03,0.0552
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,observed,0.0732,0.0512,0.0981,0.0234,-0.0015,0.0483
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,roc_auc,0.7923,0.727,0.8726,0.0209,-0.0693,0.1191
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,expected_over_observed,0.928,0.7366,1.275,-0.1666,-0.5142,0.2374
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,flagged,0.4651,0.4163,0.5131,0.0684,0.0141,0.124
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,sensitivity,0.8999,0.7674,1.0,0.0996,-0.039,0.247
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,specificity,0.5692,0.522,0.6207,-0.0552,-0.1127,0.0032
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Mexican American,553,46,ppv,0.1417,0.0925,0.188,0.0411,-0.0125,0.0934
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,observed,0.0614,0.0475,0.0799,0.0107,-0.0086,0.0345
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,roc_auc,0.7849,0.7063,0.8474,0.0117,-0.0822,0.0906
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,expected_over_observed,1.1096,0.8395,1.4581,0.0408,-0.4411,0.4906
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,flagged,0.484,0.4495,0.5205,0.0914,0.0361,0.132
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,sensitivity,0.8494,0.7216,0.9851,0.0424,-0.0899,0.1986
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,specificity,0.5399,0.5003,0.5782,-0.0896,-0.1324,-0.0342
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic Black,801,58,ppv,0.1077,0.0795,0.142,0.0035,-0.0377,0.0483
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,observed,0.0474,0.0342,0.0613,-0.0123,-0.0304,0.0029
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,roc_auc,0.7747,0.7005,0.8489,0.0028,-0.0817,0.0797
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,expected_over_observed,1.0203,0.7848,1.4043,-0.1274,-0.4034,0.3012
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,flagged,0.3642,0.3306,0.4064,-0.105,-0.14,-0.0599
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,sensitivity,0.776,0.664,0.9037,-0.0866,-0.21,0.0548
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,specificity,0.6563,0.6117,0.6922,0.1005,0.0458,0.1407
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Non-Hispanic White,1302,80,ppv,0.101,0.0685,0.1369,-0.0087,-0.0551,0.0332
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,observed,0.0487,0.0341,0.0635,-0.0035,-0.0205,0.0114
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,roc_auc,0.7259,0.6421,0.7979,-0.0552,-0.1555,0.041
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,expected_over_observed,1.566,1.1668,2.1615,0.5441,0.1083,1.1069
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,flagged,0.4866,0.4282,0.5361,0.0934,0.0335,0.1467
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,sensitivity,0.797,0.7125,0.8785,-0.0172,-0.145,0.1003
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,specificity,0.5293,0.4784,0.5965,-0.1007,-0.1569,-0.0334
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other,679,46,ppv,0.0798,0.0522,0.1149,-0.0284,-0.0697,0.0158
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,observed,0.0557,0.0351,0.0781,0.0041,-0.0189,0.0233
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,roc_auc,0.7876,0.7233,0.846,0.0136,-0.0675,0.0961
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,expected_over_observed,1.0355,0.744,1.7354,-0.0416,-0.3822,0.587
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,flagged,0.4229,0.3753,0.4674,0.0216,-0.0307,0.0831
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,sensitivity,0.9109,0.8219,1.0,0.1058,-0.0236,0.2254
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,specificity,0.6059,0.5545,0.6565,-0.0148,-0.0829,0.0469
+Undiagnosed diabetes,2015-2018,All inputs,Ethnicity,Other Hispanic,436,40,ppv,0.12,0.0701,0.1646,0.0165,-0.0283,0.0636
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,observed,0.0631,0.0485,0.0784,0.014,-0.003,0.0315
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,roc_auc,0.7778,0.728,0.8364,0.0099,-0.071,0.0772
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,expected_over_observed,1.0332,0.7741,1.4096,-0.0198,-0.4335,0.3899
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,flagged,0.433,0.3808,0.47,0.0497,0.0022,0.0907
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,sensitivity,0.8127,0.7226,0.9026,0.0197,-0.1042,0.1356
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,specificity,0.5926,0.5489,0.6489,-0.0453,-0.0949,0.0094
+Undiagnosed diabetes,2015-2018,All inputs,Income,Low income,977,78,ppv,0.1185,0.0877,0.1541,0.0168,-0.0262,0.0648
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,observed,0.0549,0.0391,0.0698,0.0046,-0.016,0.023
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,roc_auc,0.7674,0.7073,0.8413,-0.0053,-0.0817,0.0706
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,expected_over_observed,1.0634,0.8239,1.4349,0.0254,-0.4371,0.4763
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,flagged,0.4246,0.3916,0.454,0.05,0.0116,0.0891
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,sensitivity,0.8223,0.7047,0.9465,0.0404,-0.133,0.2207
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,specificity,0.5985,0.5649,0.6315,-0.0484,-0.0893,-0.0076
+Undiagnosed diabetes,2015-2018,All inputs,Income,Middle income,1369,94,ppv,0.1063,0.078,0.1394,0.0013,-0.0335,0.0398
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,observed,0.044,0.0294,0.0598,-0.0138,-0.031,0.0036
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,roc_auc,0.7649,0.6928,0.8445,-0.006,-0.0756,0.0754
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,expected_over_observed,1.0413,0.7622,1.545,-0.0104,-0.3857,0.5323
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,flagged,0.3461,0.3069,0.3966,-0.0815,-0.1228,-0.0268
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,sensitivity,0.7602,0.6245,0.9087,-0.0584,-0.2255,0.1201
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,specificity,0.673,0.6225,0.7111,0.0765,0.0191,0.1177
+Undiagnosed diabetes,2015-2018,All inputs,Income,High income,1002,64,ppv,0.0967,0.063,0.1308,-0.014,-0.0463,0.0211
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,observed,0.0868,0.0632,0.109,0.04,0.0163,0.0622
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,roc_auc,0.7768,0.7298,0.8221,0.0107,-0.07,0.0833
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,expected_over_observed,0.9799,0.7948,1.3121,-0.1183,-0.4103,0.2232
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,flagged,0.5988,0.5588,0.6394,0.2246,0.1666,0.274
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,sensitivity,0.9723,0.9496,0.9874,0.2027,0.0963,0.2966
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,specificity,0.4367,0.3902,0.4863,-0.2085,-0.2637,-0.1424
+Undiagnosed diabetes,2015-2018,All inputs,Education,Below high school,767,76,ppv,0.141,0.1013,0.182,0.0446,0.0021,0.0907
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,observed,0.0547,0.0413,0.069,0.0037,-0.0105,0.0168
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,roc_auc,0.7188,0.6297,0.8355,-0.0757,-0.1626,0.0249
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,expected_over_observed,1.2076,0.9124,1.6251,0.1819,-0.0888,0.5924
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,flagged,0.465,0.428,0.5063,0.0829,0.0232,0.1419
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,sensitivity,0.7602,0.6268,0.9436,-0.0709,-0.2256,0.1346
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,specificity,0.5521,0.5115,0.5943,-0.09,-0.1499,-0.0328
+Undiagnosed diabetes,2015-2018,All inputs,Education,High school,870,67,ppv,0.0894,0.0659,0.1166,-0.0216,-0.052,0.0043
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,observed,0.0425,0.0297,0.0554,-0.0137,-0.0275,-0.0007
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,roc_auc,0.7926,0.745,0.855,0.0248,-0.0477,0.1019
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,expected_over_observed,1.2045,0.9519,1.7272,0.1765,-0.1644,0.6481
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,flagged,0.377,0.332,0.4195,-0.0373,-0.0807,-0.002
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,sensitivity,0.8033,0.6913,0.9414,-0.0125,-0.1599,0.1502
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,specificity,0.6419,0.5974,0.6875,0.0323,-0.0078,0.0764
+Undiagnosed diabetes,2015-2018,All inputs,Education,Some college,1164,71,ppv,0.0905,0.0671,0.113,-0.0202,-0.0545,0.0143
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,observed,0.045,0.0274,0.0614,-0.01,-0.032,0.0087
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,roc_auc,0.7884,0.7102,0.8744,0.0175,-0.0748,0.1003
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,expected_over_observed,0.8928,0.6636,1.4061,-0.2476,-0.591,0.3221
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,flagged,0.2994,0.2654,0.3436,-0.1502,-0.1834,-0.1119
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,sensitivity,0.7471,0.5479,0.9414,-0.0898,-0.3147,0.1178
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,specificity,0.7217,0.6786,0.7568,0.1487,0.1125,0.1809
+Undiagnosed diabetes,2015-2018,All inputs,Education,College degree,968,56,ppv,0.1124,0.0622,0.1617,0.0099,-0.0395,0.0554
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,observed,0.0519,0.043,0.0625,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,roc_auc,0.7697,0.7245,0.8124,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,expected_over_observed,1.131,0.955,1.3383,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,flagged,0.3944,0.3679,0.4223,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,sensitivity,0.7813,0.7081,0.8575,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,specificity,0.6268,0.5979,0.6541,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Everyone,Everyone,3771,270,ppv,0.1028,0.0839,0.1263,,,
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,observed,0.0572,0.0404,0.0764,0.0102,-0.0151,0.0318
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,roc_auc,0.7472,0.6743,0.7975,-0.042,-0.1188,0.0269
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,expected_over_observed,1.2101,0.9241,1.7113,0.1675,-0.288,0.8047
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,flagged,0.4719,0.4437,0.5035,0.1488,0.1086,0.1819
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,sensitivity,0.8087,0.6993,0.9003,0.0581,-0.112,0.2101
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,specificity,0.5485,0.5153,0.5794,-0.1495,-0.1844,-0.109
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Men,1783,140,ppv,0.098,0.0625,0.1322,-0.0113,-0.063,0.0355
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,observed,0.047,0.0365,0.0588,-0.0102,-0.0318,0.0151
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,roc_auc,0.7891,0.742,0.8459,0.042,-0.0269,0.1188
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,expected_over_observed,1.0426,0.8745,1.3211,-0.1675,-0.8047,0.288
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,flagged,0.3231,0.2922,0.358,-0.1488,-0.1819,-0.1086
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,sensitivity,0.7506,0.6375,0.8689,-0.0581,-0.2101,0.112
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,specificity,0.698,0.6647,0.7282,0.1495,0.109,0.1844
+Undiagnosed diabetes,2015-2018,Without ethnicity,Sex,Women,1988,130,ppv,0.1092,0.0819,0.1352,0.0113,-0.0355,0.063
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,observed,0.0244,0.0163,0.0334,-0.0519,-0.0709,-0.0342
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,roc_auc,0.8478,0.8055,0.8809,0.1732,0.0977,0.2459
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,expected_over_observed,1.0187,0.7831,1.5186,-0.1443,-0.4823,0.353
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,flagged,0.1292,0.1028,0.1553,-0.5011,-0.5387,-0.4621
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,sensitivity,0.6106,0.4233,0.7434,-0.2193,-0.412,-0.0535
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,specificity,0.8828,0.8593,0.9052,0.4967,0.4578,0.535
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,20 to 44,1643,49,ppv,0.1155,0.0776,0.1545,0.015,-0.0302,0.0594
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,observed,0.0724,0.0508,0.0972,0.0315,0.0071,0.0558
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,roc_auc,0.679,0.5898,0.7616,-0.1364,-0.2269,-0.0534
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,expected_over_observed,1.064,0.815,1.4598,-0.1311,-0.5352,0.3036
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,flagged,0.5658,0.521,0.6154,0.2639,0.2098,0.3114
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,sensitivity,0.7474,0.597,0.8789,-0.0662,-0.2256,0.0783
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,specificity,0.4483,0.3996,0.4935,-0.2716,-0.3184,-0.2199
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,45 to 64,1326,128,ppv,0.0956,0.0627,0.1261,-0.0144,-0.0594,0.0266
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,observed,0.084,0.0598,0.1065,0.0391,0.0122,0.0637
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,roc_auc,0.6507,0.5792,0.7147,-0.136,-0.2206,-0.0617
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,expected_over_observed,1.3303,1.0551,1.9148,0.2804,-0.1473,0.9287
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,flagged,0.7568,0.7148,0.8102,0.4412,0.3937,0.4955
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,sensitivity,0.9692,0.9338,1.0,0.2645,0.1698,0.3755
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,specificity,0.2627,0.2017,0.3107,-0.44,-0.4998,-0.3888
+Undiagnosed diabetes,2015-2018,Without ethnicity,Age,65 and over,802,93,ppv,0.1076,0.0746,0.1369,0.0073,-0.0374,0.05
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,observed,0.0732,0.0512,0.0981,0.0234,-0.0015,0.0483
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,roc_auc,0.7889,0.7239,0.8698,0.0216,-0.0722,0.1271
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,expected_over_observed,0.8267,0.6492,1.1397,-0.3471,-0.6845,0.0425
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,flagged,0.4029,0.3604,0.4498,0.0093,-0.0399,0.055
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,sensitivity,0.8531,0.7283,1.0,0.082,-0.058,0.277
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,specificity,0.6327,0.5895,0.6768,0.0064,-0.0387,0.054
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Mexican American,553,46,ppv,0.1551,0.1077,0.2021,0.0574,0.0038,0.1139
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,observed,0.0614,0.0475,0.0799,0.0107,-0.0086,0.0345
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,roc_auc,0.7803,0.6972,0.8437,0.0124,-0.0877,0.0938
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,expected_over_observed,0.9671,0.7303,1.2831,-0.1887,-0.671,0.2143
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,flagged,0.4312,0.4033,0.4632,0.0414,-0.0016,0.0781
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,sensitivity,0.8131,0.6776,0.9381,0.0366,-0.1184,0.1882
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,specificity,0.5938,0.5616,0.6254,-0.0371,-0.0779,0.0111
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,801,58,ppv,0.1157,0.0845,0.1538,0.0147,-0.0258,0.0627
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,observed,0.0474,0.0342,0.0613,-0.0123,-0.0304,0.0029
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,roc_auc,0.7722,0.6995,0.8451,0.0002,-0.0774,0.078
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,expected_over_observed,1.2855,0.9852,1.7749,0.3659,0.0603,0.878
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,flagged,0.4129,0.3788,0.4528,0.0504,0.0127,0.0913
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,sensitivity,0.8003,0.6783,0.9199,0.045,-0.0856,0.1886
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,specificity,0.6063,0.5661,0.6413,-0.056,-0.1016,-0.0176
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Non-Hispanic White,1302,80,ppv,0.0918,0.0618,0.1231,-0.0324,-0.0764,0.0063
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,observed,0.0487,0.0341,0.0635,-0.0035,-0.0205,0.0114
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,roc_auc,0.7262,0.6405,0.8009,-0.0492,-0.1479,0.0563
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,expected_over_observed,0.9193,0.6896,1.2549,-0.2341,-0.5234,0.1198
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,flagged,0.2539,0.1947,0.2989,-0.1565,-0.2101,-0.1093
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,sensitivity,0.5731,0.439,0.6837,-0.2302,-0.3813,-0.0677
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,specificity,0.7625,0.7133,0.8234,0.1512,0.0971,0.2113
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other,679,46,ppv,0.11,0.0732,0.1588,0.0077,-0.0447,0.0683
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,observed,0.0557,0.0351,0.0781,0.0041,-0.0189,0.0233
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,roc_auc,0.7853,0.7206,0.8459,0.0165,-0.0631,0.1022
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,expected_over_observed,0.9927,0.7201,1.643,-0.149,-0.4834,0.4394
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,flagged,0.3614,0.3115,0.4152,-0.0354,-0.0773,0.0162
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,sensitivity,0.7243,0.5275,0.8839,-0.0613,-0.2296,0.1132
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,specificity,0.66,0.6104,0.7073,0.0356,-0.0099,0.0787
+Undiagnosed diabetes,2015-2018,Without ethnicity,Ethnicity,Other Hispanic,436,40,ppv,0.1117,0.0626,0.152,0.0095,-0.0287,0.047
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,observed,0.0631,0.0485,0.0784,0.014,-0.003,0.0315
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,roc_auc,0.7768,0.7196,0.8392,0.0144,-0.0897,0.0933
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,expected_over_observed,1.022,0.7826,1.3759,-0.1158,-0.5197,0.2896
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,flagged,0.411,0.3731,0.451,0.0336,-0.0084,0.0772
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,sensitivity,0.8125,0.7336,0.9148,0.0548,-0.0907,0.1827
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,specificity,0.6161,0.5702,0.659,-0.0262,-0.0773,0.0249
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Low income,977,78,ppv,0.1248,0.0896,0.1641,0.0261,-0.0204,0.0761
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,observed,0.0549,0.0391,0.0698,0.0046,-0.016,0.023
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,roc_auc,0.7687,0.7099,0.829,0.0034,-0.066,0.0747
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,expected_over_observed,1.1275,0.8688,1.5286,0.0307,-0.4453,0.5248
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,flagged,0.4119,0.3771,0.4462,0.0442,0.0028,0.0834
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,sensitivity,0.7693,0.6593,0.9016,-0.0033,-0.172,0.21
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,specificity,0.6088,0.5756,0.6459,-0.0449,-0.0815,-0.0047
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,Middle income,1369,94,ppv,0.1025,0.0747,0.135,-0.0032,-0.0337,0.037
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,observed,0.044,0.0294,0.0598,-0.0138,-0.031,0.0036
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,roc_auc,0.7543,0.6829,0.8309,-0.0179,-0.0815,0.0669
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,expected_over_observed,1.1493,0.862,1.7142,0.0625,-0.3486,0.631
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,flagged,0.3465,0.3011,0.3892,-0.0651,-0.12,-0.0173
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,sensitivity,0.7447,0.576,0.9412,-0.0413,-0.2423,0.1704
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,specificity,0.6718,0.6282,0.7136,0.0604,0.0134,0.1134
+Undiagnosed diabetes,2015-2018,Without ethnicity,Income,High income,1002,64,ppv,0.0946,0.0597,0.1303,-0.0158,-0.0508,0.0162
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,observed,0.0868,0.0632,0.109,0.04,0.0163,0.0622
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,roc_auc,0.7785,0.724,0.8232,0.0186,-0.0642,0.0931
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,expected_over_observed,0.999,0.8073,1.3208,-0.1666,-0.4777,0.1921
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,flagged,0.5707,0.5273,0.6157,0.2019,0.1474,0.2518
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,sensitivity,0.9336,0.8685,0.9831,0.1933,0.1018,0.2987
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,specificity,0.4639,0.4124,0.5157,-0.1857,-0.2407,-0.1197
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Below high school,767,76,ppv,0.1421,0.0977,0.1829,0.048,0.0024,0.093
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,observed,0.0547,0.0413,0.069,0.0037,-0.0105,0.0168
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,roc_auc,0.71,0.6137,0.8136,-0.0807,-0.163,0.0164
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,expected_over_observed,1.3018,0.9909,1.7462,0.2321,-0.0493,0.6767
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,flagged,0.4738,0.4304,0.5157,0.1057,0.0483,0.1607
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,sensitivity,0.7555,0.6316,0.9204,-0.0348,-0.1942,0.1822
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,specificity,0.5425,0.5024,0.5829,-0.1121,-0.1648,-0.0551
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,High school,870,67,ppv,0.0872,0.0639,0.1102,-0.0223,-0.0526,0.0053
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,observed,0.0425,0.0297,0.0554,-0.0137,-0.0275,-0.0007
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,roc_auc,0.7898,0.7521,0.8378,0.0283,-0.0395,0.0991
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,expected_over_observed,1.2591,0.983,1.7987,0.1731,-0.1544,0.6261
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,flagged,0.3804,0.3337,0.4233,-0.0202,-0.0709,0.0234
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,sensitivity,0.7937,0.6804,0.9077,0.0167,-0.1373,0.1402
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,specificity,0.6379,0.595,0.6781,0.0161,-0.0261,0.0641
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,Some college,1164,71,ppv,0.0886,0.0574,0.1146,-0.0204,-0.0491,0.0098
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,observed,0.045,0.0274,0.0614,-0.01,-0.032,0.0087
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,roc_auc,0.7807,0.7041,0.8503,0.0142,-0.0712,0.0808
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,expected_over_observed,0.9462,0.7003,1.4932,-0.2526,-0.6373,0.3898
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,flagged,0.2738,0.236,0.3164,-0.1753,-0.2135,-0.1303
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,sensitivity,0.6754,0.5036,0.856,-0.1453,-0.3269,0.0348
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,specificity,0.7452,0.7002,0.7811,0.1727,0.1296,0.2098
+Undiagnosed diabetes,2015-2018,Without ethnicity,Education,College degree,968,56,ppv,0.1111,0.0648,0.1553,0.0106,-0.0366,0.0529
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,observed,0.0467,0.0422,0.0516,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,roc_auc,0.8111,0.7892,0.8334,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,expected_over_observed,1.0883,0.9931,1.177,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,flagged,0.3611,0.3475,0.375,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,sensitivity,0.8334,0.7931,0.8709,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,specificity,0.6621,0.6468,0.6754,,,
+Undiagnosed diabetes,2007-2018,All inputs,Everyone,Everyone,12156,800,ppv,0.1078,0.0969,0.1182,,,
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,observed,0.0554,0.0476,0.0644,0.0168,0.0069,0.027
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,roc_auc,0.7889,0.7534,0.8189,-0.0407,-0.0825,0.0036
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,expected_over_observed,1.0984,0.9526,1.2608,0.0236,-0.1979,0.2181
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,flagged,0.4388,0.419,0.457,0.1504,0.1277,0.1703
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,sensitivity,0.8631,0.808,0.9177,0.0695,-0.0268,0.1474
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,specificity,0.5861,0.5682,0.6051,-0.1458,-0.1653,-0.1251
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Men,5828,455,ppv,0.1089,0.0934,0.1273,0.0028,-0.0208,0.0262
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,observed,0.0386,0.0338,0.0438,-0.0168,-0.027,-0.0069
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,roc_auc,0.8296,0.7996,0.8639,0.0407,-0.0036,0.0825
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,expected_over_observed,1.0748,0.969,1.2197,-0.0236,-0.2181,0.1979
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,flagged,0.2884,0.2734,0.304,-0.1504,-0.1703,-0.1277
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,sensitivity,0.7935,0.7348,0.8656,-0.0695,-0.1474,0.0268
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,specificity,0.7319,0.716,0.7465,0.1458,0.1251,0.1653
+Undiagnosed diabetes,2007-2018,All inputs,Sex,Women,6328,345,ppv,0.1061,0.0936,0.1201,-0.0028,-0.0262,0.0208
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,observed,0.0194,0.0153,0.0235,-0.0531,-0.0634,-0.0444
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,roc_auc,0.8481,0.8168,0.8773,0.108,0.058,0.1513
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,expected_over_observed,1.1706,0.985,1.4401,0.103,-0.1229,0.3918
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,flagged,0.1401,0.1274,0.1553,-0.4294,-0.4503,-0.408
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,sensitivity,0.6201,0.5301,0.701,-0.2671,-0.3633,-0.1868
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,specificity,0.8694,0.8564,0.8811,0.4141,0.3915,0.436
+Undiagnosed diabetes,2007-2018,All inputs,Age,20 to 44,5478,145,ppv,0.0857,0.0678,0.1039,-0.0271,-0.053,-0.0043
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,observed,0.0635,0.055,0.0744,0.0259,0.0162,0.0398
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,roc_auc,0.7604,0.7144,0.8086,-0.0764,-0.1198,-0.0266
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,expected_over_observed,1.0215,0.8767,1.1741,-0.1277,-0.3507,0.0642
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,flagged,0.4947,0.4684,0.5231,0.2057,0.1796,0.2349
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,sensitivity,0.8522,0.78,0.9219,0.036,-0.0342,0.1234
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,specificity,0.5295,0.4983,0.5556,-0.2021,-0.2296,-0.1752
+Undiagnosed diabetes,2007-2018,All inputs,Age,45 to 64,4132,351,ppv,0.1094,0.0939,0.1256,0.0032,-0.0164,0.0257
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,observed,0.0916,0.0762,0.1047,0.0537,0.0359,0.0687
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,roc_auc,0.6837,0.6476,0.7164,-0.1424,-0.1732,-0.1062
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,expected_over_observed,1.1358,0.9893,1.3424,0.0699,-0.1227,0.3484
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,flagged,0.729,0.7059,0.7597,0.4403,0.4093,0.4724
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,sensitivity,0.9389,0.9045,0.9685,0.1556,0.0825,0.2263
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,specificity,0.2921,0.2601,0.3165,-0.4386,-0.4724,-0.4079
+Undiagnosed diabetes,2007-2018,All inputs,Age,65 and over,2546,304,ppv,0.1179,0.0992,0.1355,0.0152,-0.0111,0.035
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,observed,0.0643,0.0515,0.0754,0.0192,0.0067,0.0303
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,roc_auc,0.7888,0.7558,0.8431,-0.0239,-0.0731,0.0338
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,expected_over_observed,0.9868,0.8585,1.2372,-0.1149,-0.2777,0.1267
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,flagged,0.4553,0.4261,0.4791,0.1029,0.0739,0.1293
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,sensitivity,0.8466,0.7801,0.9376,0.0149,-0.0712,0.1232
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,specificity,0.5716,0.5496,0.6036,-0.0987,-0.1252,-0.0679
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Mexican American,1816,142,ppv,0.1195,0.0948,0.1423,0.0131,-0.0106,0.0373
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,observed,0.0596,0.0506,0.0692,0.0145,0.0051,0.0256
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,roc_auc,0.8047,0.771,0.8336,-0.0063,-0.0456,0.0262
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,expected_over_observed,1.0882,0.9288,1.2631,-0.0001,-0.2261,0.2077
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,flagged,0.4614,0.4343,0.4867,0.1125,0.0866,0.1408
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,sensitivity,0.8842,0.8252,0.9403,0.059,-0.0216,0.1306
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,specificity,0.5654,0.5385,0.5948,-0.1082,-0.1373,-0.0793
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic Black,2323,172,ppv,0.1142,0.0972,0.1374,0.0075,-0.0126,0.0356
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,observed,0.0417,0.0361,0.0476,-0.015,-0.024,-0.0074
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,roc_auc,0.8169,0.782,0.85,0.0217,-0.0137,0.055
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,expected_over_observed,1.0792,0.9524,1.2495,-0.0227,-0.1881,0.1968
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,flagged,0.3244,0.3054,0.3427,-0.1103,-0.1338,-0.088
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,sensitivity,0.8185,0.7601,0.8813,-0.0369,-0.1117,0.0313
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,specificity,0.6971,0.6808,0.7152,0.1065,0.0823,0.129
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Non-Hispanic White,5150,286,ppv,0.1052,0.0902,0.1203,-0.0063,-0.0305,0.0127
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,observed,0.0468,0.0356,0.0607,0.0001,-0.0135,0.0164
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,roc_auc,0.7793,0.7362,0.8222,-0.0347,-0.083,0.0119
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,expected_over_observed,1.3768,1.1098,1.8132,0.3135,0.0292,0.7838
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,flagged,0.4165,0.3784,0.4512,0.0602,0.0225,0.097
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,sensitivity,0.8147,0.7382,0.8894,-0.0203,-0.0986,0.0663
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,specificity,0.603,0.5666,0.6376,-0.0642,-0.1019,-0.0267
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other,1543,99,ppv,0.0915,0.0686,0.1205,-0.0179,-0.0487,0.0128
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,observed,0.0539,0.0399,0.0667,0.0077,-0.006,0.0214
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,roc_auc,0.8045,0.756,0.8449,-0.0071,-0.0628,0.0405
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,expected_over_observed,1.0039,0.826,1.3303,-0.0906,-0.3002,0.234
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,flagged,0.3804,0.3513,0.4131,0.0205,-0.0096,0.0577
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,sensitivity,0.8593,0.751,0.9294,0.0278,-0.0917,0.108
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,specificity,0.6469,0.6128,0.6774,-0.0161,-0.0537,0.0165
+Undiagnosed diabetes,2007-2018,All inputs,Ethnicity,Other Hispanic,1324,101,ppv,0.1218,0.0884,0.1514,0.015,-0.0176,0.044
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,observed,0.0591,0.0512,0.0683,0.0156,0.0059,0.0268
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,roc_auc,0.7962,0.7586,0.8281,-0.0171,-0.0571,0.022
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,expected_over_observed,1.0085,0.869,1.1736,-0.0782,-0.276,0.1306
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,flagged,0.4028,0.3829,0.4242,0.0639,0.0399,0.0886
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,sensitivity,0.8308,0.7647,0.8879,0.0065,-0.0668,0.0928
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,specificity,0.6241,0.6012,0.6445,-0.0591,-0.0843,-0.0349
+Undiagnosed diabetes,2007-2018,All inputs,Income,Low income,3489,253,ppv,0.1218,0.1021,0.1425,0.016,-0.0075,0.0432
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,observed,0.0484,0.0408,0.0564,0.0023,-0.0081,0.0124
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,roc_auc,0.8045,0.7703,0.8386,-0.0087,-0.0567,0.0348
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,expected_over_observed,1.1364,0.9754,1.3549,0.113,-0.1034,0.3887
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,flagged,0.394,0.3772,0.4115,0.0641,0.0448,0.0886
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,sensitivity,0.8478,0.7926,0.9149,0.0344,-0.0398,0.1324
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,specificity,0.6291,0.6099,0.6481,-0.0644,-0.0889,-0.0435
+Undiagnosed diabetes,2007-2018,All inputs,Income,Middle income,4154,284,ppv,0.1042,0.0868,0.1232,-0.0095,-0.0363,0.0182
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,observed,0.0394,0.0322,0.0465,-0.0131,-0.0211,-0.0048
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,roc_auc,0.8186,0.777,0.8534,0.0173,-0.0182,0.0552
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,expected_over_observed,1.0349,0.8754,1.2718,-0.047,-0.2646,0.1849
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,flagged,0.2922,0.2699,0.3121,-0.1052,-0.1299,-0.0809
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,sensitivity,0.7999,0.7205,0.8803,-0.0407,-0.1278,0.0464
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,specificity,0.7287,0.7081,0.7497,0.1014,0.0775,0.1301
+Undiagnosed diabetes,2007-2018,All inputs,Income,High income,3417,183,ppv,0.1078,0.0853,0.1286,-0.0031,-0.0267,0.0187
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,observed,0.0679,0.0593,0.0786,0.0251,0.0151,0.0356
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,roc_auc,0.7803,0.7548,0.8027,-0.0336,-0.0681,-0.0035
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,expected_over_observed,1.1587,1.0236,1.3348,0.0909,-0.0648,0.3008
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,flagged,0.5494,0.526,0.5699,0.2229,0.1974,0.2521
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,sensitivity,0.9252,0.892,0.9557,0.1186,0.0593,0.183
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,specificity,0.478,0.4556,0.504,-0.217,-0.2464,-0.1878
+Undiagnosed diabetes,2007-2018,All inputs,Education,Below high school,2817,251,ppv,0.1144,0.0987,0.1329,0.0086,-0.013,0.0271
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,observed,0.0562,0.0497,0.0651,0.0123,0.0048,0.0218
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,roc_auc,0.7726,0.7313,0.8177,-0.0504,-0.0978,-0.0075
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,expected_over_observed,1.0647,0.9298,1.226,-0.0325,-0.2048,0.1412
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,flagged,0.4388,0.4259,0.4604,0.1005,0.0767,0.1324
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,sensitivity,0.8341,0.7662,0.897,0.001,-0.0853,0.0848
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,specificity,0.5848,0.5608,0.5986,-0.0996,-0.1316,-0.076
+Undiagnosed diabetes,2007-2018,All inputs,Education,High school,2751,220,ppv,0.1069,0.0909,0.1225,-0.0012,-0.0196,0.0139
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,observed,0.0422,0.0353,0.0502,-0.0064,-0.0164,0.0023
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,roc_auc,0.8314,0.8033,0.8601,0.0287,-0.0025,0.0664
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,expected_over_observed,1.1128,0.9424,1.316,0.0341,-0.162,0.2747
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,flagged,0.3376,0.3144,0.3615,-0.034,-0.0596,-0.0137
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,sensitivity,0.8385,0.7833,0.8939,0.0072,-0.0591,0.0781
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,specificity,0.6845,0.6587,0.7075,0.0325,0.0125,0.0579
+Undiagnosed diabetes,2007-2018,All inputs,Education,Some college,3561,198,ppv,0.1049,0.0881,0.1272,-0.004,-0.0264,0.0198
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,observed,0.0335,0.0256,0.0423,-0.0191,-0.0288,-0.0087
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,roc_auc,0.8248,0.7762,0.8739,0.0231,-0.0199,0.0753
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,expected_over_observed,1.015,0.8334,1.3408,-0.0942,-0.3353,0.2114
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,flagged,0.2333,0.215,0.2513,-0.1851,-0.2036,-0.1667
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,sensitivity,0.7327,0.5997,0.8498,-0.1294,-0.2663,-0.0061
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,specificity,0.784,0.7657,0.8003,0.1778,0.1591,0.1942
+Undiagnosed diabetes,2007-2018,All inputs,Education,College degree,3018,130,ppv,0.1052,0.0766,0.1296,-0.0032,-0.0319,0.0195
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,observed,0.0467,0.0422,0.0516,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,roc_auc,0.8051,0.7814,0.8263,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,expected_over_observed,1.1755,1.0662,1.2704,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,flagged,0.3583,0.3424,0.3724,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,sensitivity,0.8036,0.7545,0.8448,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,specificity,0.6635,0.6502,0.6784,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Everyone,Everyone,12156,800,ppv,0.1047,0.0937,0.1155,,,
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,observed,0.0554,0.0476,0.0644,0.0168,0.0069,0.027
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,roc_auc,0.7853,0.7502,0.8106,-0.036,-0.0757,0.0037
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,expected_over_observed,1.1886,1.0278,1.3711,0.0306,-0.2086,0.241
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,flagged,0.4423,0.4195,0.4603,0.1627,0.1385,0.1831
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,sensitivity,0.8413,0.7799,0.8975,0.0884,-0.0034,0.1666
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,specificity,0.5811,0.5628,0.6025,-0.1583,-0.1768,-0.135
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Men,5828,455,ppv,0.1053,0.0895,0.1222,0.0015,-0.0221,0.0247
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,observed,0.0386,0.0338,0.0438,-0.0168,-0.027,-0.0069
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,roc_auc,0.8213,0.7941,0.8522,0.036,-0.0037,0.0757
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,expected_over_observed,1.158,1.0453,1.318,-0.0306,-0.241,0.2086
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,flagged,0.2797,0.2635,0.2957,-0.1627,-0.1831,-0.1385
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,sensitivity,0.753,0.693,0.8234,-0.0884,-0.1666,0.0034
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,specificity,0.7393,0.7235,0.7551,0.1583,0.135,0.1768
+Undiagnosed diabetes,2007-2018,Without ethnicity,Sex,Women,6328,345,ppv,0.1039,0.0895,0.1179,-0.0015,-0.0247,0.0221
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,observed,0.0194,0.0153,0.0235,-0.0531,-0.0634,-0.0444
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,roc_auc,0.8366,0.8071,0.8601,0.1049,0.0533,0.1464
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,expected_over_observed,1.2171,1.0238,1.5134,0.0521,-0.1875,0.3488
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,flagged,0.1156,0.1033,0.128,-0.4715,-0.4939,-0.4495
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,sensitivity,0.5445,0.4514,0.6262,-0.3244,-0.4256,-0.2417
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,specificity,0.8929,0.8818,0.9048,0.458,0.4351,0.4829
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,20 to 44,5478,145,ppv,0.0912,0.0733,0.111,-0.016,-0.0393,0.0059
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,observed,0.0635,0.055,0.0744,0.0259,0.0162,0.0398
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,roc_auc,0.7518,0.7104,0.7964,-0.0791,-0.1232,-0.0338
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,expected_over_observed,1.1359,0.9809,1.3091,-0.0756,-0.3124,0.14
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,flagged,0.5162,0.4897,0.5448,0.243,0.2126,0.2767
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,sensitivity,0.8357,0.7631,0.8961,0.0612,-0.0133,0.1386
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,specificity,0.5055,0.4749,0.5334,-0.241,-0.2747,-0.2108
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,45 to 64,4132,351,ppv,0.1028,0.089,0.1193,-0.0038,-0.0245,0.0195
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,observed,0.0916,0.0762,0.1047,0.0537,0.0359,0.0687
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,roc_auc,0.6766,0.6418,0.7117,-0.1432,-0.1764,-0.1074
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,expected_over_observed,1.208,1.0627,1.4429,0.048,-0.168,0.3517
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,flagged,0.7387,0.7139,0.7652,0.4551,0.425,0.4827
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,sensitivity,0.9182,0.8811,0.9494,0.169,0.1147,0.2338
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,specificity,0.2794,0.2506,0.307,-0.4554,-0.4853,-0.425
+Undiagnosed diabetes,2007-2018,Without ethnicity,Age,65 and over,2546,304,ppv,0.1138,0.0948,0.1307,0.0137,-0.0105,0.0336
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,observed,0.0643,0.0515,0.0754,0.0192,0.0067,0.0303
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,roc_auc,0.7882,0.7529,0.8403,-0.0188,-0.0635,0.0392
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,expected_over_observed,0.8831,0.7684,1.1037,-0.331,-0.4913,-0.1118
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,flagged,0.3853,0.3575,0.412,0.0295,-0.0007,0.0602
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,sensitivity,0.7852,0.7149,0.8905,-0.0209,-0.1132,0.0975
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,specificity,0.6422,0.6171,0.6731,-0.0233,-0.0495,0.01
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Mexican American,1816,142,ppv,0.131,0.1057,0.1537,0.0289,0.0044,0.0551
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,observed,0.0596,0.0506,0.0692,0.0145,0.0051,0.0256
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,roc_auc,0.8052,0.7716,0.8348,0.0005,-0.0344,0.0353
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,expected_over_observed,0.9517,0.8108,1.1023,-0.2599,-0.479,-0.064
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,flagged,0.3877,0.3638,0.4107,0.033,0.0045,0.0587
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,sensitivity,0.83,0.7565,0.9013,0.0306,-0.0601,0.1123
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,specificity,0.6403,0.6163,0.6679,-0.026,-0.0522,0.0049
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic Black,2323,172,ppv,0.1276,0.1087,0.1543,0.0259,0.0017,0.0566
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,observed,0.0417,0.0361,0.0476,-0.015,-0.024,-0.0074
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,roc_auc,0.8154,0.7811,0.8476,0.0194,-0.0151,0.0524
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,expected_over_observed,1.356,1.1928,1.57,0.4473,0.2658,0.7022
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,flagged,0.3696,0.3493,0.3878,0.034,0.0123,0.0571
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,sensitivity,0.8279,0.7609,0.8877,0.0602,-0.0177,0.1244
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,specificity,0.6504,0.6327,0.67,-0.04,-0.0654,-0.0181
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Non-Hispanic White,5150,286,ppv,0.0934,0.0763,0.1081,-0.0363,-0.0587,-0.0178
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,observed,0.0468,0.0356,0.0607,0.0001,-0.0135,0.0164
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,roc_auc,0.7836,0.7407,0.8259,-0.0258,-0.0748,0.0197
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,expected_over_observed,0.8308,0.6698,1.0876,-0.3746,-0.5637,-0.1103
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,flagged,0.2175,0.1911,0.2414,-0.1529,-0.1819,-0.1273
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,sensitivity,0.6447,0.5456,0.7385,-0.1727,-0.2752,-0.0662
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,specificity,0.8034,0.782,0.8356,0.152,0.1266,0.1805
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other,1543,99,ppv,0.1386,0.0987,0.188,0.0356,-0.008,0.0895
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,observed,0.0539,0.0399,0.0667,0.0077,-0.006,0.0214
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,roc_auc,0.8067,0.758,0.8464,0.0014,-0.0543,0.0457
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,expected_over_observed,0.9564,0.7922,1.2659,-0.2351,-0.4317,0.0689
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,flagged,0.3276,0.2996,0.354,-0.0326,-0.0566,-0.0045
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,sensitivity,0.7552,0.6239,0.8585,-0.052,-0.1652,0.0448
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,specificity,0.6967,0.6721,0.7238,0.0353,0.0059,0.0577
+Undiagnosed diabetes,2007-2018,Without ethnicity,Ethnicity,Other Hispanic,1324,101,ppv,0.1243,0.0883,0.152,0.0207,-0.0171,0.0503
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,observed,0.0591,0.0512,0.0683,0.0156,0.0059,0.0268
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,roc_auc,0.7967,0.7592,0.8295,-0.0093,-0.053,0.0365
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,expected_over_observed,1.0387,0.8955,1.2207,-0.1609,-0.3663,0.057
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,flagged,0.3825,0.3603,0.4043,0.0405,0.0159,0.0625
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,sensitivity,0.8223,0.7534,0.8787,0.0336,-0.0446,0.1239
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,specificity,0.6452,0.6231,0.6651,-0.0332,-0.0573,-0.0081
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Low income,3489,253,ppv,0.127,0.1052,0.1488,0.0266,0.003,0.0569
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,observed,0.0484,0.0408,0.0564,0.0023,-0.0081,0.0124
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,roc_auc,0.795,0.7575,0.8267,-0.0151,-0.0643,0.0315
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,expected_over_observed,1.2361,1.0532,1.4714,0.1282,-0.1078,0.4224
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,flagged,0.3934,0.375,0.4107,0.0665,0.0462,0.0919
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,sensitivity,0.8086,0.7472,0.8809,0.0169,-0.0704,0.122
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,specificity,0.6277,0.6071,0.6478,-0.0679,-0.0925,-0.046
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,Middle income,4154,284,ppv,0.0995,0.0805,0.1181,-0.0121,-0.039,0.016
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,observed,0.0394,0.0322,0.0465,-0.0131,-0.0211,-0.0048
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,roc_auc,0.8141,0.7742,0.8449,0.0181,-0.0146,0.0566
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,expected_over_observed,1.1614,0.9909,1.4195,0.0095,-0.2213,0.2651
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,flagged,0.2982,0.2715,0.3191,-0.0911,-0.1185,-0.0675
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,sensitivity,0.768,0.6677,0.8664,-0.0465,-0.1589,0.0557
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,specificity,0.721,0.7005,0.7457,0.0868,0.0635,0.1151
+Undiagnosed diabetes,2007-2018,Without ethnicity,Income,High income,3417,183,ppv,0.1014,0.081,0.1224,-0.0083,-0.0312,0.0131
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,observed,0.0679,0.0593,0.0786,0.0251,0.0151,0.0356
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,roc_auc,0.7745,0.7416,0.8017,-0.0333,-0.0717,-0.0001
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,expected_over_observed,1.203,1.0572,1.3776,0.0355,-0.1285,0.2543
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,flagged,0.5292,0.5068,0.5524,0.2022,0.178,0.228
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,sensitivity,0.892,0.8513,0.9221,0.1142,0.0487,0.1727
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,specificity,0.4973,0.473,0.5224,-0.1959,-0.2227,-0.1686
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Below high school,2817,251,ppv,0.1145,0.0988,0.1334,0.0127,-0.0086,0.0315
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,observed,0.0562,0.0497,0.0651,0.0123,0.0048,0.0218
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,roc_auc,0.7597,0.7184,0.8005,-0.059,-0.1055,-0.0204
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,expected_over_observed,1.1787,1.0187,1.3593,0.0044,-0.188,0.1954
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,flagged,0.4467,0.4293,0.4683,0.1144,0.0887,0.146
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,sensitivity,0.8015,0.7342,0.8649,-0.0028,-0.0906,0.0741
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,specificity,0.5744,0.5535,0.5913,-0.115,-0.1473,-0.0887
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,High school,2751,220,ppv,0.1009,0.0871,0.1163,-0.0053,-0.0221,0.0098
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,observed,0.0422,0.0353,0.0502,-0.0064,-0.0164,0.0023
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,roc_auc,0.8268,0.8009,0.8541,0.0307,-0.002,0.0687
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,expected_over_observed,1.2049,1.0284,1.4199,0.0407,-0.1776,0.2991
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,flagged,0.3443,0.3212,0.3658,-0.0201,-0.0436,0.0023
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,sensitivity,0.8353,0.7705,0.8837,0.044,-0.0219,0.1079
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,specificity,0.6773,0.6557,0.7003,0.02,-0.0031,0.042
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,Some college,3561,198,ppv,0.1025,0.0836,0.1242,-0.0032,-0.0264,0.0193
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,observed,0.0335,0.0256,0.0423,-0.0191,-0.0288,-0.0087
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,roc_auc,0.8221,0.7762,0.8612,0.0277,-0.0168,0.069
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,expected_over_observed,1.1068,0.9039,1.4534,-0.0883,-0.3575,0.2444
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,flagged,0.2218,0.2022,0.241,-0.1977,-0.219,-0.1761
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,sensitivity,0.6764,0.5587,0.8043,-0.1635,-0.2837,-0.0519
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,specificity,0.794,0.7744,0.8134,0.1901,0.1696,0.2107
+Undiagnosed diabetes,2007-2018,Without ethnicity,Education,College degree,3018,130,ppv,0.1022,0.0755,0.127,-0.0031,-0.0278,0.0226
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,observed,0.0519,0.043,0.0625,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,roc_auc,0.7597,0.7149,0.8056,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,expected_over_observed,0.9865,0.8312,1.1667,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,flagged,0.3877,0.3636,0.4122,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,sensitivity,0.7676,0.6964,0.8362,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,specificity,0.6331,0.6072,0.6583,,,
+Undiagnosed diabetes,2015-2018,App form,Everyone,Everyone,3771,270,ppv,0.1027,0.0825,0.127,,,
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,observed,0.0572,0.0404,0.0764,0.0102,-0.0151,0.0318
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,roc_auc,0.7411,0.669,0.7914,-0.0362,-0.115,0.0367
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,expected_over_observed,1.0695,0.812,1.5221,0.1757,-0.2153,0.7068
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,flagged,0.4809,0.4503,0.5139,0.1788,0.1363,0.2178
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,sensitivity,0.8255,0.7196,0.8918,0.1226,-0.036,0.2684
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,specificity,0.54,0.5064,0.5719,-0.1777,-0.216,-0.1369
+Undiagnosed diabetes,2015-2018,App form,Sex,Men,1783,140,ppv,0.0982,0.064,0.1344,-0.0113,-0.0655,0.0374
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,observed,0.047,0.0365,0.0588,-0.0102,-0.0318,0.0151
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,roc_auc,0.7773,0.7266,0.8393,0.0362,-0.0367,0.115
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,expected_over_observed,0.8938,0.7455,1.1246,-0.1757,-0.7068,0.2153
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,flagged,0.3021,0.27,0.3375,-0.1788,-0.2178,-0.1363
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,sensitivity,0.7028,0.5789,0.8306,-0.1226,-0.2684,0.036
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,specificity,0.7177,0.6831,0.7498,0.1777,0.1369,0.216
+Undiagnosed diabetes,2015-2018,App form,Sex,Women,1988,130,ppv,0.1094,0.0809,0.1405,0.0113,-0.0374,0.0655
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,observed,0.0244,0.0163,0.0334,-0.0519,-0.0709,-0.0342
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,roc_auc,0.8421,0.7938,0.8842,0.1816,0.0958,0.2559
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,expected_over_observed,0.9135,0.7081,1.3885,-0.0938,-0.3849,0.3644
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,flagged,0.1292,0.1032,0.1552,-0.4884,-0.5228,-0.4442
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,sensitivity,0.5682,0.3538,0.7031,-0.2562,-0.503,-0.1
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,specificity,0.8818,0.86,0.9034,0.4823,0.4401,0.5197
+Undiagnosed diabetes,2015-2018,App form,Age,20 to 44,1643,49,ppv,0.1075,0.0574,0.1487,0.0056,-0.0519,0.05
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,observed,0.0724,0.0508,0.0972,0.0315,0.0071,0.0558
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,roc_auc,0.6706,0.5687,0.7637,-0.1351,-0.2399,-0.048
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,expected_over_observed,0.9051,0.696,1.2444,-0.1593,-0.5418,0.2409
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,flagged,0.5548,0.5124,0.5955,0.2573,0.2114,0.3009
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,sensitivity,0.7788,0.6551,0.8917,0.022,-0.1254,0.1653
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,specificity,0.4627,0.4179,0.5031,-0.2594,-0.303,-0.2145
+Undiagnosed diabetes,2015-2018,App form,Age,45 to 64,1326,128,ppv,0.1016,0.0642,0.1374,-0.0023,-0.0473,0.0427
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,observed,0.084,0.0598,0.1065,0.0391,0.0122,0.0637
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,roc_auc,0.6309,0.5365,0.7077,-0.149,-0.2457,-0.0514
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,expected_over_observed,1.18,0.925,1.6803,0.2723,-0.0817,0.798
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,flagged,0.7409,0.7015,0.7945,0.43,0.3835,0.4823
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,sensitivity,0.9015,0.836,0.9612,0.1884,0.0795,0.3193
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,specificity,0.2738,0.2197,0.3212,-0.4342,-0.4849,-0.3857
+Undiagnosed diabetes,2015-2018,App form,Age,65 and over,802,93,ppv,0.1022,0.0696,0.1366,-0.0008,-0.0479,0.0454
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,observed,0.0732,0.0512,0.0981,0.0234,-0.0015,0.0483
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,roc_auc,0.7995,0.7296,0.8719,0.0435,-0.0551,0.1441
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,expected_over_observed,0.6298,0.5041,0.8573,-0.4069,-0.6709,-0.0907
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,flagged,0.3572,0.3159,0.4088,-0.0334,-0.0732,0.025
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,sensitivity,0.8138,0.6826,0.9767,0.0527,-0.1091,0.2541
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,specificity,0.6789,0.6353,0.7162,0.0501,-0.0036,0.0939
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Mexican American,553,46,ppv,0.1668,0.1157,0.2127,0.0697,0.0125,0.1278
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,observed,0.0614,0.0475,0.0799,0.0107,-0.0086,0.0345
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,roc_auc,0.7668,0.6838,0.8292,0.0083,-0.085,0.09
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,expected_over_observed,0.8436,0.6279,1.1322,-0.1645,-0.61,0.2
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,flagged,0.4033,0.3703,0.4366,0.0176,-0.0293,0.0574
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,sensitivity,0.7562,0.6226,0.9085,-0.0131,-0.1777,0.1583
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,specificity,0.6198,0.5859,0.6579,-0.015,-0.0581,0.0372
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic Black,801,58,ppv,0.1151,0.0795,0.1583,0.0139,-0.0293,0.0735
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,observed,0.0474,0.0342,0.0613,-0.0123,-0.0304,0.0029
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,roc_auc,0.7598,0.6817,0.832,-0.0086,-0.0877,0.0724
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,expected_over_observed,1.1503,0.8774,1.5979,0.3881,0.1071,0.8567
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,flagged,0.4139,0.381,0.4549,0.0712,0.0303,0.1135
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,sensitivity,0.8027,0.6882,0.9221,0.0832,-0.05,0.2335
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,specificity,0.6055,0.5647,0.6419,-0.0757,-0.1203,-0.0292
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Non-Hispanic White,1302,80,ppv,0.0919,0.0618,0.1266,-0.0333,-0.0812,0.0088
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,observed,0.0487,0.0341,0.0635,-0.0035,-0.0205,0.0114
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,roc_auc,0.7208,0.6322,0.7987,-0.0434,-0.1508,0.0686
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,expected_over_observed,0.7861,0.5668,1.087,-0.2217,-0.4924,0.0876
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,flagged,0.2739,0.2259,0.315,-0.1268,-0.1771,-0.0851
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,sensitivity,0.5225,0.3771,0.6566,-0.2711,-0.4289,-0.1344
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,specificity,0.7389,0.6964,0.7889,0.1179,0.0739,0.1784
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other,679,46,ppv,0.093,0.049,0.1442,-0.0105,-0.0662,0.0478
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,observed,0.0557,0.0351,0.0781,0.0041,-0.0189,0.0233
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,roc_auc,0.7782,0.7043,0.8337,0.0192,-0.064,0.1045
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,expected_over_observed,0.8091,0.5852,1.3486,-0.1911,-0.4648,0.2754
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,flagged,0.3278,0.2787,0.385,-0.0642,-0.1139,-0.0037
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,sensitivity,0.7537,0.5772,0.882,-0.0149,-0.183,0.1452
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,specificity,0.6973,0.641,0.7498,0.0688,0.0131,0.117
+Undiagnosed diabetes,2015-2018,App form,Ethnicity,Other Hispanic,436,40,ppv,0.1281,0.0716,0.1826,0.0269,-0.0183,0.0749
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,observed,0.0631,0.0485,0.0784,0.014,-0.003,0.0315
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,roc_auc,0.7729,0.7095,0.8401,0.0221,-0.0813,0.099
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,expected_over_observed,0.7143,0.5467,0.9518,-0.3459,-0.691,-0.0536
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,flagged,0.3258,0.2882,0.3584,-0.0719,-0.1193,-0.0296
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,sensitivity,0.7281,0.6209,0.8457,-0.0377,-0.2034,0.1212
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,specificity,0.7013,0.6643,0.7427,0.08,0.0308,0.1367
+Undiagnosed diabetes,2015-2018,App form,Income,Low income,977,78,ppv,0.1411,0.0987,0.1904,0.0464,-0.0074,0.1087
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,observed,0.0549,0.0391,0.0698,0.0046,-0.016,0.023
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,roc_auc,0.7586,0.6946,0.823,0.0059,-0.0618,0.0776
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,expected_over_observed,0.92,0.6988,1.2433,-0.0897,-0.501,0.2865
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,flagged,0.3923,0.3563,0.4247,0.015,-0.028,0.0535
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,sensitivity,0.7226,0.6134,0.8492,-0.056,-0.2115,0.108
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,specificity,0.6269,0.5937,0.6626,-0.0171,-0.0536,0.0256
+Undiagnosed diabetes,2015-2018,App form,Income,Middle income,1369,94,ppv,0.1011,0.0724,0.135,-0.0027,-0.0355,0.0332
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,observed,0.044,0.0294,0.0598,-0.0138,-0.031,0.0036
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,roc_auc,0.7437,0.6767,0.8241,-0.0203,-0.0842,0.0654
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,expected_over_observed,1.217,0.9041,1.8138,0.3763,0.0337,0.9868
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,flagged,0.4025,0.3544,0.454,0.0337,-0.02,0.088
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,sensitivity,0.814,0.6759,0.9519,0.0894,-0.083,0.2561
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,specificity,0.6164,0.5644,0.6629,-0.0365,-0.09,0.0158
+Undiagnosed diabetes,2015-2018,App form,Income,High income,1002,64,ppv,0.089,0.0558,0.1228,-0.0245,-0.0564,0.0101
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,observed,0.0868,0.0632,0.109,0.04,0.0163,0.0622
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,roc_auc,0.7767,0.7161,0.8166,0.0246,-0.0565,0.1001
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,expected_over_observed,0.665,0.5422,0.8777,-0.407,-0.6857,-0.1214
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,flagged,0.46,0.4168,0.4999,0.0829,0.0248,0.1323
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,sensitivity,0.8668,0.7781,0.9296,0.1258,0.0156,0.2228
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,specificity,0.5786,0.5331,0.6274,-0.0621,-0.1159,0.0032
+Undiagnosed diabetes,2015-2018,App form,Education,Below high school,767,76,ppv,0.1636,0.116,0.2138,0.0716,0.0151,0.128
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,observed,0.0547,0.0413,0.069,0.0037,-0.0105,0.0168
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,roc_auc,0.7102,0.6208,0.8119,-0.0672,-0.1474,0.0264
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,expected_over_observed,1.0158,0.7689,1.3563,0.0406,-0.1888,0.4019
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,flagged,0.4237,0.3852,0.4619,0.048,-0.0067,0.097
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,sensitivity,0.6723,0.5306,0.8263,-0.129,-0.284,0.062
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,specificity,0.5907,0.5533,0.6313,-0.0565,-0.1047,0.0024
+Undiagnosed diabetes,2015-2018,App form,Education,High school,870,67,ppv,0.0867,0.0611,0.1148,-0.022,-0.0532,0.0076
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,observed,0.0425,0.0297,0.0554,-0.0137,-0.0275,-0.0007
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,roc_auc,0.7776,0.726,0.8318,0.0247,-0.0473,0.1011
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,expected_over_observed,1.1627,0.8916,1.6724,0.2377,-0.0411,0.673
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,flagged,0.3777,0.3305,0.4195,-0.0144,-0.068,0.0318
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,sensitivity,0.8462,0.7655,0.9143,0.1057,-0.0138,0.2131
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,specificity,0.6431,0.5992,0.6902,0.0144,-0.0322,0.0675
+Undiagnosed diabetes,2015-2018,App form,Education,Some college,1164,71,ppv,0.0951,0.0665,0.1222,-0.011,-0.0439,0.0175
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,observed,0.045,0.0274,0.0614,-0.01,-0.032,0.0087
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,roc_auc,0.7644,0.6717,0.8512,0.0081,-0.0985,0.0848
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,expected_over_observed,1.0404,0.7771,1.6311,0.0749,-0.2994,0.7666
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,flagged,0.3396,0.3006,0.3829,-0.0699,-0.1134,-0.0282
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,sensitivity,0.7078,0.5411,0.8856,-0.0821,-0.248,0.0932
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,specificity,0.6778,0.6351,0.7167,0.0651,0.0247,0.1062
+Undiagnosed diabetes,2015-2018,App form,Education,College degree,968,56,ppv,0.0939,0.0551,0.1364,-0.0123,-0.0535,0.0237
+Death within 10 years,2005-2008,All inputs,Everyone,Everyone,9482,1391,observed,0.1008,0.0901,0.1119,,,
+Death within 10 years,2005-2008,All inputs,Everyone,Everyone,9482,1391,roc_auc,0.9068,0.8944,0.9187,,,
+Death within 10 years,2005-2008,All inputs,Everyone,Everyone,9482,1391,expected_over_observed,1.1128,1.0544,1.1637,,,
+Death within 10 years,2005-2008,All inputs,Sex,Men,4761,797,observed,0.1065,0.0941,0.1209,0.0112,-0.0015,0.0214
+Death within 10 years,2005-2008,All inputs,Sex,Men,4761,797,roc_auc,0.893,0.877,0.9112,-0.0267,-0.0481,-0.0043
+Death within 10 years,2005-2008,All inputs,Sex,Men,4761,797,expected_over_observed,1.1349,1.0561,1.2172,0.0455,-0.0591,0.1563
+Death within 10 years,2005-2008,All inputs,Sex,Women,4721,594,observed,0.0954,0.0854,0.1067,-0.0112,-0.0214,0.0015
+Death within 10 years,2005-2008,All inputs,Sex,Women,4721,594,roc_auc,0.9197,0.9026,0.9339,0.0267,0.0043,0.0481
+Death within 10 years,2005-2008,All inputs,Sex,Women,4721,594,expected_over_observed,1.0893,1.0209,1.1522,-0.0455,-0.1563,0.0591
+Death within 10 years,2005-2008,All inputs,Age,20 to 44,3869,57,observed,0.0138,0.01,0.0173,-0.1613,-0.1747,-0.1501
+Death within 10 years,2005-2008,All inputs,Age,20 to 44,3869,57,roc_auc,0.8304,0.7771,0.8885,-0.0354,-0.094,0.0255
+Death within 10 years,2005-2008,All inputs,Age,20 to 44,3869,57,expected_over_observed,1.5357,1.234,2.0479,0.4512,0.1606,0.9761
+Death within 10 years,2005-2008,All inputs,Age,45 to 64,3173,304,observed,0.0706,0.0607,0.0818,-0.0477,-0.062,-0.03
+Death within 10 years,2005-2008,All inputs,Age,45 to 64,3173,304,roc_auc,0.7926,0.7546,0.8294,-0.1444,-0.1786,-0.1067
+Death within 10 years,2005-2008,All inputs,Age,45 to 64,3173,304,expected_over_observed,1.0929,0.9616,1.2379,-0.0268,-0.1571,0.1261
+Death within 10 years,2005-2008,All inputs,Age,65 and over,2440,1030,observed,0.3953,0.3701,0.4241,0.3563,0.3298,0.3848
+Death within 10 years,2005-2008,All inputs,Age,65 and over,2440,1030,roc_auc,0.795,0.7749,0.8145,-0.0502,-0.0814,-0.0125
+Death within 10 years,2005-2008,All inputs,Age,65 and over,2440,1030,expected_over_observed,1.0813,1.0323,1.1352,-0.0988,-0.282,0.0346
+Death within 10 years,2005-2008,All inputs,Ethnicity,Mexican American,1736,111,observed,0.0375,0.0282,0.0459,-0.0689,-0.0815,-0.0566
+Death within 10 years,2005-2008,All inputs,Ethnicity,Mexican American,1736,111,roc_auc,0.9149,0.8796,0.9505,0.0104,-0.0308,0.0474
+Death within 10 years,2005-2008,All inputs,Ethnicity,Mexican American,1736,111,expected_over_observed,1.4379,1.2215,1.7277,0.3351,0.1161,0.602
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic Black,1976,283,observed,0.101,0.0878,0.114,0.0001,-0.0146,0.0138
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic Black,1976,283,roc_auc,0.8693,0.8537,0.8896,-0.0418,-0.0591,-0.0199
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic Black,1976,283,expected_over_observed,1.0937,0.9952,1.1944,-0.0214,-0.1171,0.0977
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic White,4684,903,observed,0.1143,0.101,0.1268,0.0477,0.0342,0.0631
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic White,4684,903,roc_auc,0.907,0.8906,0.9217,0.009,-0.0122,0.0315
+Death within 10 years,2005-2008,All inputs,Ethnicity,Non-Hispanic White,4684,903,expected_over_observed,1.1019,1.0401,1.1571,-0.0582,-0.1729,0.0404
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other,374,34,observed,0.0586,0.0314,0.0836,-0.0447,-0.0764,-0.0174
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other,374,34,roc_auc,0.9108,0.8473,0.981,0.0049,-0.0579,0.0808
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other,374,34,expected_over_observed,1.02,0.7711,1.7815,-0.0959,-0.3605,0.652
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other Hispanic,712,60,observed,0.0452,0.0218,0.068,-0.058,-0.0814,-0.0336
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other Hispanic,712,60,roc_auc,0.9003,0.8591,0.9512,-0.0061,-0.0511,0.0467
+Death within 10 years,2005-2008,All inputs,Ethnicity,Other Hispanic,712,60,expected_over_observed,1.3434,0.9618,2.3555,0.2349,-0.1597,1.2534
+Death within 10 years,2005-2008,All inputs,Income,Low income,2505,447,observed,0.1447,0.1274,0.1628,0.0578,0.0397,0.0744
+Death within 10 years,2005-2008,All inputs,Income,Low income,2505,447,roc_auc,0.9021,0.8864,0.9198,-0.0049,-0.0258,0.0168
+Death within 10 years,2005-2008,All inputs,Income,Low income,2505,447,expected_over_observed,0.9454,0.8532,1.0389,-0.2355,-0.3564,-0.0991
+Death within 10 years,2005-2008,All inputs,Income,Middle income,3445,608,observed,0.1371,0.117,0.1565,0.0615,0.0418,0.0816
+Death within 10 years,2005-2008,All inputs,Income,Middle income,3445,608,roc_auc,0.904,0.8901,0.9173,0.003,-0.0177,0.0259
+Death within 10 years,2005-2008,All inputs,Income,Middle income,3445,608,expected_over_observed,1.0621,0.9899,1.148,-0.108,-0.2262,0.0338
+Death within 10 years,2005-2008,All inputs,Income,High income,2880,216,observed,0.0467,0.0387,0.0557,-0.093,-0.1074,-0.0779
+Death within 10 years,2005-2008,All inputs,Income,High income,2880,216,roc_auc,0.8784,0.8364,0.9198,-0.0247,-0.0666,0.0124
+Death within 10 years,2005-2008,All inputs,Income,High income,2880,216,expected_over_observed,1.4601,1.2737,1.7203,0.4394,0.2429,0.7045
+Death within 10 years,2005-2008,All inputs,Education,Below high school,2778,552,observed,0.1739,0.1525,0.1948,0.0901,0.0681,0.1085
+Death within 10 years,2005-2008,All inputs,Education,Below high school,2778,552,roc_auc,0.9043,0.8858,0.9232,0.0029,-0.0184,0.0242
+Death within 10 years,2005-2008,All inputs,Education,Below high school,2778,552,expected_over_observed,1.0209,0.9558,1.0971,-0.135,-0.2416,-0.0305
+Death within 10 years,2005-2008,All inputs,Education,High school,2308,370,observed,0.1181,0.1027,0.136,0.0231,0.0098,0.0371
+Death within 10 years,2005-2008,All inputs,Education,High school,2308,370,roc_auc,0.8941,0.8637,0.9181,-0.0168,-0.0439,0.0055
+Death within 10 years,2005-2008,All inputs,Education,High school,2308,370,expected_over_observed,1.1241,1.011,1.2238,0.0172,-0.124,0.1423
+Death within 10 years,2005-2008,All inputs,Education,Some college,2547,300,observed,0.083,0.0711,0.0946,-0.0256,-0.0397,-0.0095
+Death within 10 years,2005-2008,All inputs,Education,Some college,2547,300,roc_auc,0.8974,0.8795,0.9181,-0.0126,-0.0327,0.0139
+Death within 10 years,2005-2008,All inputs,Education,Some college,2547,300,expected_over_observed,1.0602,0.9344,1.1937,-0.0688,-0.2009,0.0824
+Death within 10 years,2005-2008,All inputs,Education,College degree,1839,166,observed,0.0517,0.0444,0.06,-0.0664,-0.0815,-0.054
+Death within 10 years,2005-2008,All inputs,Education,College degree,1839,166,roc_auc,0.9048,0.8784,0.939,0.0023,-0.0258,0.0371
+Death within 10 years,2005-2008,All inputs,Education,College degree,1839,166,expected_over_observed,1.4052,1.1799,1.6652,0.3381,0.0757,0.6201
+Death within 10 years,2005-2008,All inputs,Diabetes,No diabetes,8063,971,observed,0.083,0.0743,0.0935,-0.1723,-0.2016,-0.1475
+Death within 10 years,2005-2008,All inputs,Diabetes,No diabetes,8063,971,roc_auc,0.9078,0.893,0.9228,0.0663,0.028,0.0976
+Death within 10 years,2005-2008,All inputs,Diabetes,No diabetes,8063,971,expected_over_observed,1.1228,1.0512,1.1985,0.038,-0.095,0.1632
+Death within 10 years,2005-2008,All inputs,Diabetes,Undiagnosed,296,68,observed,0.207,0.1418,0.2712,0.1084,0.044,0.1689
+Death within 10 years,2005-2008,All inputs,Diabetes,Undiagnosed,296,68,roc_auc,0.8226,0.7479,0.8964,-0.0856,-0.1585,-0.0128
+Death within 10 years,2005-2008,All inputs,Diabetes,Undiagnosed,296,68,expected_over_observed,1.0136,0.8279,1.3467,-0.1036,-0.3308,0.2427
+Death within 10 years,2005-2008,All inputs,Diabetes,Diagnosed,1123,352,observed,0.2673,0.2453,0.2935,0.1816,0.159,0.206
+Death within 10 years,2005-2008,All inputs,Diabetes,Diagnosed,1123,352,roc_auc,0.8453,0.8195,0.8718,-0.0613,-0.0984,-0.0216
+Death within 10 years,2005-2008,All inputs,Diabetes,Diagnosed,1123,352,expected_over_observed,1.0986,1.0148,1.1925,-0.0182,-0.1559,0.0948
+Death within 10 years,2005-2008,Without ethnicity,Everyone,Everyone,9482,1391,observed,0.1008,0.0901,0.1119,,,
+Death within 10 years,2005-2008,Without ethnicity,Everyone,Everyone,9482,1391,roc_auc,0.9054,0.893,0.9182,,,
+Death within 10 years,2005-2008,Without ethnicity,Everyone,Everyone,9482,1391,expected_over_observed,1.0937,1.0361,1.1435,,,
+Death within 10 years,2005-2008,Without ethnicity,Sex,Men,4761,797,observed,0.1065,0.0941,0.1209,0.0112,-0.0015,0.0214
+Death within 10 years,2005-2008,Without ethnicity,Sex,Men,4761,797,roc_auc,0.8912,0.8744,0.9103,-0.0277,-0.049,-0.0047
+Death within 10 years,2005-2008,Without ethnicity,Sex,Men,4761,797,expected_over_observed,1.1144,1.034,1.1985,0.0427,-0.0601,0.1521
+Death within 10 years,2005-2008,Without ethnicity,Sex,Women,4721,594,observed,0.0954,0.0854,0.1067,-0.0112,-0.0214,0.0015
+Death within 10 years,2005-2008,Without ethnicity,Sex,Women,4721,594,roc_auc,0.9188,0.902,0.9328,0.0277,0.0047,0.049
+Death within 10 years,2005-2008,Without ethnicity,Sex,Women,4721,594,expected_over_observed,1.0717,1.0061,1.1312,-0.0427,-0.1521,0.0601
+Death within 10 years,2005-2008,Without ethnicity,Age,20 to 44,3869,57,observed,0.0138,0.01,0.0173,-0.1613,-0.1747,-0.1501
+Death within 10 years,2005-2008,Without ethnicity,Age,20 to 44,3869,57,roc_auc,0.8174,0.758,0.8827,-0.047,-0.1087,0.0208
+Death within 10 years,2005-2008,Without ethnicity,Age,20 to 44,3869,57,expected_over_observed,1.5175,1.22,2.0462,0.4523,0.1582,0.9766
+Death within 10 years,2005-2008,Without ethnicity,Age,45 to 64,3173,304,observed,0.0706,0.0607,0.0818,-0.0477,-0.062,-0.03
+Death within 10 years,2005-2008,Without ethnicity,Age,45 to 64,3173,304,roc_auc,0.789,0.7483,0.8284,-0.1471,-0.1837,-0.1067
+Death within 10 years,2005-2008,Without ethnicity,Age,45 to 64,3173,304,expected_over_observed,1.0618,0.9357,1.2004,-0.0429,-0.174,0.1033
+Death within 10 years,2005-2008,Without ethnicity,Age,65 and over,2440,1030,observed,0.3953,0.3701,0.4241,0.3563,0.3298,0.3848
+Death within 10 years,2005-2008,Without ethnicity,Age,65 and over,2440,1030,roc_auc,0.7944,0.7748,0.8121,-0.0472,-0.0793,-0.0083
+Death within 10 years,2005-2008,Without ethnicity,Age,65 and over,2440,1030,expected_over_observed,1.0666,1.0184,1.1184,-0.0849,-0.2636,0.0484
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Mexican American,1736,111,observed,0.0375,0.0282,0.0459,-0.0689,-0.0815,-0.0566
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Mexican American,1736,111,roc_auc,0.9142,0.8779,0.9511,0.0106,-0.0318,0.0486
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Mexican American,1736,111,expected_over_observed,1.6889,1.4354,2.0289,0.6135,0.3517,0.9271
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic Black,1976,283,observed,0.101,0.0878,0.114,0.0001,-0.0146,0.0138
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic Black,1976,283,roc_auc,0.8686,0.8525,0.8885,-0.0413,-0.0585,-0.0191
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic Black,1976,283,expected_over_observed,1.0085,0.9192,1.101,-0.0953,-0.1885,0.0174
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic White,4684,903,observed,0.1143,0.101,0.1268,0.0477,0.0342,0.0631
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic White,4684,903,roc_auc,0.9063,0.8898,0.9211,0.0119,-0.011,0.0334
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Non-Hispanic White,4684,903,expected_over_observed,1.0669,1.0066,1.1213,-0.1429,-0.2717,-0.0389
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other,374,34,observed,0.0586,0.0314,0.0836,-0.0447,-0.0764,-0.0174
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other,374,34,roc_auc,0.9119,0.8506,0.9812,0.0073,-0.0552,0.0831
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other,374,34,expected_over_observed,1.2614,0.9469,2.2294,0.1733,-0.1414,1.1271
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other Hispanic,712,60,observed,0.0452,0.0218,0.068,-0.058,-0.0814,-0.0336
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other Hispanic,712,60,roc_auc,0.8993,0.8591,0.9502,-0.0057,-0.0493,0.0472
+Death within 10 years,2005-2008,Without ethnicity,Ethnicity,Other Hispanic,712,60,expected_over_observed,1.5127,1.0909,2.6564,0.4269,-0.0035,1.5761
+Death within 10 years,2005-2008,Without ethnicity,Income,Low income,2505,447,observed,0.1447,0.1274,0.1628,0.0578,0.0397,0.0744
+Death within 10 years,2005-2008,Without ethnicity,Income,Low income,2505,447,roc_auc,0.8993,0.8838,0.917,-0.0065,-0.028,0.0142
+Death within 10 years,2005-2008,Without ethnicity,Income,Low income,2505,447,expected_over_observed,0.924,0.8313,1.0181,-0.2376,-0.3586,-0.1036
+Death within 10 years,2005-2008,Without ethnicity,Income,Middle income,3445,608,observed,0.1371,0.117,0.1565,0.0615,0.0418,0.0816
+Death within 10 years,2005-2008,Without ethnicity,Income,Middle income,3445,608,roc_auc,0.9028,0.8887,0.9168,0.0036,-0.0173,0.0267
+Death within 10 years,2005-2008,Without ethnicity,Income,Middle income,3445,608,expected_over_observed,1.0404,0.9699,1.1241,-0.1117,-0.2286,0.0269
+Death within 10 years,2005-2008,Without ethnicity,Income,High income,2880,216,observed,0.0467,0.0387,0.0557,-0.093,-0.1074,-0.0779
+Death within 10 years,2005-2008,Without ethnicity,Income,High income,2880,216,roc_auc,0.8777,0.8344,0.9188,-0.0236,-0.0664,0.0143
+Death within 10 years,2005-2008,Without ethnicity,Income,High income,2880,216,expected_over_observed,1.4464,1.2664,1.7034,0.4473,0.2537,0.7192
+Death within 10 years,2005-2008,Without ethnicity,Education,Below high school,2778,552,observed,0.1739,0.1525,0.1948,0.0901,0.0681,0.1085
+Death within 10 years,2005-2008,Without ethnicity,Education,Below high school,2778,552,roc_auc,0.901,0.8827,0.9204,0.0004,-0.0208,0.0228
+Death within 10 years,2005-2008,Without ethnicity,Education,Below high school,2778,552,expected_over_observed,0.9974,0.9333,1.0819,-0.1413,-0.2442,-0.0328
+Death within 10 years,2005-2008,Without ethnicity,Education,High school,2308,370,observed,0.1181,0.1027,0.136,0.0231,0.0098,0.0371
+Death within 10 years,2005-2008,Without ethnicity,Education,High school,2308,370,roc_auc,0.8933,0.8627,0.9167,-0.0162,-0.0445,0.0063
+Death within 10 years,2005-2008,Without ethnicity,Education,High school,2308,370,expected_over_observed,1.092,0.9817,1.1896,-0.001,-0.1395,0.1224
+Death within 10 years,2005-2008,Without ethnicity,Education,Some college,2547,300,observed,0.083,0.0711,0.0946,-0.0256,-0.0397,-0.0095
+Death within 10 years,2005-2008,Without ethnicity,Education,Some college,2547,300,roc_auc,0.8957,0.8774,0.9172,-0.0131,-0.0341,0.013
+Death within 10 years,2005-2008,Without ethnicity,Education,Some college,2547,300,expected_over_observed,1.0434,0.9211,1.1773,-0.0657,-0.1989,0.0832
+Death within 10 years,2005-2008,Without ethnicity,Education,College degree,1839,166,observed,0.0517,0.0444,0.06,-0.0664,-0.0815,-0.054
+Death within 10 years,2005-2008,Without ethnicity,Education,College degree,1839,166,roc_auc,0.907,0.8811,0.938,0.0062,-0.0209,0.0389
+Death within 10 years,2005-2008,Without ethnicity,Education,College degree,1839,166,expected_over_observed,1.4205,1.2001,1.6718,0.3779,0.119,0.6604
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,No diabetes,8063,971,observed,0.083,0.0743,0.0935,-0.1723,-0.2016,-0.1475
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,No diabetes,8063,971,roc_auc,0.9066,0.8912,0.922,0.0669,0.0284,0.0965
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,No diabetes,8063,971,expected_over_observed,1.105,1.0338,1.1815,0.0432,-0.0822,0.1668
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Undiagnosed,296,68,observed,0.207,0.1418,0.2712,0.1084,0.044,0.1689
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Undiagnosed,296,68,roc_auc,0.8188,0.7443,0.8959,-0.0882,-0.1624,-0.0112
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Undiagnosed,296,68,expected_over_observed,1.0028,0.8145,1.324,-0.0949,-0.3194,0.2463
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Diagnosed,1123,352,observed,0.2673,0.2453,0.2935,0.1816,0.159,0.206
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Diagnosed,1123,352,roc_auc,0.8438,0.8195,0.87,-0.0615,-0.0968,-0.0224
+Death within 10 years,2005-2008,Without ethnicity,Diabetes,Diagnosed,1123,352,expected_over_observed,1.0732,0.9918,1.1662,-0.0262,-0.1591,0.0834
+Death within 10 years,2005-2008,App form,Everyone,Everyone,9482,1391,observed,0.1008,0.0901,0.1119,,,
+Death within 10 years,2005-2008,App form,Everyone,Everyone,9482,1391,roc_auc,0.9003,0.8872,0.9137,,,
+Death within 10 years,2005-2008,App form,Everyone,Everyone,9482,1391,expected_over_observed,1.1453,1.0878,1.2054,,,
+Death within 10 years,2005-2008,App form,Sex,Men,4761,797,observed,0.1065,0.0941,0.1209,0.0112,-0.0015,0.0214
+Death within 10 years,2005-2008,App form,Sex,Men,4761,797,roc_auc,0.8853,0.8684,0.9058,-0.0294,-0.0506,-0.0057
+Death within 10 years,2005-2008,App form,Sex,Men,4761,797,expected_over_observed,1.1928,1.0976,1.2958,0.0979,-0.0107,0.2173
+Death within 10 years,2005-2008,App form,Sex,Women,4721,594,observed,0.0954,0.0854,0.1067,-0.0112,-0.0214,0.0015
+Death within 10 years,2005-2008,App form,Sex,Women,4721,594,roc_auc,0.9147,0.8989,0.9291,0.0294,0.0057,0.0506
+Death within 10 years,2005-2008,App form,Sex,Women,4721,594,expected_over_observed,1.0949,1.0259,1.1583,-0.0979,-0.2173,0.0107
+Death within 10 years,2005-2008,App form,Age,20 to 44,3869,57,observed,0.0138,0.01,0.0173,-0.1613,-0.1747,-0.1501
+Death within 10 years,2005-2008,App form,Age,20 to 44,3869,57,roc_auc,0.8005,0.7465,0.8554,-0.0567,-0.1117,0.0015
+Death within 10 years,2005-2008,App form,Age,20 to 44,3869,57,expected_over_observed,1.6483,1.3224,2.2261,0.5367,0.2197,1.109
+Death within 10 years,2005-2008,App form,Age,45 to 64,3173,304,observed,0.0706,0.0607,0.0818,-0.0477,-0.062,-0.03
+Death within 10 years,2005-2008,App form,Age,45 to 64,3173,304,roc_auc,0.7692,0.7273,0.8105,-0.1641,-0.2063,-0.1255
+Death within 10 years,2005-2008,App form,Age,45 to 64,3173,304,expected_over_observed,1.1822,1.0407,1.3456,0.0496,-0.1023,0.2147
+Death within 10 years,2005-2008,App form,Age,65 and over,2440,1030,observed,0.3953,0.3701,0.4241,0.3563,0.3298,0.3848
+Death within 10 years,2005-2008,App form,Age,65 and over,2440,1030,roc_auc,0.7857,0.7667,0.8028,-0.0429,-0.0753,-0.006
+Death within 10 years,2005-2008,App form,Age,65 and over,2440,1030,expected_over_observed,1.085,1.0283,1.1468,-0.189,-0.3835,-0.0399
+Death within 10 years,2005-2008,App form,Ethnicity,Mexican American,1736,111,observed,0.0375,0.0282,0.0459,-0.0689,-0.0815,-0.0566
+Death within 10 years,2005-2008,App form,Ethnicity,Mexican American,1736,111,roc_auc,0.9127,0.8734,0.9496,0.0148,-0.029,0.0522
+Death within 10 years,2005-2008,App form,Ethnicity,Mexican American,1736,111,expected_over_observed,1.6354,1.4022,1.9491,0.5051,0.2694,0.7982
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic Black,1976,283,observed,0.101,0.0878,0.114,0.0001,-0.0146,0.0138
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic Black,1976,283,roc_auc,0.8643,0.8482,0.8831,-0.0407,-0.0582,-0.02
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic Black,1976,283,expected_over_observed,1.0014,0.9097,1.1009,-0.1611,-0.2574,-0.0537
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic White,4684,903,observed,0.1143,0.101,0.1268,0.0477,0.0342,0.0631
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic White,4684,903,roc_auc,0.8998,0.8833,0.9148,0.0071,-0.0158,0.0289
+Death within 10 years,2005-2008,App form,Ethnicity,Non-Hispanic White,4684,903,expected_over_observed,1.1295,1.0686,1.1945,-0.0842,-0.2117,0.0284
+Death within 10 years,2005-2008,App form,Ethnicity,Other,374,34,observed,0.0586,0.0314,0.0836,-0.0447,-0.0764,-0.0174
+Death within 10 years,2005-2008,App form,Ethnicity,Other,374,34,roc_auc,0.916,0.8536,0.9787,0.0168,-0.0472,0.0828
+Death within 10 years,2005-2008,App form,Ethnicity,Other,374,34,expected_over_observed,1.3517,1.0061,2.4471,0.2133,-0.1348,1.2861
+Death within 10 years,2005-2008,App form,Ethnicity,Other Hispanic,712,60,observed,0.0452,0.0218,0.068,-0.058,-0.0814,-0.0336
+Death within 10 years,2005-2008,App form,Ethnicity,Other Hispanic,712,60,roc_auc,0.9021,0.8622,0.9534,0.0025,-0.04,0.0549
+Death within 10 years,2005-2008,App form,Ethnicity,Other Hispanic,712,60,expected_over_observed,1.5219,1.1153,2.6917,0.3836,-0.05,1.5528
+Death within 10 years,2005-2008,App form,Income,Low income,2505,447,observed,0.1447,0.1274,0.1628,0.0578,0.0397,0.0744
+Death within 10 years,2005-2008,App form,Income,Low income,2505,447,roc_auc,0.8994,0.8834,0.9179,-0.0025,-0.0239,0.0196
+Death within 10 years,2005-2008,App form,Income,Low income,2505,447,expected_over_observed,0.8419,0.7575,0.9274,-0.4279,-0.5607,-0.2841
+Death within 10 years,2005-2008,App form,Income,Middle income,3445,608,observed,0.1371,0.117,0.1565,0.0615,0.0418,0.0816
+Death within 10 years,2005-2008,App form,Income,Middle income,3445,608,roc_auc,0.9018,0.888,0.9159,0.0114,-0.0094,0.0352
+Death within 10 years,2005-2008,App form,Income,Middle income,3445,608,expected_over_observed,1.0456,0.9743,1.1351,-0.2132,-0.3342,-0.0737
+Death within 10 years,2005-2008,App form,Income,High income,2880,216,observed,0.0467,0.0387,0.0557,-0.093,-0.1074,-0.0779
+Death within 10 years,2005-2008,App form,Income,High income,2880,216,roc_auc,0.8754,0.8321,0.9151,-0.0245,-0.0678,0.0141
+Death within 10 years,2005-2008,App form,Income,High income,2880,216,expected_over_observed,1.7967,1.572,2.126,0.8233,0.5874,1.1605
+Death within 10 years,2005-2008,App form,Education,Below high school,2778,552,observed,0.1739,0.1525,0.1948,0.0901,0.0681,0.1085
+Death within 10 years,2005-2008,App form,Education,Below high school,2778,552,roc_auc,0.9001,0.8808,0.9202,0.0052,-0.0174,0.0286
+Death within 10 years,2005-2008,App form,Education,Below high school,2778,552,expected_over_observed,0.9461,0.8836,1.0257,-0.2941,-0.3998,-0.1858
+Death within 10 years,2005-2008,App form,Education,High school,2308,370,observed,0.1181,0.1027,0.136,0.0231,0.0098,0.0371
+Death within 10 years,2005-2008,App form,Education,High school,2308,370,roc_auc,0.8898,0.8605,0.9133,-0.014,-0.0424,0.0108
+Death within 10 years,2005-2008,App form,Education,High school,2308,370,expected_over_observed,1.1132,1.0009,1.2137,-0.0443,-0.1936,0.0886
+Death within 10 years,2005-2008,App form,Education,Some college,2547,300,observed,0.083,0.0711,0.0946,-0.0256,-0.0397,-0.0095
+Death within 10 years,2005-2008,App form,Education,Some college,2547,300,roc_auc,0.8906,0.8727,0.9121,-0.0128,-0.0342,0.0142
+Death within 10 years,2005-2008,App form,Education,Some college,2547,300,expected_over_observed,1.1352,1.002,1.2785,-0.0123,-0.1512,0.1453
+Death within 10 years,2005-2008,App form,Education,College degree,1839,166,observed,0.0517,0.0444,0.06,-0.0664,-0.0815,-0.054
+Death within 10 years,2005-2008,App form,Education,College degree,1839,166,roc_auc,0.9014,0.875,0.9335,0.004,-0.0252,0.0359
+Death within 10 years,2005-2008,App form,Education,College degree,1839,166,expected_over_observed,1.7176,1.4481,2.0237,0.6608,0.3572,0.9921
+Death within 10 years,2005-2008,App form,Diabetes,No diabetes,8063,971,observed,0.083,0.0743,0.0935,-0.1723,-0.2016,-0.1475
+Death within 10 years,2005-2008,App form,Diabetes,No diabetes,8063,971,roc_auc,0.9016,0.8854,0.9164,0.0733,0.0326,0.1032
+Death within 10 years,2005-2008,App form,Diabetes,No diabetes,8063,971,expected_over_observed,1.1603,1.0852,1.2357,0.0572,-0.0704,0.1856
+Death within 10 years,2005-2008,App form,Diabetes,Undiagnosed,296,68,observed,0.207,0.1418,0.2712,0.1084,0.044,0.1689
+Death within 10 years,2005-2008,App form,Diabetes,Undiagnosed,296,68,roc_auc,0.8083,0.7361,0.8873,-0.0936,-0.1678,-0.0175
+Death within 10 years,2005-2008,App form,Diabetes,Undiagnosed,296,68,expected_over_observed,1.0154,0.8247,1.3463,-0.1357,-0.363,0.2223
+Death within 10 years,2005-2008,App form,Diabetes,Diagnosed,1123,352,observed,0.2673,0.2453,0.2935,0.1816,0.159,0.206
+Death within 10 years,2005-2008,App form,Diabetes,Diagnosed,1123,352,roc_auc,0.8327,0.807,0.864,-0.0676,-0.1031,-0.0272
+Death within 10 years,2005-2008,App form,Diabetes,Diagnosed,1123,352,expected_over_observed,1.1201,1.0373,1.2182,-0.0323,-0.1646,0.0783
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,observed,0.1165,0.1117,0.1211,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,roc_auc,0.683,0.6714,0.6959,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,expected_over_observed,0.9644,0.9372,1.0007,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,flagged,0.2,0.1928,0.2088,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,sensitivity,0.3934,0.3738,0.4218,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,specificity,0.8255,0.8182,0.8316,,,
+Readmission within 30 days,Held-out patients,LightGBM,Everyone,Everyone,19657,2290,ppv,0.2291,0.2154,0.2463,,,
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,observed,0.1133,0.1049,0.1197,-0.006,-0.0176,0.0053
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,roc_auc,0.681,0.6609,0.6984,-0.0034,-0.0282,0.0246
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,expected_over_observed,0.9813,0.931,1.0425,0.0305,-0.0511,0.1059
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,flagged,0.1941,0.1806,0.2069,-0.011,-0.0289,0.0052
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,sensitivity,0.3842,0.3504,0.4218,-0.0168,-0.061,0.0364
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,specificity,0.8302,0.8185,0.8414,0.0087,-0.0046,0.0249
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Men,9031,1023,ppv,0.2242,0.2008,0.2448,-0.0089,-0.0424,0.0211
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,observed,0.1192,0.112,0.1267,0.006,-0.0053,0.0176
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,roc_auc,0.6844,0.6665,0.702,0.0034,-0.0246,0.0282
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,expected_over_observed,0.9507,0.9005,1.0054,-0.0305,-0.1059,0.0511
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,flagged,0.2051,0.1952,0.2178,0.011,-0.0052,0.0289
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,sensitivity,0.4009,0.3732,0.4384,0.0168,-0.0364,0.061
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,specificity,0.8215,0.8115,0.8293,-0.0087,-0.0249,0.0046
+Readmission within 30 days,Held-out patients,LightGBM,Sex,Women,10626,1267,ppv,0.2331,0.212,0.2557,0.0089,-0.0211,0.0424
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,observed,0.1143,0.0986,0.1309,-0.0026,-0.0204,0.0148
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,roc_auc,0.7225,0.6856,0.7559,0.0465,0.0057,0.0849
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,expected_over_observed,0.9244,0.8387,1.0428,-0.0468,-0.1383,0.0815
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,flagged,0.1938,0.1691,0.2237,-0.0073,-0.0337,0.0233
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,sensitivity,0.4458,0.3696,0.5286,0.0612,-0.0164,0.1495
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,specificity,0.8387,0.816,0.8581,0.0155,-0.0082,0.0373
+Readmission within 30 days,Held-out patients,LightGBM,Age,20 to 49,2905,332,ppv,0.2629,0.2187,0.3138,0.0394,-0.0053,0.0938
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,observed,0.1103,0.1025,0.1172,-0.0105,-0.0195,-0.0013
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,roc_auc,0.6975,0.677,0.7173,0.0258,-0.0024,0.0517
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,expected_over_observed,0.9597,0.9147,1.0249,-0.0076,-0.082,0.0669
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,flagged,0.181,0.1695,0.1939,-0.032,-0.0493,-0.0164
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,sensitivity,0.3891,0.3507,0.4256,-0.0071,-0.0555,0.04
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,specificity,0.8448,0.8332,0.8553,0.0326,0.0182,0.0484
+Readmission within 30 days,Held-out patients,LightGBM,Age,50 to 69,7971,879,ppv,0.237,0.2137,0.2605,0.0124,-0.0155,0.0394
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,observed,0.1229,0.1148,0.1307,0.0115,0.0003,0.0214
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,roc_auc,0.6533,0.635,0.6695,-0.0507,-0.078,-0.0289
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,expected_over_observed,0.9805,0.9319,1.0414,0.0305,-0.0439,0.1116
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,flagged,0.2193,0.2071,0.229,0.0349,0.0175,0.0502
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,sensitivity,0.3809,0.3473,0.4105,-0.0237,-0.0726,0.0222
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,specificity,0.8033,0.7939,0.8147,-0.0398,-0.0529,-0.0239
+Readmission within 30 days,Held-out patients,LightGBM,Age,70 and over,8781,1079,ppv,0.2134,0.1942,0.229,-0.0309,-0.0614,-0.0063
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Asian,134,13,too few to score,,,,,,
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,observed,0.1232,0.1092,0.1365,0.0082,-0.0071,0.0223
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,roc_auc,0.6778,0.6476,0.7073,-0.0064,-0.0404,0.0245
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,expected_over_observed,0.9442,0.8714,1.0362,-0.0252,-0.1098,0.0763
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,flagged,0.2302,0.208,0.2548,0.0372,0.0144,0.0615
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,sensitivity,0.4333,0.3704,0.5,0.0497,-0.0137,0.1158
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,specificity,0.7983,0.7783,0.8145,-0.0334,-0.0538,-0.0141
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Black,3710,457,ppv,0.2319,0.1938,0.2703,0.0035,-0.0367,0.0467
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,observed,0.1002,0.0676,0.1334,-0.0166,-0.0489,0.015
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,roc_auc,0.7703,0.6804,0.8358,0.0892,-0.0058,0.1595
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,expected_over_observed,1.0725,0.8656,1.4888,0.1101,-0.1069,0.5026
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,flagged,0.2127,0.1524,0.2736,0.013,-0.0491,0.0738
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,sensitivity,0.561,0.3869,0.6667,0.1706,0.004,0.2909
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,specificity,0.8261,0.7719,0.8729,0.0006,-0.0541,0.0537
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Hispanic,409,41,ppv,0.2644,0.1666,0.3501,0.036,-0.0625,0.1238
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,observed,0.0813,0.0542,0.108,-0.0359,-0.0644,-0.0094
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,roc_auc,0.5917,0.4968,0.6906,-0.0924,-0.1884,-0.002
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,expected_over_observed,1.1224,0.8517,1.7233,0.1604,-0.1176,0.7735
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,flagged,0.0933,0.0666,0.1272,-0.109,-0.1395,-0.0771
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,sensitivity,0.1176,0.0285,0.2259,-0.28,-0.3825,-0.1752
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,specificity,0.9089,0.8726,0.9373,0.0853,0.0492,0.1145
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Not recorded,418,34,ppv,0.1026,0.0244,0.2189,-0.1278,-0.2107,-0.0148
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,observed,0.1061,0.0643,0.14,-0.0106,-0.0521,0.0258
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,roc_auc,0.7156,0.6029,0.8012,0.0331,-0.0878,0.1196
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,expected_over_observed,1.0266,0.8003,1.5333,0.0632,-0.1571,0.5721
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,flagged,0.1704,0.1114,0.2274,-0.0301,-0.091,0.0227
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,sensitivity,0.3939,0.1617,0.5835,0.0005,-0.2176,0.194
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,specificity,0.8561,0.8005,0.903,0.0311,-0.0187,0.0803
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,Other,311,33,ppv,0.2453,0.1017,0.351,0.0164,-0.1176,0.1265
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,observed,0.1167,0.1107,0.1222,0.0006,-0.0125,0.013
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,roc_auc,0.6823,0.6693,0.6959,-0.0028,-0.0321,0.0247
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,expected_over_observed,0.962,0.9244,1.0013,-0.0095,-0.1082,0.0707
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,flagged,0.1958,0.1876,0.2052,-0.0168,-0.0369,0.0032
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,sensitivity,0.3849,0.3613,0.4099,-0.0338,-0.0966,0.0251
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,specificity,0.8292,0.8208,0.837,0.0147,-0.0027,0.0328
+Readmission within 30 days,Held-out patients,LightGBM,Ethnicity,White,14675,1712,ppv,0.2294,0.214,0.246,0.0009,-0.0409,0.0369

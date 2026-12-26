@@ -1,0 +1,33 @@
+rule,group,people,cases,metric,estimate,lo,hi
+One cut-off,Everyone,3771,270,flagged,0.4027,0.3741,0.4321
+One cut-off,Everyone,3771,270,sensitivity,0.8126,0.7413,0.8924
+One cut-off,Everyone,3771,270,specificity,0.6197,0.587,0.6478
+One cut-off,Everyone,3771,270,ppv,0.1047,0.0859,0.1284
+One cut-off,20 to 44,1643,49,flagged,0.1611,0.1311,0.1912
+One cut-off,20 to 44,1643,49,sensitivity,0.7044,0.5782,0.8164
+One cut-off,20 to 44,1643,49,specificity,0.8525,0.8256,0.8774
+One cut-off,20 to 44,1643,49,ppv,0.1069,0.0761,0.1396
+One cut-off,45 to 64,1326,128,flagged,0.5599,0.5116,0.6215
+One cut-off,45 to 64,1326,128,sensitivity,0.7666,0.6333,0.9094
+One cut-off,45 to 64,1326,128,specificity,0.4562,0.3872,0.5056
+One cut-off,45 to 64,1326,128,ppv,0.0991,0.0659,0.1314
+One cut-off,65 and over,802,93,flagged,0.7309,0.6849,0.78
+One cut-off,65 and over,802,93,sensitivity,0.9732,0.9309,1.0
+One cut-off,65 and over,802,93,specificity,0.2913,0.2395,0.3395
+One cut-off,65 and over,802,93,ppv,0.1119,0.0774,0.1454
+A cut-off per age group,Everyone,3771,270,flagged,0.3887,0.3604,0.423
+A cut-off per age group,Everyone,3771,270,sensitivity,0.7433,0.6639,0.8313
+A cut-off per age group,Everyone,3771,270,specificity,0.6307,0.5949,0.6606
+A cut-off per age group,Everyone,3771,270,ppv,0.0992,0.0807,0.1227
+A cut-off per age group,20 to 44,1643,49,flagged,0.3191,0.2808,0.3609
+A cut-off per age group,20 to 44,1643,49,sensitivity,0.8505,0.7398,0.9567
+A cut-off per age group,20 to 44,1643,49,specificity,0.6942,0.6566,0.732
+A cut-off per age group,20 to 44,1643,49,ppv,0.0651,0.0433,0.0886
+A cut-off per age group,45 to 64,1326,128,flagged,0.3958,0.3418,0.4456
+A cut-off per age group,45 to 64,1326,128,sensitivity,0.6693,0.5408,0.8158
+A cut-off per age group,45 to 64,1326,128,specificity,0.6255,0.5719,0.6827
+A cut-off per age group,45 to 64,1326,128,ppv,0.1224,0.0822,0.1599
+A cut-off per age group,65 and over,802,93,flagged,0.5581,0.5105,0.6176
+A cut-off per age group,65 and over,802,93,sensitivity,0.7862,0.6461,0.926
+A cut-off per age group,65 and over,802,93,specificity,0.4628,0.409,0.5111
+A cut-off per age group,65 and over,802,93,ppv,0.1184,0.0807,0.1587
