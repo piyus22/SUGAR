@@ -1,0 +1,46 @@
+metric,estimate,lo,hi,model
+roc_auc,0.5731,0.559,0.588,LACE index
+pr_auc,0.1432,0.1345,0.1537,LACE index
+brier,0.1022,0.0985,0.1057,LACE index
+expected_over_observed,0.9785,0.9421,1.0204,LACE index
+calibration_slope,1.1684,0.9581,1.3883,LACE index
+roc_auc,0.6097,0.5977,0.6236,Past inpatient visits only
+pr_auc,0.1816,0.1656,0.2001,Past inpatient visits only
+brier,0.0999,0.0964,0.1031,Past inpatient visits only
+expected_over_observed,0.975,0.9445,1.0138,Past inpatient visits only
+calibration_slope,1.0378,0.9424,1.1411,Past inpatient visits only
+auc_minus_lace,0.0366,0.0208,0.0537,Past inpatient visits only
+auc_minus_logistic,-0.0639,-0.0738,-0.056,Past inpatient visits only
+roc_auc,0.6736,0.6616,0.6863,Logistic regression
+pr_auc,0.2222,0.2064,0.2409,Logistic regression
+brier,0.0983,0.0948,0.1013,Logistic regression
+expected_over_observed,0.9772,0.9477,1.0156,Logistic regression
+calibration_slope,1.0708,1.0012,1.1426,Logistic regression
+auc_minus_lace,0.1005,0.0861,0.1164,Logistic regression
+auc_minus_logistic,0.0,0.0,0.0,Logistic regression
+roc_auc,0.683,0.671,0.696,LightGBM
+pr_auc,0.2438,0.2268,0.2644,LightGBM
+brier,0.0973,0.0936,0.1003,LightGBM
+expected_over_observed,0.9644,0.9359,1.003,LightGBM
+calibration_slope,1.103,1.0308,1.1744,LightGBM
+auc_minus_lace,0.1099,0.0945,0.1263,LightGBM
+auc_minus_logistic,0.0095,0.0044,0.0153,LightGBM
+roc_auc,0.6698,0.6576,0.6817,Extra trees
+pr_auc,0.2366,0.2195,0.2546,Extra trees
+brier,0.0978,0.0943,0.101,Extra trees
+expected_over_observed,0.9656,0.9361,1.0043,Extra trees
+calibration_slope,0.9949,0.9215,1.0675,Extra trees
+auc_minus_lace,0.0966,0.082,0.1124,Extra trees
+auc_minus_logistic,-0.0038,-0.0106,0.0039,Extra trees
+roc_auc,0.6817,0.6696,0.6942,Stacked
+pr_auc,0.2452,0.2277,0.2643,Stacked
+brier,0.0972,0.0936,0.1002,Stacked
+expected_over_observed,0.9703,0.9413,1.0088,Stacked
+calibration_slope,1.0642,0.9925,1.1342,Stacked
+auc_minus_lace,0.1086,0.0933,0.1252,Stacked
+auc_minus_logistic,0.0081,0.0028,0.014,Stacked
+roc_auc,0.6746,0.6626,0.6872,"Logistic, classes balanced"
+pr_auc,0.2214,0.2055,0.2403,"Logistic, classes balanced"
+brier,0.2264,0.2241,0.2287,"Logistic, classes balanced"
+expected_over_observed,4.0195,3.8775,4.1864,"Logistic, classes balanced"
+calibration_slope,1.0229,0.9572,1.0945,"Logistic, classes balanced"

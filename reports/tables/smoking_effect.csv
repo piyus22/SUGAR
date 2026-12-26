@@ -1,0 +1,17 @@
+method,quantity,estimate,lo,hi,people,smokers,deaths
+Unadjusted,Risk as smokers,0.2695,0.2318,0.3073,2943,932,1016
+Unadjusted,Risk had they quit,0.361,0.3299,0.3921,2943,932,1016
+Unadjusted,Difference,0.0915,0.0448,0.1382,2943,932,1016
+Unadjusted,Ratio,1.3395,1.1437,1.569,2943,932,1016
+Weighting,Risk as smokers,0.2695,0.2318,0.3073,2943,932,1016
+Weighting,Risk had they quit,0.2313,0.1891,0.2735,2943,932,1016
+Weighting,Difference,-0.0382,-0.0937,0.0174,2943,932,1016
+Weighting,Ratio,0.8584,0.6849,1.0758,2943,932,1016
+Outcome model,Risk as smokers,0.2695,0.2318,0.3073,2943,932,1016
+Outcome model,Risk had they quit,0.2366,0.1965,0.2767,2943,932,1016
+Outcome model,Difference,-0.0329,-0.0864,0.0205,2943,932,1016
+Outcome model,Ratio,0.8777,0.7087,1.0872,2943,932,1016
+Doubly robust,Risk as smokers,0.2695,0.2318,0.3073,2943,932,1016
+Doubly robust,Risk had they quit,0.2306,0.187,0.2743,2943,932,1016
+Doubly robust,Difference,-0.0389,-0.0946,0.0168,2943,932,1016
+Doubly robust,Ratio,0.8558,0.6811,1.0752,2943,932,1016

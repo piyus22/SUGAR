@@ -1,0 +1,5 @@
+split,patient_number_as_input,roc_auc,test_stays_with_patient_in_training
+Patients kept whole,False,0.6715,0.0
+Patients kept whole,True,0.6727,0.0
+Stays split at random,False,0.6721,0.414
+Stays split at random,True,0.6741,0.414
