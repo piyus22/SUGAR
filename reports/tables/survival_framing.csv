@@ -1,0 +1,14 @@
+demo,group,method,estimate,lo,hi
+10-year risk of death,No diabetes,Kaplan-Meier,0.0874,,
+10-year risk of death,No diabetes,Drop people with short follow-up,0.1202,,
+10-year risk of death,No diabetes,Count them as alive,0.0666,,
+10-year risk of death,Undiagnosed,Kaplan-Meier,0.1958,,
+10-year risk of death,Undiagnosed,Drop people with short follow-up,0.2736,,
+10-year risk of death,Undiagnosed,Count them as alive,0.1473,,
+10-year risk of death,Diagnosed,Kaplan-Meier,0.2787,,
+10-year risk of death,Diagnosed,Drop people with short follow-up,0.3837,,
+10-year risk of death,Diagnosed,Count them as alive,0.1988,,
+Survival after diagnosis,Diagnosed,"Immortal time counted, 10 years",0.9419,0.9339,0.95
+Survival after diagnosis,Diagnosed,"Immortal time counted, 20 years",0.7776,0.7625,0.7897
+Survival after diagnosis,Diagnosed,"Delayed entry, 10 years",0.8269,0.8039,0.8518
+Survival after diagnosis,Diagnosed,"Delayed entry, 20 years",0.5918,0.5695,0.6146

@@ -1,0 +1,37 @@
+age,group,years,estimate,lo,hi
+All ages,No diabetes,5,0.9626,0.9603,0.965
+All ages,No diabetes,10,0.9126,0.9083,0.9166
+All ages,No diabetes,15,0.8581,0.8519,0.8644
+All ages,Undiagnosed,5,0.914,0.8949,0.935
+All ages,Undiagnosed,10,0.8042,0.7769,0.8334
+All ages,Undiagnosed,15,0.694,0.6477,0.7327
+All ages,Diagnosed,5,0.8693,0.8578,0.8811
+All ages,Diagnosed,10,0.7213,0.7035,0.7372
+All ages,Diagnosed,15,0.5639,0.5363,0.5823
+Age 20-44,No diabetes,5,0.9925,0.9911,0.9939
+Age 20-44,No diabetes,10,0.9832,0.9806,0.9857
+Age 20-44,No diabetes,15,0.9728,0.9694,0.9758
+Age 20-44,Undiagnosed,5,0.9841,0.9682,1.0
+Age 20-44,Undiagnosed,10,0.9632,0.9328,0.9921
+Age 20-44,Undiagnosed,15,0.9546,0.916,0.9859
+Age 20-44,Diagnosed,5,0.9656,0.9475,0.9872
+Age 20-44,Diagnosed,10,0.923,0.8931,0.9476
+Age 20-44,Diagnosed,15,0.8487,0.796,0.8984
+Age 45-64,No diabetes,5,0.9742,0.9711,0.9771
+Age 45-64,No diabetes,10,0.9343,0.9294,0.9396
+Age 45-64,No diabetes,15,0.8831,0.8735,0.894
+Age 45-64,Undiagnosed,5,0.9587,0.9355,0.9814
+Age 45-64,Undiagnosed,10,0.8833,0.84,0.9247
+Age 45-64,Undiagnosed,15,0.8043,0.7481,0.8625
+Age 45-64,Diagnosed,5,0.9189,0.9035,0.9346
+Age 45-64,Diagnosed,10,0.8298,0.8046,0.8521
+Age 45-64,Diagnosed,15,0.6835,0.6416,0.7174
+Age 65 and over,No diabetes,5,0.8408,0.8311,0.852
+Age 65 and over,No diabetes,10,0.6303,0.616,0.6479
+Age 65 and over,No diabetes,15,0.4153,0.3954,0.4332
+Age 65 and over,Undiagnosed,5,0.8021,0.7605,0.8449
+Age 65 and over,Undiagnosed,10,0.591,0.5231,0.6484
+Age 65 and over,Undiagnosed,15,0.3775,0.3144,0.4346
+Age 65 and over,Diagnosed,5,0.7767,0.7543,0.8002
+Age 65 and over,Diagnosed,10,0.5191,0.4883,0.5506
+Age 65 and over,Diagnosed,15,0.3125,0.2773,0.3515

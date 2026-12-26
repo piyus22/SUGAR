@@ -1,7 +1,7 @@
-# SUGAR — every number and figure in the repository is reproducible from `make all`.
+# SUGAR — `make all` reproduces the audit; `make nhanes survival survival-r` the survival study.
 PY ?= python3
 
-.PHONY: help all audit train evaluate explain test app site serve clean lint
+.PHONY: help all audit train evaluate explain nhanes survival survival-r test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -9,11 +9,14 @@ help:
 	@echo "make train     stage 2 — model comparison"
 	@echo "make evaluate  stage 3 — clinical evaluation"
 	@echo "make explain   stage 4 — SHAP attribution"
+	@echo "make nhanes    download the NHANES files (about 1.1 GB)"
+	@echo "make survival  survival analysis on NHANES"
+	@echo "make survival-r  repeat it in R and check the Cox assumptions"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
 	@echo "make site      build the static site into site/"
 	@echo "make serve     build the static site and serve it locally"
-	@echo "make clean     delete generated artifacts"
+	@echo "make clean     delete generated audit artifacts (keeps the survival results)"
 
 all: audit train evaluate explain
 	@echo ""
@@ -31,6 +34,20 @@ evaluate:
 explain:
 	$(PY) scripts/explain.py
 
+nhanes:
+	$(PY) scripts/download_nhanes.py
+
+NHANES_DIR ?= data/nhanes
+survival:
+	$(PY) scripts/survival_analysis.py
+	$(PY) scripts/survival_framing.py
+
+# Needs R with the survey and survival packages.
+survival-r:
+	Rscript scripts/check_survival.R $(NHANES_DIR)/cohort.csv reports/tables/survival_r_check.csv
+	Rscript scripts/cox_diagnostics.R $(NHANES_DIR)/cohort.csv reports/tables
+	$(PY) scripts/cox_diagnostic_figures.py
+
 test:
 	$(PY) -m pytest tests/ -v
 
@@ -47,5 +64,6 @@ serve: site
 	$(PY) -m http.server 8000 --directory site
 
 clean:
-	rm -f models/*.pkl models/*.npz reports/figures/*.png reports/tables/*
+	rm -f models/*.pkl models/*.npz reports/figures/0[1-8]*.png
+	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' -delete
 	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true

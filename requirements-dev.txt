@@ -1,5 +1,6 @@
 -r requirements.txt
 pytest>=7.4
 shap>=0.44
+lifelines>=0.29
 watchdog>=4.0
 jupyter>=1.0

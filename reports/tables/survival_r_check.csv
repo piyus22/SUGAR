@@ -1,0 +1,8 @@
+"quantity","model","group","estimate","lo","hi"
+"hazard ratio","Unadjusted","Undiagnosed",2.54639846062781,2.17573117258313,2.98021428474061
+"hazard ratio","Unadjusted","Diagnosed",3.70796194529267,3.46989247680154,3.96236537001056
+"hazard ratio","Adjusted for age, sex, ethnicity","Undiagnosed",1.31593273465543,1.13944078889364,1.51976213157958
+"hazard ratio","Adjusted for age, sex, ethnicity","Diagnosed",1.79595085022958,1.67914518048041,1.92088182364168
+"10-year survival","Kaplan-Meier","No diabetes",0.912551463348357,NA,NA
+"10-year survival","Kaplan-Meier","Undiagnosed",0.80415927839787,NA,NA
+"10-year survival","Kaplan-Meier","Diagnosed",0.721276348227167,NA,NA
