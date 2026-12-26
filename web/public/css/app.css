@@ -57,7 +57,7 @@
 .section { padding-top: var(--space-xl); }
 .tabs { display: flex; gap: var(--space-xl); margin: 0; padding: 0; border: 0; }
 .tabs input { position: absolute; opacity: 0; }
-.tabs label { padding-block: var(--space-2xs); font: 400 var(--text-tab)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-muted); cursor: pointer; transition: color var(--dur-short) ease; }
+.tabs label { display: inline-flex; align-items: center; min-height: var(--tap); font: 400 var(--text-tab)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-muted); cursor: pointer; transition: color var(--dur-short) ease; }
 .tabs input:checked + label { color: var(--color-ink); }
 .tabs input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 6px; }
 @media (hover: hover) { .tabs label:hover { color: var(--color-ink-2); } .btn--primary:hover { background: var(--color-control); } }
@@ -112,7 +112,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .s-none { --s: var(--c-none); }
 .s-undiagnosed { --s: var(--c-undiagnosed); }
 .s-diagnosed { --s: var(--c-diagnosed); }
-.tip { position: absolute; top: 0; z-index: var(--z-raised); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-input); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); line-height: 1.5; pointer-events: none; white-space: nowrap; }
+.tip { position: absolute; top: 0; z-index: var(--z-raised); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-input); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); line-height: 1.5; pointer-events: none; width: max-content; max-width: min(100%, 22rem); overflow-wrap: anywhere; }
 
 /* Kaplan-Meier */
 .km__form { display: grid; gap: var(--space-xl); }
@@ -153,6 +153,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .findings small { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
 .limits { display: grid; gap: var(--space-xs); padding: 0; list-style: none; color: var(--color-ink-2); }
 .source { margin-top: var(--space-lg); }
+.source a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 /* Medium windows keep the inputs beside the answer. Phones stack them and pin the answer to the foot of the screen. */
 @media (max-width: 60rem) {

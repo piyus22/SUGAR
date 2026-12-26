@@ -41,6 +41,34 @@ def test_curves_and_log_rank_match(k):
     assert js["test"]["p"] == pytest.approx(p, rel=1e-6)
 
 
+def run_km(csv):
+    return subprocess.run(["node", str(ROOT / "scripts" / "run_app_km.mjs")], capture_output=True, text=True,
+                          input=json.dumps({"csv": csv}), timeout=20)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+@pytest.mark.parametrize("csv, message", [
+    ("1,1\nInfinity,0\n3,1", "Line 2: time"),          # once froze the page
+    ("abc,1,A\n2,1,A\n3,0,A", "Line 1: time"),         # once dropped as if it were a header
+    ("time,event\n1,1\n\nx,0", "Line 4: time"),
+    ("1,1\n2,yes", "Line 2: event"),
+    ("time,event,group", "at least two rows"),
+])
+def test_rows_that_cannot_be_read_are_named(csv, message):
+    r = run_km(csv)
+    assert r.returncode != 0 and message in r.stderr
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_blank_lines_and_an_uninformative_group_change_nothing():
+    rows = "1.5,1,A\n2,0,A\n4,1,A\n1.5,1,B\n2.5,1,B\n3,1,B\n"
+    plain, spaced, early = (run_km(c) for c in (rows, rows.replace("\n", "\n\n"), rows + "0.5,0,C\n1,0,C\n"))
+    plain, spaced, early = (json.loads(r.stdout)["test"] for r in (plain, spaced, early))
+    assert spaced == plain
+    # Everyone in group C left before the first death, so it adds no evidence and no degree of freedom.
+    assert early["p"] == pytest.approx(plain["p"])
+
+
 @pytest.mark.parametrize("page", ["index.html", "404.html"])
 def test_pages_obey_the_content_security_policy(page):
     """_headers allows only files from this site: no inline code or styles, and nothing loaded from elsewhere."""

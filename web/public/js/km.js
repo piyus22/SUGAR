@@ -1,5 +1,5 @@
 /** Kaplan-Meier curves for simulated or pasted data. Everything runs in the browser. */
-import { drawChart, percent } from "./chart.js";
+import { drawChart, percent, tidy } from "./chart.js";
 
 const $ = (s) => document.querySelector(s);
 const CSS = ["s-none", "s-diagnosed", "s-undiagnosed"];
@@ -29,22 +29,29 @@ export function kaplanMeier(rows) {
   return steps;
 }
 
-/** Log-rank chi-square for two or three groups. groups: arrays of { time, event }. */
+/** Log-rank chi-square for two or three groups, in one pass. groups: arrays of { time, event }. p is NaN when there is nothing to compare. */
 export function logRank(groups) {
-  const times = [...new Set(groups.flat().filter((r) => r.event).map((r) => r.time))];
-  const k = groups.length - 1;
+  const first = groups.flat().reduce((t, r) => (r.event ? Math.min(t, r.time) : t), Infinity);
+  // A group nobody was left in by the first death says nothing about the death rate.
+  const n = groups.map((g) => g.length).filter((_, g) => groups[g].some((r) => r.time >= first));
+  const rows = groups.filter((g) => g.some((r) => r.time >= first)).flatMap((g, i) => g.map((r) => ({ ...r, g: i }))).sort((a, b) => a.time - b.time);
+  const k = n.length - 1;
+  if (k < 1) return { chi2: NaN, p: NaN };
   const diff = Array(k).fill(0);
   const v = Array.from({ length: k }, () => Array(k).fill(0));
-  for (const t of times) {
-    const n = groups.map((g) => g.filter((r) => r.time >= t).length);
-    const d = groups.map((g) => g.filter((r) => r.time === t && r.event).length);
+  for (let r = 0; r < rows.length;) {
+    const t = rows[r].time;
+    const d = n.map(() => 0), left = n.map(() => 0);
+    for (; r < rows.length && rows[r].time === t; r++) { left[rows[r].g]++; d[rows[r].g] += rows[r].event; }
     const N = n.reduce((a, b) => a + b), D = d.reduce((a, b) => a + b);
-    if (N < 2) continue;
-    const c = (D * (N - D)) / (N - 1);
-    for (let i = 0; i < k; i++) {
-      diff[i] += d[i] - (D * n[i]) / N;
-      for (let j = 0; j < k; j++) v[i][j] += c * (n[i] / N) * (Number(i === j) - n[j] / N);
+    if (D && N > 1) {
+      const c = (D * (N - D)) / (N - 1);
+      for (let i = 0; i < k; i++) {
+        diff[i] += d[i] - (D * n[i]) / N;
+        for (let j = 0; j < k; j++) v[i][j] += c * (n[i] / N) * (Number(i === j) - n[j] / N);
+      }
     }
+    left.forEach((count, i) => { n[i] -= count; });
   }
   if (k === 1) {
     const chi2 = diff[0] ** 2 / v[0][0];
@@ -62,19 +69,22 @@ function erfc(x) {
   return t * Math.exp(-x * x + c.reduceRight((sum, a) => a + t * sum, 0));
 }
 
-/** Read "time,event,group" lines. A header is optional, and so is the group. */
+/** Read "time,event,group" lines. A header is optional, and so is the group. Blank lines are skipped. */
 export function parse(text) {
-  const lines = text.trim().split(/\r?\n/).map((l) => l.split(/[,;\t]/).map((c) => c.trim().replace(/^"|"$/g, "")));
-  if (lines.length && Number.isNaN(Number(lines[0][0]))) lines.shift();
+  const lines = text.split(/\r?\n/).map((l, i) => ({ line: i + 1, cells: l.split(/[,;\t]/).map((c) => c.trim().replace(/^"|"$/g, "").trim()) }))
+    .filter(({ cells }) => cells.some((c) => c !== ""));
+  const word = (c) => c === undefined || Number.isNaN(Number(c));
+  if (lines.length && word(lines[0].cells[0]) && word(lines[0].cells[1])) lines.shift();
   if (lines.length < 2) throw new Error("Add at least two rows.");
   const groups = new Map();
-  lines.forEach(([time, event, group = "All"], i) => {
-    const t = Number(time);
-    if (time === "" || !(t >= 0)) throw new Error(`Row ${i + 1}: time must be a number, 0 or more.`);
-    if (event !== "0" && event !== "1") throw new Error(`Row ${i + 1}: event must be 1 (died) or 0 (still alive).`);
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push({ time: t, event: Number(event) });
-  });
+  for (const { line, cells: [time, event, group] } of lines) {
+    const t = Number(time), e = Number(event || NaN);
+    if (time === "" || !Number.isFinite(t) || t < 0) throw new Error(`Line ${line}: time must be a number, 0 or more.`);
+    if (e !== 0 && e !== 1) throw new Error(`Line ${line}: event must be 1 (died) or 0 (still alive).`);
+    const name = group || "All";
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push({ time: t, event: e });
+  }
   if (groups.size > 3) throw new Error("Use three groups or fewer.");
   return groups;
 }
@@ -106,6 +116,8 @@ const SAMPLE = `time,event,group
 5.8,0,Control
 7.7,1,Control`;
 
+const latest = (rows) => rows.reduce((t, r) => Math.max(t, r.time), 0);
+
 export function kmTool({ years, survival }) {
   const box = $("#kmplot");
   const input = $("#km-data");
@@ -122,14 +134,14 @@ export function kmTool({ years, survival }) {
   }
   function own(groups, unit) {
     const all = [...groups.values()];
-    const longest = Math.max(...all.flat().map((r) => r.time)) || 1;
+    const longest = latest(all.flat()) || 1;
     const grid = Array.from({ length: 401 }, (_, i) => (i / 400) * longest);
     const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * longest);
     const names = [...groups.keys()];
     return { years: grid, unit, ticks, p: all.length > 1 ? logRank(all).p : NaN,
       series: all.map((rows, g) => {
         const steps = kaplanMeier(rows);
-        const last = Math.max(...rows.map((r) => r.time));
+        const last = latest(rows);
         const seen = grid.filter((t) => t <= last + 1e-9).map((t) => steps.findLast((s) => s.time <= t + 1e-9));
         return { name: names[g], css: CSS[g], values: seen.map((s) => s.s), lo: seen.map((s) => s.lo), hi: seen.map((s) => s.hi),
           risk: ticks.map((t) => rows.filter((r) => r.time >= t - 1e-9).length), median: steps.find((s) => s.s <= 0.5)?.time };
@@ -154,13 +166,16 @@ export function kmTool({ years, survival }) {
   }
   function draw() {
     box.querySelectorAll("[data-mode]").forEach((e) => { e.hidden = e.dataset.mode !== mode(); });
-    try { drawn = compute(); } catch (error) { $("#km-error").textContent = error.message; return; }
+    // Rows that cannot be read show the reason, never the last good answer.
+    const result = box.querySelector(".tool__result");
+    try { drawn = compute(); } catch (error) { $("#km-error").textContent = error.message; result.hidden = true; return; }
+    result.hidden = false;
     const { series, p } = drawn;
     $("#km-score").replaceChildren(...series.map((s) => tile(s.name, percent(s.values.at(-1)), s.css)),
       ...(Number.isNaN(p) ? [] : [tile("Log-rank p", p < 0.001 ? "<0.001" : p.toFixed(3), "")]));
     drawChart($("#km-chart"), { years: drawn.years, series, unit: drawn.unit, height: innerWidth < 640 ? 250 : 320,
       label: "Kaplan-Meier curves. The table below has the number at risk." });
-    const head = row("th", ["At risk", ...drawn.ticks.map((t) => String(Number(t.toFixed(1))))]);
+    const head = row("th", ["At risk", ...drawn.ticks.map((t) => String(tidy(t, drawn.years.at(-1))))]);
     $("#km-risk").replaceChildren(head, ...series.map((s) => row("td", [s.name, ...s.risk.map((n) => n.toLocaleString("en-US"))])));
   }
   function row(tag, cells) {
@@ -184,6 +199,11 @@ export function kmTool({ years, survival }) {
   box.addEventListener("input", draw);
   box.addEventListener("submit", (e) => e.preventDefault());
   $("#km-new").addEventListener("click", () => { sample = null; draw(); });
-  $("#km-file").addEventListener("change", async (e) => { if (e.target.files[0]) { input.value = await e.target.files[0].text(); draw(); } });
+  $("#km-file").addEventListener("change", async ({ target }) => {
+    if (!target.files[0]) return;
+    input.value = await target.files[0].text();
+    target.value = "";   // so the same file can be chosen again after an edit
+    draw();
+  });
   return draw;
 }
