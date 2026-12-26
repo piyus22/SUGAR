@@ -37,7 +37,7 @@ what was built. Every number here is reproduced by `make all` and asserted in `m
 | # | Item | Status | Where |
 |---|---|---|---|
 | 14 | Remove `.DS_Store` | Done | Deleted and ignored |
-| 15 | Remove `catboost_info/` | Done | Moved to `_legacy/`; CatBoost dropped from the model list |
+| 15 | Remove `catboost_info/` | Done | Deleted; CatBoost dropped from the model list |
 | 16 | Pickles out of git | Done | Ignored, with one deliberate exception (below) |
 | 17 | One dependency system | Done | `Pipfile` removed; hand-pinned `requirements.txt` (139 lines → 8) |
 | 18 | State a random seed | Done | `config.SEED`; all metrics over 5 seeds with SD |
@@ -204,7 +204,7 @@ sets `runOnSave = true` with `watchdog`, so local edits reload without a manual 
 | **#26 — resume correction** | Needs the four resume files |
 | **v1 `streamlit_app.py`** | Deleted locally and not recoverable from this machine. Still in the GitHub remote — pull it before force-pushing if you want it as evidence for the bug section |
 | **`git init`** | This is a plain folder; there is no git history yet |
-| **`_legacy/`** | 27 displaced v1 files, ignored. Delete once reviewed |
+| **`_legacy/`** | Displaced v1 files. Deleted after review; still in the git history |
 | **NHANES validation** | The one addition that would raise the ceiling — see `TODO.md` |
 
 ---
