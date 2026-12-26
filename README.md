@@ -323,6 +323,32 @@ readmissions ([calibration and decision curve](reports/figures/20_readmission_ca
 Run `make readmission`. Walkthrough:
 [`notebooks/08_hospital_readmission.ipynb`](notebooks/08_hospital_readmission.ipynb).
 
+## Would quitting smoking help people with diabetes live longer?
+
+A causal question, planned in a [protocol](docs/protocol_smoking.md) that was committed before any
+deaths were compared. It imitates a trial in 2,943 adults with diagnosed diabetes who had smoked
+regularly: 932 still smoked and 2,011 had quit.
+
+| Risk of death within 10 years | Still smoking | Had they quit | Difference (95% interval) |
+|---|---|---|---|
+| Raw comparison | 27.0% | 36.1% | +9.2 points (4.5 to 13.8) |
+| Weighting | 27.0% | 23.1% | -3.8 (-9.4 to 1.7) |
+| Outcome model | 27.0% | 23.7% | -3.3 (-8.6 to 2.1) |
+| **Doubly robust** | 27.0% | 23.1% | **-3.9 (-9.5 to 1.7)** |
+
+**The raw comparison points the wrong way**, because former smokers are nine years older. After
+adjustment the estimate favours having quit, about 4 fewer deaths per 100 smokers, but the interval
+includes no effect. The data point towards a benefit and cannot rule out none.
+
+- **Balance.** After weighting, every variable is within 0.05 standard deviations ([figure](reports/figures/22_smoking_balance.png)).
+- **Checks.** Changing the variables, weights or years gives 2.8 to 4.6 fewer deaths ([figure](reports/figures/24_smoking_effect.png)).
+- **Limits.** This is the effect of having quit, often years ago, not of quitting today. Drinking and
+  exercise are not adjusted for, and an unmeasured cause with a risk ratio of 1.6 to both quitting and
+  death would explain the estimate away (the E-value).
+
+Run `make smoking` after `make survival`. Walkthrough:
+[`notebooks/09_smoking_causal_effect.ipynb`](notebooks/09_smoking_causal_effect.ipynb).
+
 ---
 
 ## Repository
@@ -343,6 +369,7 @@ src/sugar/
   neural.py      DeepSurv, a neural network with a Cox loss, in NumPy
   survival_ml.py inputs and weighted metrics for the 10-year models
   readmission.py hospital stays, inputs, LACE score and patient-level bootstrap
+  causal.py      smokers with diabetes, weighting, doubly robust estimate, E-value
   survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
 notebooks/       narrative walkthroughs (00_legacy_* = the original v1 work, kept for contrast)
@@ -357,6 +384,7 @@ app/             the original Streamlit demo
 | `make all` | reproduce the audit from the raw CSV |
 | `make nhanes survival population detection survival-ml` | download NHANES and reproduce the NHANES studies |
 | `make readmission` | download the hospital stays and reproduce the readmission study |
+| `make smoking` | estimate the effect of having quit smoking (after `make survival`) |
 | `make web-data` | rebuild the numbers and models behind the web app |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |

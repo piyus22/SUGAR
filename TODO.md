@@ -11,7 +11,7 @@ SUGAR is being extended from a leakage audit into a study on real health data.
 | 4 | Detect undiagnosed diabetes; validate on later survey years | Done |
 | 5 | Survival machine learning: penalised Cox, random survival forest, boosted and neural models; Harrell and Uno C, time-dependent AUC, integrated Brier score, calibration | Done |
 | 6 | 30-day readmission on Diabetes 130-US hospitals | Done |
-| 7 | Causal question: smoking and mortality in adults with diabetes | Not started |
+| 7 | Causal question: smoking and mortality in adults with diabetes | Done |
 | 8 | Fairness, model card and release. The web app in `web/` is built | Started |
 
 Carried over from the audit: age-stratified thresholds, so that recall is not

@@ -1,0 +1,23 @@
+check,quantity,estimate,lo,hi,people,smokers,deaths
+Main analysis,Difference,-0.0389,-0.0946,0.0168,2943,932,1016
+Main analysis,Ratio,0.8558,0.6811,1.0752,2943,932,1016
+Leave out deaths in the first 2 years,Difference,-0.0348,-0.0906,0.0209,2782,887,855
+Leave out deaths in the first 2 years,Ratio,0.852,0.6562,1.106,2782,887,855
+Do not adjust for illness,Difference,-0.04,-0.0943,0.0143,2943,932,1016
+Do not adjust for illness,Ratio,0.8516,0.681,1.0649,2943,932,1016
+"Also adjust for BMI, blood pressure, HbA1c",Difference,-0.0455,-0.1037,0.0127,2943,932,1016
+"Also adjust for BMI, blood pressure, HbA1c",Ratio,0.8311,0.6503,1.0622,2943,932,1016
+Former smokers with nicotine count as smokers,Difference,-0.0429,-0.0996,0.0138,2943,1088,1016
+Former smokers with nicotine count as smokers,Ratio,0.8451,0.6719,1.0629,2943,1088,1016
+"Exams 1999-2008, full 10-year follow-up",Difference,-0.0317,-0.112,0.0487,1198,396,660
+"Exams 1999-2008, full 10-year follow-up",Ratio,0.8835,0.6352,1.2288,1198,396,660
+Complete rows only,Difference,-0.0283,-0.0863,0.0296,2607,829,894
+Complete rows only,Ratio,0.8921,0.7029,1.1323,2607,829,894
+Largest weights cut,Difference,-0.0373,-0.0924,0.0178,2943,932,1016
+Largest weights cut,Ratio,0.8616,0.6885,1.0783,2943,932,1016
+Quit under 5 years ago,Difference,-0.0088,-0.1197,0.102,1217,932,394
+Quit under 5 years ago,Ratio,0.9674,0.6448,1.4515,1217,932,394
+Quit 5 to 14 years ago,Difference,-0.0143,-0.096,0.0675,1389,932,442
+Quit 5 to 14 years ago,Ratio,0.9474,0.6904,1.3001,1389,932,442
+Quit 15 or more years ago,Difference,-0.0497,-0.1167,0.0173,2194,932,775
+Quit 15 or more years ago,Ratio,0.8149,0.6063,1.0952,2194,932,775
