@@ -6,11 +6,13 @@ those answers can be trusted.
 
 ### [Open the app](https://sugar.piyus23-pm.workers.dev/)
 
+[![The app: a red blood cell made of 48,249 people](docs/images/app-home.jpg)](https://sugar.piyus23-pm.workers.dev/)
+
 [![CI](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml/badge.svg)](https://github.com/piyus22/SUGAR/actions/workflows/ci.yml)
 
-![Kaplan-Meier curves: 91% alive at 10 years without diabetes, 80% undiagnosed, 72% diagnosed](reports/figures/09_kaplan_meier.png)
-
 ## What it found
+
+![Kaplan-Meier curves: 91% alive at 10 years without diabetes, 80% undiagnosed, 72% diagnosed](reports/figures/09_kaplan_meier.png)
 
 | Question | Answer | Methods |
 |---|---|---|
@@ -26,7 +28,7 @@ those answers can be trusted.
 
 Both models run in the browser, so nothing a visitor enters is sent anywhere.
 
-- **Home.** One point per person. They sort by diabetes status, and fall as people die over ten years.
+- **Home.** A red blood cell breaks into one point per person. They sort by diabetes status, and fall as people die over ten years.
   The curves are not adjusted for age, and people with diabetes are older, so most of the gap is age.
 - **Tool.** A 10-year survival estimate, the risk of undiagnosed diabetes, and a Kaplan-Meier plot
   from simulated groups, your own `time,event,group` rows, or NHANES.
@@ -98,5 +100,5 @@ Also: the [benchmark findings](FINDINGS.md), [model card for the benchmark model
 ## Credits
 
 Built by [Piyus Mohanty](https://www.linkedin.com/in/piyus-mohanty/). MIT licence. The app uses
-[GSAP](https://gsap.com/standard-license), [Lenis](https://github.com/darkroomengineering/lenis) (MIT), and the
+[Three.js](https://threejs.org) (MIT), [GSAP](https://gsap.com/standard-license), [Lenis](https://github.com/darkroomengineering/lenis) (MIT), and the
 Hedvig Letters Serif and Figtree fonts (SIL Open Font License).
