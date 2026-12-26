@@ -13,7 +13,6 @@ if(/NaN|undefined|Infinity/.test(d.querySelector('main').innerText))o.push('NaN 
 const set=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new (W().Event)('input',{bubbles:true}))};
 const km=()=>['#km-score','#km-error'].map(s=>q(s).textContent).join(' # ')+(q('#kmplot .tool__result').hidden?' hidden':' shown');
 const grab=name=>new Promise(r=>{const w=W(),c=q('#cells');const f=()=>{w.gsap.ticker.remove(f);const k=document.createElement('canvas');k.width=c.width;k.height=c.height;const x=k.getContext('2d');x.fillStyle='#f6f7f8';x.fillRect(0,0,k.width,k.height);x.drawImage(c,0,0);const p=x.getImageData(0,0,k.width,k.height).data;let red=0;for(let i=0;i<p.length;i+=4)if(p[i]-p[i+1]>14)red++;post({name,png:k.toDataURL('image/png')});r((100*red/(p.length/4)).toFixed(1)+'% red, '+k.width+'x'+k.height)};w.gsap.ticker.add(f);setTimeout(()=>r('NO FRAME DRAWN'),4000)});
-const fps=(ms,step)=>new Promise(r=>{let n=0,t0=performance.now(),last=t0,worst=0;const f=t=>{n++;worst=Math.max(worst,t-last);last=t;if(step)step((t-t0)/ms);t-t0<ms?W().requestAnimationFrame(f):r(`${(1000*n/(t-t0)).toFixed(0)} fps, longest gap ${worst.toFixed(0)} ms`)};W().requestAnimationFrame(f)});
 (async()=>{say('browser',navigator.userAgent+' window '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio);
 const sizes=Q.get('size')?[Q.get('size')=='full'?[innerWidth,innerHeight]:Q.get('size').split('x').map(Number)]:[[1280,720],[390,664]];
 for(const [w,h] of sizes){const n=w+'x'+h;try{
@@ -27,8 +26,8 @@ q('label[for=km-m2]').click();await wait(150);say(' own',geo());say(' answer',km
 let s='';for(let i=0;i<20000;i++)s+=`${(i*7919%100003)/100},${i%3?1:0},${i%2?'A':'B'}\n`;let t=performance.now();set('#km-data',s);say(' 20,000 rows',(performance.now()-t).toFixed(0)+' ms');set('#km-data','1,1\n2,0');
 const svg=q('#km-chart svg'),b=svg.getBoundingClientRect();svg.dispatchEvent(new (W().PointerEvent)('pointerdown',{clientX:b.left+b.width/2,clientY:b.top+60,pointerType:'touch',bubbles:true}));svg.dispatchEvent(new (W().PointerEvent)('pointerleave',{pointerType:'touch'}));say(' tap readout',q('#km-chart .tip').hidden?'NO':q('#km-chart .tip').textContent);
 W().location.hash='#about';await wait(400);say(n+' about',geo());
-await load('',w,h);hook();await wait(4000);say(n+' home',(D().documentElement.classList.contains('is-still')?'NOT DRAWN ':'')+(geo().join('; ')||'ok'));say(' picture',await grab(tag+n+'top'));say(' at rest',await fps(3000));
-const H=q('#story').offsetHeight-W().innerHeight;say(' scrolling',await fps(6000,f=>W().scrollTo(0,H*Math.min(1,f))));await wait(1200);
+await load('',w,h);hook();await wait(4000);say(n+' home',(D().documentElement.classList.contains('is-still')?'NOT DRAWN ':'')+(geo().join('; ')||'ok'));say(' picture',await grab(tag+n+'top'));
+const H=q('#story').offsetHeight-W().innerHeight;for(let i=0;i<=60;i++){W().scrollTo(0,H*i/60);await wait(50)}
 for(const f of [.16,.24,.44,.72,1]){W().scrollTo(0,H*f);await wait(1500);say(' scroll '+f,geo());if(f!=.72)say('  picture',await grab(tag+n+'at'+f*100))}
 }catch(e){say(n+' FAILED',e.message+' '+(e.stack||'').slice(0,300))}}
 await post({name:tag,log});document.getElementById('s').textContent='finished';document.title='finished'})();

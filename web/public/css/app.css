@@ -123,7 +123,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .seg input:checked + label { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
 .seg input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .own { display: grid; gap: var(--space-sm); justify-items: start; }
-.own textarea { width: 100%; padding: var(--space-md); border: 1px solid var(--color-field); border-radius: var(--radius-input); background: var(--color-surface); color: var(--color-ink); font: 400 var(--text-table)/1.6 var(--font-code); resize: vertical; }
+/* 16px or more, or an iPhone zooms the page when the box is tapped. */
+.own textarea { width: 100%; padding: var(--space-md); border: 1px solid var(--color-field); border-radius: var(--radius-input); background: var(--color-surface); color: var(--color-ink); font: 400 var(--text-base)/1.6 var(--font-code); resize: vertical; }
 .file { position: relative; }
 .file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .file:focus-within { outline: 2px solid var(--color-focus); outline-offset: 3px; }
