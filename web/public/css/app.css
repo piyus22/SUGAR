@@ -143,6 +143,16 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .path li::after { content: ""; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--color-control); }
 .path h2 { margin-bottom: var(--space-xs); }
 .path p { max-width: 20ch; color: var(--color-ink-2); }
+.brief { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-md) var(--gap-columns); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.brief + .brief { margin-top: var(--space-lg); }
+.brief > :not(h2) { grid-column: 2; margin: 0; }
+.findings { display: grid; gap: var(--space-lg); }
+.findings > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: var(--space-2xs) var(--gap-columns); }
+.findings dt { font-weight: 500; }
+.findings dd { margin: 0; color: var(--color-ink-2); text-wrap: pretty; }
+.findings small { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.limits { display: grid; gap: var(--space-xs); padding: 0; list-style: none; color: var(--color-ink-2); }
+.source { margin-top: var(--space-lg); }
 
 /* Medium windows keep the inputs beside the answer. Phones stack them and pin the answer to the foot of the screen. */
 @media (max-width: 60rem) {
@@ -151,6 +161,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .fields { column-gap: var(--space-md); }
   .score { gap: var(--space-xl); }
   .score--small { row-gap: var(--space-sm); }
+  .brief { grid-template-columns: minmax(0, 1fr); }
+  .brief > :not(h2) { grid-column: 1; }
   .path { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .path li { padding: 0 0 32px 32px; }
   .path p { max-width: none; }
@@ -167,6 +179,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .nav nav a { font-size: var(--text-sm); }
   .view--page { padding-top: 92px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
+  .findings > div { grid-template-columns: minmax(0, 1fr); }
+  .brief .score { justify-content: space-between; gap: var(--space-xs); }
   .tabs { gap: var(--space-md); }
   .tabs label { font-size: var(--text-tab-s); white-space: nowrap; }
   .risk { width: 100%; font-size: var(--text-xs); }
