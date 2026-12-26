@@ -1,9 +1,0 @@
-cd ~/Downloads
-git clone https://github.com/piyus22/SUGAR.git SUGAR-git
-cd SUGAR-git
-git rm -r --cached . -q
-rsync -a --delete --exclude='.git' ~/Downloads/SUGAR-main/ .
-git add -A
-git status --short | head -30          # confirm no _legacy/, no .zip, no .DS_Store
-git commit -m "v2: leakage audit, honest model, tested serving layer"
-git push
