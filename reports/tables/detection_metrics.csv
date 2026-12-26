@@ -1,0 +1,52 @@
+inputs,period,model,metric,estimate,lo,hi
+All inputs,2015-2018,ADA risk test,roc_auc,0.7482,0.7135,0.7825
+All inputs,2015-2018,ADA risk test,pr_auc,0.1126,0.0864,0.1414
+All inputs,2015-2018,ADA risk test,brier,0.0479,0.0404,0.0554
+All inputs,2015-2018,ADA risk test,expected_over_observed,1.1533,1.0135,1.3742
+All inputs,2015-2018,ADA risk test,calibration_slope,0.9174,0.7574,1.0968
+All inputs,2015-2018,LightGBM,roc_auc,0.7697,0.7337,0.8144
+All inputs,2015-2018,LightGBM,pr_auc,0.1353,0.112,0.168
+All inputs,2015-2018,LightGBM,brier,0.0475,0.0398,0.055
+All inputs,2015-2018,LightGBM,expected_over_observed,1.081,0.9391,1.2946
+All inputs,2015-2018,LightGBM,calibration_slope,0.8137,0.6774,1.0201
+All inputs,2015-2018,Logistic regression,roc_auc,0.7748,0.7395,0.8194
+All inputs,2015-2018,Logistic regression,pr_auc,0.1368,0.1186,0.1629
+All inputs,2015-2018,Logistic regression,brier,0.0475,0.0396,0.055
+All inputs,2015-2018,Logistic regression,expected_over_observed,1.0741,0.9341,1.2953
+All inputs,2015-2018,Logistic regression,calibration_slope,0.8423,0.7158,1.0179
+All inputs,2015-2018,LightGBM,roc_auc_gain,0.0215,0.0032,0.0429
+All inputs,2015-2018,Logistic regression,roc_auc_gain,0.0266,0.0091,0.0486
+Core inputs,2015-2018,ADA risk test,roc_auc,0.735,0.6961,0.7717
+Core inputs,2015-2018,ADA risk test,pr_auc,0.1092,0.0811,0.1479
+Core inputs,2015-2018,ADA risk test,brier,0.0479,0.0406,0.0548
+Core inputs,2015-2018,ADA risk test,expected_over_observed,1.1585,1.0156,1.3841
+Core inputs,2015-2018,ADA risk test,calibration_slope,0.9073,0.7218,1.114
+Core inputs,2015-2018,LightGBM,roc_auc,0.7581,0.7184,0.798
+Core inputs,2015-2018,LightGBM,pr_auc,0.1286,0.1001,0.1645
+Core inputs,2015-2018,LightGBM,brier,0.0477,0.0397,0.0549
+Core inputs,2015-2018,LightGBM,expected_over_observed,1.0361,0.9081,1.2364
+Core inputs,2015-2018,LightGBM,calibration_slope,0.7662,0.6302,0.9368
+Core inputs,2015-2018,Logistic regression,roc_auc,0.7675,0.7298,0.8075
+Core inputs,2015-2018,Logistic regression,pr_auc,0.1314,0.1067,0.1602
+Core inputs,2015-2018,Logistic regression,brier,0.0475,0.0395,0.055
+Core inputs,2015-2018,Logistic regression,expected_over_observed,1.0397,0.9122,1.2426
+Core inputs,2015-2018,Logistic regression,calibration_slope,0.8524,0.7131,1.0308
+Core inputs,2015-2018,LightGBM,roc_auc_gain,0.0231,0.0043,0.0438
+Core inputs,2015-2018,Logistic regression,roc_auc_gain,0.0325,0.0143,0.0539
+Core inputs,2021-2023,ADA risk test,roc_auc,0.7767,0.7439,0.8166
+Core inputs,2021-2023,ADA risk test,pr_auc,0.1325,0.0996,0.1747
+Core inputs,2021-2023,ADA risk test,brier,0.0457,0.0361,0.0554
+Core inputs,2021-2023,ADA risk test,expected_over_observed,1.2435,0.9919,1.6822
+Core inputs,2021-2023,ADA risk test,calibration_slope,1.0973,0.9242,1.3473
+Core inputs,2021-2023,LightGBM,roc_auc,0.8132,0.7714,0.8506
+Core inputs,2021-2023,LightGBM,pr_auc,0.1861,0.1302,0.2678
+Core inputs,2021-2023,LightGBM,brier,0.0448,0.0361,0.0543
+Core inputs,2021-2023,LightGBM,expected_over_observed,1.125,0.9176,1.5006
+Core inputs,2021-2023,LightGBM,calibration_slope,0.9738,0.8061,1.1702
+Core inputs,2021-2023,Logistic regression,roc_auc,0.8173,0.7709,0.8557
+Core inputs,2021-2023,Logistic regression,pr_auc,0.1906,0.1437,0.2638
+Core inputs,2021-2023,Logistic regression,brier,0.0444,0.0357,0.0541
+Core inputs,2021-2023,Logistic regression,expected_over_observed,1.1283,0.9282,1.4965
+Core inputs,2021-2023,Logistic regression,calibration_slope,1.0636,0.8701,1.3104
+Core inputs,2021-2023,LightGBM,roc_auc_gain,0.0365,0.0089,0.0562
+Core inputs,2021-2023,Logistic regression,roc_auc_gain,0.0407,0.0144,0.0617

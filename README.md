@@ -254,6 +254,24 @@ ex-smokers count as non-smokers. All censoring comes from the study
 ending; deaths the record linkage missed count as alive. Diabetes status rests on one
 HbA1c test. Causes of death are only heart disease or other here.
 
+## Finding undiagnosed diabetes without a blood test
+
+The same question as the screening model above, now on real people. Trained on NHANES
+2007-2014 and tested on later years, using only questions and body measurements.
+
+| ROC AUC (95% interval) | 2015-2018, all inputs | 2021-2023, inputs asked in both periods |
+|---|---|---|
+| ADA risk test | 0.748 (0.714-0.783) | 0.777 (0.744-0.817), 4 of 7 items |
+| LightGBM, tuned | 0.770 (0.734-0.814) | 0.813 (0.771-0.851) |
+| **Logistic regression** | **0.775 (0.740-0.819)** | **0.817 (0.771-0.856)** |
+
+The gain over the ADA test is small but holds in both periods: 0.027 (0.009-0.049) and
+0.041 (0.014-0.062). LightGBM did not beat logistic regression. With either tool, about 10
+blood tests find one case ([calibration and decision curves](reports/figures/16_detection_calibration_benefit.png)).
+
+Run `make detection` (about 1 minute) after `make nhanes`. Walkthrough:
+[`notebooks/06_detecting_undiagnosed_diabetes.ipynb`](notebooks/06_detecting_undiagnosed_diabetes.ipynb).
+
 ---
 
 ## Repository
@@ -269,6 +287,7 @@ src/sugar/
   serving.py     testable serving layer (the v1 bug lived here, untested)
   viz.py         house chart style
   nhanes.py      NHANES cohort, survey weights, diabetes groups
+  detection.py   inputs, outcome and weighted metrics for undiagnosed diabetes
   missing.py     multiple imputation and Rubin's rules
   survival.py    weighted Kaplan-Meier, competing risks, log-rank, delayed entry
 scripts/         run_audit -> train -> evaluate_clinical -> explain
@@ -281,7 +300,7 @@ app/             Streamlit demo
 | Command | |
 |---|---|
 | `make all` | reproduce the audit from the raw CSV |
-| `make nhanes survival population` | download NHANES and reproduce the survival study |
+| `make nhanes survival population detection` | download NHANES and reproduce the NHANES studies |
 | `make test` | run the test suite |
 | `make app` | serve the interactive demo |
 
@@ -314,7 +333,7 @@ and cannot run `make`:
 
 The audited dataset is synthetic. **No audit or screening result here is a claim about real patients**, and the screening model is not a medical device. The ADA comparator is a reduced 4-of-7-item version, since the dataset lacks family history, gestational diabetes and physical activity — it is a relative benchmark, not a validated absolute risk. Full accounting in **[MODEL_CARD.md](MODEL_CARD.md)**; deferred work in **[TODO.md](TODO.md)**; the v1 → v2 change record is in **[REFACTOR.md](REFACTOR.md)**.
 
-The next step is to train the screening model on **NHANES**, where the labels are real and *undiagnosed* diabetes is a genuine clinical prediction target. That would convert the result from "beats a published instrument on synthetic data" to "beats it on real patients" — the difference between a methods demonstration and a finding.
+The NHANES models use real people, but their outcome rests on one blood draw and they have not been tested in a clinic.
 
 ---
 

@@ -1,7 +1,7 @@
-# SUGAR — `make all` reproduces the audit; `make nhanes survival population survival-r` the NHANES study.
+# SUGAR — `make all` reproduces the audit; `make nhanes survival population detection survival-r` the NHANES study.
 PY ?= python3
 
-.PHONY: help all audit train evaluate explain nhanes survival population survival-r test app site serve clean lint
+.PHONY: help all audit train evaluate explain nhanes survival population detection survival-r test app site serve clean lint
 
 help:
 	@echo "make all       reproduce every table and figure from the raw CSV"
@@ -12,6 +12,7 @@ help:
 	@echo "make nhanes    download the NHANES files (about 1.9 GB)"
 	@echo "make survival  survival analysis on NHANES"
 	@echo "make population  prevalence, Table 1, missing data, adjusted models"
+	@echo "make detection   models for undiagnosed diabetes"
 	@echo "make survival-r  repeat it in R and check the Cox assumptions"
 	@echo "make test      run the test suite"
 	@echo "make app       serve the Streamlit demo"
@@ -48,6 +49,9 @@ population:
 	$(PY) scripts/describe_population.py
 	$(PY) scripts/adjusted_survival.py
 
+detection:
+	$(PY) scripts/detect_undiagnosed.py
+
 # Needs R with the survey and survival packages.
 survival-r:
 	Rscript scripts/check_survival.R $(NHANES_DIR)/cohort.csv reports/tables/survival_r_check.csv
@@ -71,5 +75,5 @@ serve: site
 
 clean:
 	rm -f models/*.pkl models/*.npz reports/figures/0[1-8]*.png
-	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' ! -name 'population_*' ! -name 'adjusted_*' -delete
+	find reports/tables -type f ! -name 'survival_*' ! -name 'cox_*' ! -name 'population_*' ! -name 'adjusted_*' ! -name 'detection_*' -delete
 	find . -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null || true
