@@ -3,6 +3,7 @@ html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+main:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 a { color: inherit; text-underline-offset: 0.18em; }
 b { font-weight: 500; }

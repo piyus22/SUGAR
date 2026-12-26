@@ -12,6 +12,9 @@ function el(name, attrs = {}, parent) {
 
 export const percent = (v, digits = 0) => `${(100 * v).toFixed(digits)}%`;
 
+/** A time rounded to suit an axis that ends at `longest`: one decimal, or more when the whole axis is short. */
+export const tidy = (t, longest) => Number(t.toFixed(Math.min(20, Math.max(1, 1 - Math.floor(Math.log10(longest / 4))))));
+
 /** series: [{ name, css, values, lo?, hi? }], all on the same `years`. */
 export function drawChart(box, { years, series, label, height = 300, step = true, unit = "Years after the exam" }) {
   const width = box.clientWidth;
@@ -34,9 +37,9 @@ export function drawChart(box, { years, series, label, height = 300, step = true
     el("line", { class: v ? "grid" : "axis", x1: PAD.left, x2: width - PAD.right, y1: y(v), y2: y(v) }, svg);
     el("text", { x: PAD.left - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = percent(v);
   }
-  const every = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((e) => maxYear / e <= 5) ?? maxYear;
+  const every = [1, 2, 5, 10].map((e) => e * 10 ** Math.floor(Math.log10(maxYear / 5))).find((e) => maxYear / e <= 5.0001);
   for (let t = 0; t <= maxYear * 1.0001; t += every) {
-    el("text", { x: x(t), y: height - PAD.bottom + 18, "text-anchor": "middle" }, svg).textContent = Number(t.toFixed(1));
+    el("text", { x: x(t), y: height - PAD.bottom + 18, "text-anchor": "middle" }, svg).textContent = tidy(t, maxYear).toLocaleString("en-US", { maximumFractionDigits: 20 });
   }
   el("text", { class: "unit", x: x(maxYear / 2), y: height - 4, "text-anchor": "middle" }, svg).textContent = unit;
 
@@ -49,6 +52,7 @@ export function drawChart(box, { years, series, label, height = 300, step = true
   // Value at the end of each line, nudged apart where two would touch.
   const ends = series.map((s) => ({ s, at: y(s.values.at(-1)) })).sort((a, b) => a.at - b.at);
   ends.forEach((e, i) => { if (i) e.at = Math.max(e.at, ends[i - 1].at + 16); });
+  ends.reduceRight((below, e) => { e.at = Math.min(e.at, below); return e.at - 16; }, y(0));
   for (const e of ends) {
     el("text", { class: "end", x: width - PAD.right + 8, y: e.at + 4 }, svg).textContent = percent(e.s.values.at(-1));
   }
@@ -73,7 +77,7 @@ export function drawChart(box, { years, series, label, height = 300, step = true
       if (v !== undefined) d.setAttribute("cy", y(v));
     });
     cross.setAttribute("visibility", "visible");
-    tip.replaceChildren(`${unit === "Time" ? "Time" : "Year"} ${Number(years[at].toFixed(1))}`, ...series.map((s) => {
+    tip.replaceChildren(`${unit === "Time" ? "Time" : "Year"} ${tidy(years[at], maxYear)}`, ...series.map((s) => {
       const row = document.createElement("div");
       const value = document.createElement("b");
       value.textContent = s.values[at] === undefined ? "ended" : percent(s.values[at], 1);
@@ -81,7 +85,7 @@ export function drawChart(box, { years, series, label, height = 300, step = true
       return row;
     }));
     tip.hidden = false;
-    tip.style.left = `${px > width / 2 ? px - tip.offsetWidth - 12 : px + 12}px`;
+    tip.style.left = `${Math.max(0, Math.min(width - tip.offsetWidth, px > width / 2 ? px - tip.offsetWidth - 12 : px + 12))}px`;
     tip.style.top = `${height - PAD.bottom - tip.offsetHeight - 8}px`;
   }
   function hide() {
@@ -90,11 +94,14 @@ export function drawChart(box, { years, series, label, height = 300, step = true
     at = -1;
   }
   const gap = years[1] - years[0];
-  svg.addEventListener("pointermove", (e) => {
+  const follow = (e) => {
     const t = ((e.clientX - svg.getBoundingClientRect().left - PAD.left) / (width - PAD.left - PAD.right)) * maxYear;
     show(Math.round((t - years[0]) / gap));
-  });
-  svg.addEventListener("pointerleave", hide);
+  };
+  svg.addEventListener("pointermove", follow);
+  svg.addEventListener("pointerdown", follow);
+  // A finger leaves the chart as it lifts, so a tapped readout stays until the next tap elsewhere.
+  svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
   svg.addEventListener("blur", hide);
   svg.addEventListener("keydown", (e) => {
     const move = { ArrowRight: 4, ArrowLeft: -4 }[e.key];

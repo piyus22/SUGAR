@@ -71,11 +71,13 @@ function survivalTool(model) {
     const series = [{ name: f.group === "No diabetes" ? "These answers" : "Same answers, no diabetes", css: "s-none", values: curve("No diabetes") }];
     if (f.group !== "No diabetes") series.unshift({ name: "These answers", css: "s-diagnosed", values: curve(f.group) });
     else series[0].css = "s-diagnosed";
-    const alive = Math.round(100 * series[0].values.at(-1));
-    const without = Math.round(100 * series.at(-1).values.at(-1));
+    // Never a certain 0 or 100: a model cannot be that sure.
+    const outOf100 = (s) => { const v = 100 * s.values.at(-1); return v < 0.5 ? "<1" : v > 99.5 ? ">99" : String(Math.round(v)); };
+    const alive = outOf100(series[0]);
+    const without = outOf100(series.at(-1));
     const score = (n, label, css) => {
       const box = node("div", "", { className: css });
-      const dd = node("dd", String(n));
+      const dd = node("dd", n);
       dd.append(node("small", "/100"));
       box.append(node("dt", label), dd);
       return box;
@@ -142,6 +144,8 @@ export async function start({ data, resize }) {
 function screens(redraw) {
   const names = ["home", "tool", "about"];
   const show = () => {
+    // A link within the page, such as Skip to content, is not a change of screen.
+    if (document.body.dataset.screen && location.hash && !names.includes(location.hash.slice(1))) return;
     const name = names.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
     for (const n of names) $(`#view-${n}`).hidden = n !== name;
     document.querySelectorAll(".nav nav a").forEach((a) => {
@@ -153,10 +157,10 @@ function screens(redraw) {
     scrollTo(0, 0);
     redraw();
   };
-  $("#tabs").addEventListener("change", (e) => {
-    for (const id of ["estimate", "screen", "kmplot"]) $(`#${id}`).hidden = e.target.value !== id;
-    redraw();
-  });
+  // Read from the tabs themselves, because a browser may restore the last one chosen when the page is reloaded.
+  const tab = () => { for (const input of $("#tabs").elements) $(`#${input.value}`).hidden = !input.checked; };
+  $("#tabs").addEventListener("change", () => { tab(); redraw(); });
+  tab();
   addEventListener("hashchange", show);
   show();
 }
