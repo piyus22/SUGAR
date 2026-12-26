@@ -17,8 +17,4 @@ SUGAR is being extended from a leakage audit into a study on real health data.
 Carried over from the audit: age-stratified thresholds, so that recall is not
 0.28 in patients aged 18-34 and 0.97 in those aged 65 and over.
 
-Found by the fairness checks: the app's short form gives low-income adults too little
-risk ([model card](docs/model_card_app.md)). Ask for ethnicity, income and education in
-the app, or refit on the questions it asks.
-
 Still to add: the readmission cohort built in SQL, with a test that it matches `load_stays`.

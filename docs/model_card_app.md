@@ -38,19 +38,23 @@ and about 10 tests find one case.
 The two models did not use later data, but the later data come from the same survey. No other
 country, clinic or health record has been tried.
 
-### With the short form in the app
+### With the answers the app collects
 
-The app does not ask for ethnicity, income or education, and leaves out cholesterol, HbA1c (survival) and
-waist and smoking (diabetes). It fills them with typical values. Scored that way on the same people:
+The app leaves out cholesterol and HbA1c (survival) and waist and smoking (diabetes), and fills in typical
+values. Income, education and ethnicity are optional, under "More". Income has three levels: low is under 1.3
+times the federal poverty line and high is 3.5 times or more, which for a family of four in 2026 means under about
+$43,000 and from about $115,000 ([HHS guideline](https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines)).
+The same people, scored by the app's own code:
 
-| | All inputs | App form |
-|---|---|---|
-| Survival, ROC AUC at 10 years | 0.907 | 0.900 |
-| Survival, predicted / actual deaths | 1.11 | 1.15 |
-| Diabetes, ROC AUC | 0.775 | 0.760 |
-| Diabetes, cases found | 81% | 77% |
+| | All inputs | App, all answered | App, optional questions blank |
+|---|---|---|---|
+| Survival, ROC AUC at 10 years | 0.907 | 0.906 | 0.900 |
+| Survival, predicted / actual deaths | 1.11 | 1.10 | 1.15 |
+| Diabetes, ROC AUC | 0.775 | 0.764 | 0.760 |
+| Diabetes, predicted / actual cases | 1.07 | 1.03 | 0.99 |
+| Diabetes, cases found | 81% | 76% | 77% |
 
-Overall the loss is small. For some groups it is not, as the next section shows.
+Overall the three columns are close. For some groups they are not, as the next section shows.
 
 ## Does it work for everyone?
 
@@ -82,20 +86,22 @@ their survey years ([figure](../reports/figures/25_fairness_detection.png)):
 **10-year survival** ([figure](../reports/figures/26_fairness_survival.png)). The model ranks people well in
 every group (AUC 0.79 to 0.92) and predicts too many deaths in most:
 
-| Predicted / actual deaths | All inputs | App form |
-|---|---|---|
-| Everyone | 1.11 (1.05-1.16) | 1.15 (1.09-1.21) |
-| Age 20 to 44 | 1.54 (1.23-2.05) | 1.65 (1.32-2.23) |
-| Mexican American | 1.44 (1.22-1.73) | 1.64 (1.40-1.95) |
-| High income | 1.46 (1.27-1.72) | 1.80 (1.57-2.13) |
-| Low income | 0.95 (0.85-1.04) | **0.84 (0.76-0.93)** |
+| Predicted / actual deaths | All inputs | App, all answered | App, optional questions blank |
+|---|---|---|---|
+| Everyone | 1.11 (1.05-1.16) | 1.10 (1.04-1.15) | 1.15 (1.09-1.21) |
+| Age 20 to 44 | 1.54 (1.23-2.05) | 1.52 (1.23-2.04) | 1.65 (1.32-2.23) |
+| Mexican American | 1.44 (1.22-1.73) | 1.40 (1.20-1.68) | 1.64 (1.40-1.95) |
+| High income | 1.46 (1.27-1.72) | 1.42 (1.24-1.68) | 1.80 (1.57-2.13) |
+| Low income | 0.95 (0.85-1.04) | 0.94 (0.85-1.03) | **0.84 (0.76-0.93)** |
 
 In young adults the ratio is large but the risk is small: 2.2% predicted, 1.4% actual.
 
-**The short form shifts error onto poorer people.** Without income, education and ethnicity, the app gives
-low-income adults too little risk of both death (0.84) and undiagnosed diabetes (0.71, 0.55-0.95). For
-Mexican American adults the diabetes figure is 0.63 (0.50-0.86). AUC hardly changes, so AUC alone would
-have hidden this.
+**Leaving the optional questions blank shifts error onto poorer people.** Low-income adults are then given
+too little risk of both death (0.84) and undiagnosed diabetes (0.71, 0.55-0.95). For Mexican American adults
+the diabetes figure is 0.63 (0.50-0.86). With the questions answered these become 0.94, 1.02 (0.76-1.38) and
+0.95 (0.75-1.31). The app first shipped without the questions; this check is why they were added. AUC hardly
+differs, so AUC alone would have hidden the problem. The "Other" group's diabetes risk is overstated once
+ethnicity is given (1.54), as it is with all inputs.
 
 ### Why ethnicity is an input
 
@@ -116,7 +122,6 @@ biology. Someone who does not give it gets the US average.
 
 ## Before any real use
 
-Recalibrate on recent data, test in a different health system, ask for the missing questions or refit
-without them, and run a study of whether showing the number helps anyone.
+Recalibrate on recent data, test in a different health system, and run a study of whether showing the number helps anyone.
 
 *Reproduce with `make nhanes survival detection survival-ml readmission fairness`. Last updated 2026-12-26.*

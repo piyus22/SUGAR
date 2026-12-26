@@ -360,9 +360,9 @@ Each model was checked by sex, age and ethnicity, and the two in the app by inco
   stays as an input.
 - **The survival model predicts too many deaths**, most of all in adults under 45 and in Mexican American
   and high-income adults ([figure](reports/figures/26_fairness_survival.png)).
-- **The app's short form shifts error onto poorer people.** It does not ask for income, education or
-  ethnicity. AUC barely changes, but low-income adults are given 71% of their real risk of undiagnosed
-  diabetes and 84% of their real risk of death.
+- **Blank answers shift error onto poorer people.** If income, education and ethnicity are left out, AUC barely
+  changes, but low-income adults are given 71% of their real risk of undiagnosed diabetes and 84% of
+  their real risk of death. The app now asks, as optional questions. Answered, the figures are 102% and 94%.
 
 Details are in the [model card](docs/model_card_app.md) and the [table](reports/tables/fairness_groups.csv).
 Run `make fairness`. Walkthrough: [`notebooks/10_fairness.ipynb`](notebooks/10_fairness.ipynb).

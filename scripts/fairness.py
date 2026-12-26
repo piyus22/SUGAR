@@ -3,7 +3,7 @@
 
 Every person is scored by a model that did not learn from them. The two app models are
 also refitted without ethnicity, to see what that input does and for whom, and scored in
-JavaScript with only the answers the app asks for, to see what its short form costs.
+JavaScript with only the answers the app collects, to see what its short form costs.
 Needs `make nhanes survival detection survival-ml readmission`. Writes figures 25-26
 and reports/tables/fairness_*.csv.
 """
@@ -59,6 +59,12 @@ def in_browser(**people) -> dict:
     return {k: np.array(v) for k, v in json.loads(r.stdout).items()}
 
 
+def optional(d) -> pd.DataFrame:
+    """The app's three optional questions, answered. Income has three levels, scored as in web/public/index.html."""
+    level = pd.cut(d["income_ratio"], [0, 1.3, 3.5, 99], right=False, labels=[0.8, 2.3, 4.8]).astype(float)
+    return pd.DataFrame({"income_ratio": level, "education": d["education"], "ethnicity": d["ethnicity"].astype(object)})
+
+
 def detection() -> list:
     main_years, _ = load_detection()
     reps = np.column_stack([main_years["weight"], replicate_weights(main_years)])
@@ -91,8 +97,9 @@ def detection() -> list:
     waist = saved["waist_from_bmi"]
     form = d.loc[late, ["age", "male", "bmi", "height", "told_high_bp", "family_history", "gestational", "active", "leisure_active"]]
     form = form.assign(waist=waist["intercept"] + waist["bmi"] * form["bmi"] + waist["male"] * form["male"])
-    a = in_browser(detection=form)["detection"]
-    jobs.append(("Undiagnosed diabetes", "2015-2018", "App form", y[late], a, g[late], reps[late], a >= saved["cutoff"]))
+    for version, answers in (("App, optional questions blank", form), ("App, all answered", form.join(optional(d[late])))):
+        a = in_browser(detection=answers)["detection"]
+        jobs.append(("Undiagnosed diabetes", "2015-2018", version, y[late], a, g[late], reps[late], a >= saved["cutoff"]))
     cuts = age_cutoffs(jobs[0], (y[train], p[train], reps[train, 0], g.loc[train, "Age"]))
     cuts.round(4).to_csv(C.TABLES_DIR / "fairness_age_cutoffs.csv", index=False)
     print(cuts.assign(v=cuts["estimate"].round(3)).pivot(index=["rule", "group"], columns="metric", values="v").to_string())
@@ -130,11 +137,13 @@ def survival() -> list:
     y, g = test["event10"].to_numpy(), nhanes_groups(test)
     g["Diabetes"] = test["group"].astype(pd.CategoricalDtype(["No diabetes", "Undiagnosed", "Diagnosed"], ordered=True))
     form = test[["age", "male", "bmi", "systolic_bp", "undiagnosed", "diagnosed", "former_smoker", "current_smoker",
-                 "told_high_bp", "heart_or_stroke", "cancer"]]
+                 "told_high_bp", "heart_or_stroke", "cancer"]].copy()
     typical = json.loads((DATA / "survival_model.json").read_text())["hba1c_by_group"]
-    app = 1 - in_browser(survival=form.assign(hba1c=test["group"].map(typical)))["survival"][:, -1]
+    form["hba1c"] = test["group"].map(typical)
+    app = lambda answers: 1 - in_browser(survival=answers)["survival"][:, -1]
     return [("Death within 10 years", "2005-2008", version, y, p, g, reps, None)
-            for version, p in (("All inputs", risk(False)), ("Without ethnicity", risk(True)), ("App form", app))]
+            for version, p in (("All inputs", risk(False)), ("Without ethnicity", risk(True)), ("App, optional questions blank", app(form)),
+                               ("App, all answered", app(form.join(optional(test)))))]
 
 
 def readmission() -> list:
@@ -197,7 +206,7 @@ def figures(out) -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 8), sharey=True)
     fig.subplots_adjust(top=0.8, left=0.2, wspace=0.1)
-    for v, color, off in (("All inputs", viz.BLUE, -0.22), ("Without ethnicity", viz.ORANGE, 0), ("App form", viz.AQUA, 0.22)):
+    for v, color, off in (("All inputs", viz.BLUE, -0.22), ("App, optional questions blank", viz.ORANGE, 0), ("App, all answered", viz.AQUA, 0.22)):
         t = out[(out["model"] == "Death within 10 years") & (out["version"] == v)]
         forest(axes, t, ["expected_over_observed", "roc_auc"], color, off, v)
     axes[0].axvline(1, color=viz.AXIS, lw=1.2)
