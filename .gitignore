@@ -42,6 +42,7 @@ _legacy/
 # NHANES source files and person-level cohort: download with `make nhanes`
 # ---------------------------------------------------------------------------
 data/nhanes/
+data/readmission/
 
 # ---------------------------------------------------------------------------
 # Scratch / archives

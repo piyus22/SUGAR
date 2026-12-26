@@ -1,0 +1,18 @@
+variable,before,after
+age,0.8,0.0228
+age squared,-0.1708,-0.0399
+male,0.1516,-0.0094
+age x male,0.5739,0.0296
+income,0.2928,0.0297
+cycle,0.1583,0.021
+age started,-0.0531,-0.0196
+diabetes years,0.2857,0.0133
+education 2,-0.0534,-0.0372
+education 3,-0.0325,0.0158
+education 4,0.2609,0.0117
+Mexican American,-0.0308,0.023
+Other Hispanic,-0.0578,-0.018
+Non-Hispanic Black,-0.1862,0.0055
+Other,-0.0399,0.0413
+heart_or_stroke,0.1976,0.0022
+cancer,0.1863,0.0179

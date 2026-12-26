@@ -1,0 +1,84 @@
+term,odds_ratio
+discharged_to_Rehabilitation,2.0482
+discharged_to_Psychiatric hospital,1.6319
+inpatient_visits,1.4272
+specialty_Nephrology,1.2975
+discharged_to_Other hospital,1.2267
+main_diagnosis_Diabetes,1.1283
+emergency_visits,1.0809
+second_diagnosis_Neoplasm,1.0787
+specialty_Family/GeneralPractice,1.0666
+diagnoses,1.057
+cancer,1.0535
+main_diagnosis_infrequent_sklearn,1.0485
+specialty_Pulmonology,1.0456
+vascular_disease,1.0447
+second_diagnosis_Diabetes,1.0437
+heart_failure,1.0387
+on_diabetes_medicine,1.037
+kidney_disease,1.037
+second_diagnosis_None recorded,1.0343
+age,1.0324
+lung_disease,1.0313
+metastatic_cancer,1.0294
+lab_tests,1.0196
+liver_disease,1.0187
+medicines,1.0178
+specialty_Not recorded,1.017
+days_in_hospital,1.0166
+specialty_InternalMedicine,1.0147
+male,1.0135
+stroke,1.0105
+heart_attack,1.0039
+procedures,0.9979
+main_diagnosis_Circulatory,0.9974
+medicines_changed,0.9974
+outpatient_visits,0.9928
+specialty_Other,0.987
+dementia,0.9819
+second_diagnosis_Injury,0.9683
+specialty_Orthopedics,0.9569
+second_diagnosis_Digestive,0.9501
+insulin_Down,0.9484
+main_diagnosis_Digestive,0.9454
+main_diagnosis_Other,0.9439
+specialty_Surgery-General,0.942
+main_diagnosis_Injury,0.9392
+second_diagnosis_Other,0.9304
+hba1c_None,0.9286
+main_diagnosis_Genitourinary,0.9246
+main_diagnosis_Musculoskeletal,0.8994
+admission_source_Emergency room,0.898
+admission_source_Referral,0.8894
+second_diagnosis_Circulatory,0.8864
+admission_type_Urgent,0.8758
+glucose_>200,0.8747
+glucose_>300,0.8716
+second_diagnosis_Genitourinary,0.8685
+insulin_Up,0.8605
+specialty_Cardiology,0.8569
+specialty_Emergency/Trauma,0.8534
+discharged_to_Nursing facility,0.8533
+second_diagnosis_Musculoskeletal,0.8506
+admission_type_Emergency,0.8482
+admission_type_Unknown,0.8471
+glucose_Norm,0.8467
+main_diagnosis_Respiratory,0.8439
+specialty_Radiologist,0.8399
+hba1c_>8,0.8376
+hba1c_>7,0.8374
+discharged_to_Left against advice,0.8333
+admission_type_Elective,0.8332
+discharged_to_Unknown or other,0.8253
+admission_source_Transfer,0.8194
+insulin_Steady,0.8142
+glucose_None,0.8123
+hba1c_Norm,0.805
+second_diagnosis_Respiratory,0.8032
+admission_source_Unknown,0.8013
+insulin_No,0.7891
+main_diagnosis_Neoplasm,0.7555
+discharged_to_Home with care,0.7026
+specialty_Orthopedics-Reconstructive,0.6426
+discharged_to_Home,0.5894
+discharged_to_Long-term care,0.5263

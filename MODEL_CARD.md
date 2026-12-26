@@ -1,5 +1,7 @@
 # Model card — SUGAR screening model
 
+This card covers the model trained on the synthetic Kaggle data. The two models in the web app have [their own card](docs/model_card_app.md).
+
 Structured against **TRIPOD+AI** (Collins et al., *BMJ* 2024;385:e078378), the reporting standard for clinical prediction models developed with machine learning. Items that cannot be satisfied are marked **not satisfied** rather than omitted.
 
 > **This model must not be used clinically.** It is trained on a synthetic dataset with a demonstrably artificial label ([FINDINGS.md](FINDINGS.md)) and has never been validated on real patients.
