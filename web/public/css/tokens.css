@@ -8,7 +8,7 @@
   --color-paper: oklch(97.6% 0.004 250); --color-surface: oklch(99.5% 0.002 250);
   --color-ink: oklch(24% 0.045 12); --color-ink-2: oklch(35% 0.035 12); --color-muted: oklch(49% 0.025 10);
   --color-rule: oklch(88% 0.008 250); --color-rule-2: oklch(60% 0.03 10); --color-field: oklch(62% 0.02 10);
-  --color-track: oklch(87% 0.012 250); --color-control: oklch(47% 0.18 18); --color-focus: var(--color-control);
+  --color-tray: oklch(91.5% 0.012 250); --color-tray-hover: oklch(87% 0.016 250); --color-track: oklch(87% 0.012 250); --color-control: oklch(47% 0.18 18); --color-focus: var(--color-control);
   --c-none: oklch(47% 0.02 270); --c-undiagnosed: oklch(64% 0.13 75); --c-diagnosed: oklch(50% 0.2 20);
   --font-display: "Hedvig Letters Serif", Georgia, serif; --font-body: "Figtree", system-ui, sans-serif;
   --font-code: ui-monospace, "SF Mono", Menlo, monospace;
