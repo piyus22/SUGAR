@@ -179,7 +179,12 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .live { display: block; position: sticky; bottom: 0; z-index: var(--z-raised); grid-column: 1 / -1; padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); font-weight: 500; }
 }
 @media (max-width: 40rem) {
-  .nav nav a { padding: 0 var(--space-sm); font-size: var(--text-base); }
+  .nav nav { grid-template-columns: auto auto; }
+  .nav nav a { padding: 0 var(--space-md); font-size: var(--text-base); }
+  .hero__words { margin-top: max(104px, 15svh); }
+  .live { margin-top: var(--space-xs); }
+  /* Clear of the browser's own bar, which floats over the foot of the page. */
+  .is-still .beat:last-child { padding-top: 88px; }
   .view--page { padding-top: 92px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .findings > div { grid-template-columns: minmax(0, 1fr); }
@@ -187,4 +192,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .tabs { gap: var(--space-md); }
   .tabs label { font-size: var(--text-tab-s); white-space: nowrap; }
   .risk { width: 100%; font-size: var(--text-xs); }
+}
+@media (max-width: 22rem) {
+  .tabs { gap: var(--space-sm); }
+  .tabs label { font-size: var(--text-md); }
 }

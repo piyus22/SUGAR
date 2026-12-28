@@ -35,10 +35,10 @@ export function place(w, h, heroEnd, radii) {
   const middle = spots[0][1] - D;
   const offsets = spots.map(([x, y], g) => [(x - w / 2) / D, (y - radii[g] * D - middle) / D]);
 
-  const side = tall ? 146 : 150, left = tall ? 60 : Math.max(76, w * 0.16);
+  const side = tall ? 152 : 150, left = tall ? 60 : Math.max(76, w * 0.16);
   const top = Math.max(48, h * 0.1);
   return {
-    D, offsets, spots, A, B: [w / 2, middle, D, D / (tall ? 250 : 215)],
+    tall, heroEnd, D, offsets, spots, A, B: [w / 2, middle, D, D / (tall ? 250 : 215)],
     plot: { x: left, y: top, w: w - left - Math.max(side, tall ? 0 : w * 0.16), h: h - top - foot - BUTTON - 64 },
   };
 }
