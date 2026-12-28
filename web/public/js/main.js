@@ -2,6 +2,9 @@ import { $, calm, smoothScroll, start } from "./core.js";
 import { place } from "./scene.js";
 
 const { gsap, ScrollTrigger } = window;
+// With reduced motion a computer shows a still picture. On a phone or tablet the charts still play, because without them
+// half of the page is missing, but they follow the finger exactly: no entrance and no gliding on after it lifts.
+const still = calm && !matchMedia("(hover: none) and (pointer: coarse)").matches;
 const state = { sort: 0, year: 0, draw: 0, intro: calm ? 1 : 0, spin: 0.5 };
 const lean = { x: 0, y: 0 };
 let radii = null;
@@ -86,16 +89,14 @@ async function begin(results) {
     document.documentElement.classList.add("is-still");
     return;
   }
-  if (calm) {
+  if (still) {
     document.documentElement.classList.add("is-still");
     if (layout()) paint();
-    // The chapter stays still, but on a phone the cell still rocks gently in place.
-    turn(() => frames.tall);
     return;
   }
   layout();
   gsap.to(state, { intro: 1, duration: 1.6, ease: "power3.out" });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: "#story", start: "top top", end: "bottom bottom", scrub: 0.6 } });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: "#story", start: "top top", end: "bottom bottom", scrub: calm ? true : 0.6 } });
   tl.to(state, { sort: 1, duration: 1.1, ease: "none" }, 0.35)
     .to(state, { year: 10, duration: 1.15, ease: "none" }, 2.15)
     .to(state, { draw: 1, duration: 0.9, ease: "none" }, 3.45)
@@ -110,15 +111,11 @@ async function begin(results) {
     const to = { x: gsap.quickTo(lean, "x", { duration: 1.2, ease: "power3" }), y: gsap.quickTo(lean, "y", { duration: 1.2, ease: "power3" }) };
     addEventListener("pointermove", (e) => { to.x((0.5 - e.clientX / innerWidth) * 0.22); to.y((e.clientY / innerHeight - 0.5) * 0.22); }, { passive: true });
   }
-  turn(() => true);
-}
-
-/** The cell turns once in ninety seconds, or thirty on a phone, and stops when it is out of sight. */
-function turn(moving) {
+  // The cell turns once in ninety seconds, or thirty on a phone, and stops when it is out of sight.
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($(".stage"));
   gsap.ticker.add((time, delta) => {
-    if (!visible || !frames || !moving()) return;
+    if (!visible || !frames) return;
     state.spin += (delta / 1000) * ((2 * Math.PI) / (frames.tall ? 30 : 90));
     paint(time);
   });
