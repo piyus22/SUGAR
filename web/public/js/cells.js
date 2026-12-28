@@ -120,9 +120,11 @@ const skin = () => new THREE.MeshPhysicalMaterial({
   sheen: 0.2, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xff7a78),
 });
 
-/** Small cells drifting either side of the name, on wide windows only: place across and down the window, then depth, size against the window and phase. */
+/** Small cells drifting either side of the name on wide windows: place across and down the window, then depth, size against the window and phase. */
 const DRIFT = [[0.1, 0.2, -1.4, 0.13, 0.4], [0.07, 0.5, -3.2, 0.13, 2.1], [0.17, 0.41, -4.6, 0.12, 4.4],
   [0.91, 0.27, -1.8, 0.14, 1.2], [0.83, 0.42, -4.2, 0.12, 5.2], [0.935, 0.56, -3, 0.13, 3.3]];
+/** On a phone they sit in the corners around the cell instead, so the second number runs from the tagline to the foot of the screen. */
+const DRIFT_TALL = [[0.13, 0.1, -1.6, 0.22, 0.4], [0.88, 0.07, -2.8, 0.2, 1.2], [0.11, 0.92, -2.8, 0.2, 2.1], [0.86, 0.9, -1.5, 0.24, 3.3]];
 
 export function cells(canvas, curves) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -199,19 +201,24 @@ if (crumble > 0.) {
     paint(state, lean, seconds) {
       for (const k of ["sort", "year", "draw", "intro"]) uniforms[k].value = state[k];
       const grown = 0.86 + 0.14 * state.intro;
-      cell.rotation.set(TILT + lean.y + Math.sin(seconds * 0.31) * 0.1, state.spin, ROLL + lean.x + Math.sin(seconds * 0.23) * 0.09);
+      // The cell is round, so its turning hardly shows. A phone has no pointer to lean it, so there it rocks further and faster,
+      // tipped forward enough that the near rim never covers the dimple.
+      const [rock, roll] = frame.tall ? [0.16 + Math.sin(seconds * 0.7) * 0.18, Math.sin(seconds * 0.53) * 0.24] : [Math.sin(seconds * 0.31) * 0.1, Math.sin(seconds * 0.23) * 0.09];
+      cell.rotation.set(TILT + lean.y + rock, state.spin, ROLL + lean.x + roll);
       cell.updateMatrix();
       uniforms.turn.value.setFromMatrix4(cell.matrix);
       uniforms.frameA.value.z = frame.A[2] * grown;
       cell.scale.setScalar(grown);
       crumble.value = state.sort * 3;
       cell.visible = crumble.value < 1;
-      small.visible = cell.visible && frame.w > 760 && frame.w > frame.h * 1.3;
+      small.visible = cell.visible && (frame.tall || (frame.w > 760 && frame.w > frame.h * 1.3));
       if (small.visible) {
         const leave = Math.min(1, crumble.value);
-        DRIFT.forEach(([x, y, z, size, phase], i) => {
+        const drift = frame.tall ? DRIFT_TALL : DRIFT;
+        small.count = drift.length;
+        drift.forEach(([x, y, z, size, phase], i) => {
           const deep = 1 - z / NEAR;
-          const across = (x * frame.w - frame.A[0]) / frame.A[2], up = (frame.A[1] - y * frame.h) / frame.A[2];
+          const across = (x * frame.w - frame.A[0]) / frame.A[2], down = frame.tall ? frame.heroEnd + y * (frame.h - frame.heroEnd) : y * frame.h, up = (frame.A[1] - down) / frame.A[2];
           pose.position.set(across * deep * (1 + leave * 0.4) + Math.sin(seconds * 0.17 + phase) * 0.03, up * deep + Math.sin(seconds * 0.23 + phase * 2) * 0.05, z);
           pose.rotation.set(phase + seconds * 0.11, phase * 2 + seconds * 0.07, phase);
           pose.scale.setScalar(size * (Math.min(frame.w * 0.36, frame.h * 0.62) / frame.A[2]) * grown * (1 - leave) * state.intro);

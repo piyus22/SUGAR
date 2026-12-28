@@ -18,6 +18,7 @@ function layout() {
   const words = $(".hero__words");
   frames = { w, h, dpr, ...place(w, h, words.offsetTop + words.offsetHeight, radii) };
   scene.resize(frames, FLOOR);
+  labelled = "";
   axes();
   return true;
 }
@@ -37,8 +38,13 @@ function axes() {
   svg.innerHTML = parts.join("");
 }
 
+let labelled = "";
 const TAGS = [...document.querySelectorAll(".tag")];
 function labels() {
+  // Placing them makes the browser measure the page, so it waits for a change.
+  const now = `${state.sort} ${state.year} ${state.draw}`;
+  if (now === labelled) return;
+  labelled = now;
   const { plot, spots } = frames;
   const quarter = Math.min(40, Math.floor(state.year * 4 + 1e-6));
   const show = Math.max(0, Math.min(1, state.sort * 8 - 7));
@@ -83,6 +89,8 @@ async function begin(results) {
   if (calm) {
     document.documentElement.classList.add("is-still");
     if (layout()) paint();
+    // The chapter stays still, but on a phone the cell still rocks gently in place.
+    turn(() => frames.tall);
     return;
   }
   layout();
@@ -102,12 +110,16 @@ async function begin(results) {
     const to = { x: gsap.quickTo(lean, "x", { duration: 1.2, ease: "power3" }), y: gsap.quickTo(lean, "y", { duration: 1.2, ease: "power3" }) };
     addEventListener("pointermove", (e) => { to.x((0.5 - e.clientX / innerWidth) * 0.22); to.y((e.clientY / innerHeight - 0.5) * 0.22); }, { passive: true });
   }
-  // The cell turns once in ninety seconds and stops when it is out of sight.
+  turn(() => true);
+}
+
+/** The cell turns once in ninety seconds, or thirty on a phone, and stops when it is out of sight. */
+function turn(moving) {
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($(".stage"));
   gsap.ticker.add((time, delta) => {
-    if (!visible || !frames) return;
-    state.spin += (delta / 1000) * ((2 * Math.PI) / 90);
+    if (!visible || !frames || !moving()) return;
+    state.spin += (delta / 1000) * ((2 * Math.PI) / (frames.tall ? 30 : 90));
     paint(time);
   });
 }
