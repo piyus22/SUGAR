@@ -6,6 +6,7 @@ const PEOPLE = [40762, 1464, 6023];
 export const RADII = PEOPLE.map((n) => Math.sqrt(n / PEOPLE[0]));
 const TILT = 0.72, ROLL = -0.3;   // leaning back and to one side, so the dimple and the rim both show
 const NEAR = 1 / 0.28;   // camera distance, in cell radii
+const CLOSE = 0.5, FAR = 20;   // what the camera can see, for the depth test
 const PAPER = 0xf6f7f8;   // --color-paper
 
 /** Half the thickness of a red blood cell at a squared radius (Evans and Fung, 1972). */
@@ -42,7 +43,10 @@ void main() {
   vec2 k = vec2(frameC.x + curve.x * frameC.z, frameC.y + curve.y * frameC.w);
   vec2 at = mix(mix(a, b, s), k, c);
   at.y += sin(s * 3.1416) * (seed - .5) * size.y * .22 * (1. - c);
-  gl_Position = vec4(at.x / size.x * 2. - 1., 1. - at.y / size.y * 2., 0., 1.);
+  // On the whole cell a point has the depth of its patch, a touch nearer, so the rim hides those behind it. Loose, it is in front of everything.
+  float away = ${NEAR.toFixed(4)} - p.z - .05;
+  float depth = ${((FAR + CLOSE) / (FAR - CLOSE)).toFixed(5)} - ${((2 * FAR * CLOSE) / (FAR - CLOSE)).toFixed(5)} / away;
+  gl_Position = vec4(at.x / size.x * 2. - 1., 1. - at.y / size.y * 2., mix(depth, -.99, smoothstep(0., .03, sort)), 1.);
   ${BLOOD}
   // Intact, the points are a fine grain on the surface. They take over where it breaks.
   float loose = smoothstep(leave - .16, leave, sort * 3. + (seed - .5) * .1) * smoothstep(0., .03, sort);
@@ -168,7 +172,7 @@ if (crumble > 0.) {
     turn: { value: new THREE.Matrix3() }, dpr: { value: 1 }, sort: { value: 0 }, year: { value: 0 }, draw: { value: 0 }, intro: { value: 0 },
   };
   const points = new THREE.Points(geometry, new THREE.ShaderMaterial({
-    uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthTest: false, depthWrite: false,
+    uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
   }));
   points.frustumCulled = false;
@@ -185,8 +189,8 @@ if (crumble > 0.) {
       renderer.setSize(w, h, false);
       camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(h / 2 / A[2] / NEAR));
       camera.aspect = w / h;
-      camera.near = 0.5;
-      camera.far = 20;
+      camera.near = CLOSE;
+      camera.far = FAR;
       camera.position.z = NEAR;
       camera.setViewOffset(w, h, w / 2 - A[0], h / 2 - A[1], w, h);
       scene.fog.near = NEAR;
@@ -201,8 +205,7 @@ if (crumble > 0.) {
     paint(state, lean, seconds) {
       for (const k of ["sort", "year", "draw", "intro"]) uniforms[k].value = state[k];
       const grown = 0.86 + 0.14 * state.intro;
-      // The cell is round, so its turning hardly shows. A phone has no pointer to lean it, so there it rocks further and faster,
-      // tipped forward enough that the near rim never covers the dimple.
+      // The cell is round, so its turning hardly shows. A phone has no pointer to lean it, so there it rocks further and faster.
       const [rock, roll] = frame.tall ? [0.16 + Math.sin(seconds * 0.7) * 0.18, Math.sin(seconds * 0.53) * 0.24] : [Math.sin(seconds * 0.31) * 0.1, Math.sin(seconds * 0.23) * 0.09];
       cell.rotation.set(TILT + lean.y + rock, state.spin, ROLL + lean.x + roll);
       cell.updateMatrix();
